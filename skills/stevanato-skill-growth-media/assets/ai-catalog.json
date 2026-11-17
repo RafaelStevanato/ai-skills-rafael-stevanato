@@ -1,0 +1,19 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Example Systems",
+    "identifier": "did:web:example.com"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:example.com:server:weather",
+      "displayName": "Weather Telemetry Server",
+      "type": "application/mcp-server-card+json",
+      "url": "https://example.com/mcp/weather.json",
+      "representativeQueries": [
+        "what is the wind speed in Chicago",
+        "get the 5-day forecast for Seattle"
+      ]
+    }
+  ]
+}

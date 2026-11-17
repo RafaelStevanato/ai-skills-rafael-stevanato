@@ -1,0 +1,24 @@
+<!-- turnitout: off (cita frase banida) -->
+# Decisões que só o usuário toma (questão | padrão aplicado | alternativa)
+- Integração Jev de anti-ai-slop-escrita-ptbr (plano, seção 4, Skill 3) | descartada; registrada no NOTICE | manter fatiada em referência própria
+- "explorar a fundo" no filtro (E3) | `scripts/rules_ptbr.json` grava "analisar" (o kernel vence o JSON; instrução 6 do integrador); asserção de origem atualizada | manter "examinar" da origem do turnitout
+- "um testemunho de" e "mergulhar fundo em" no catálogo LI1 | troca do kernel: "É uma prova de/da" e "analisar" | LI1 da origem: declarar o fato / "explorar", "ver de perto", "entrar em"
+- "desempenha um papel crucial / fundamental / vital" em `palavras-banidas.md` | "é central" (kernel) | "X causa Y", "X faz Y" (catálogo)
+- "no que tange a" em `palavras-banidas.md` e `portugues-simplificado.md` | "quanto a" (kernel e JSON) | "em", "sobre" / "sobre", "em relação a"
+- "holístico" em `portugues-simplificado.md` | corte e diga o que cobre (kernel: corte sem substituto) | "completo / abrangente"
+- Escopo da seta de resultado nos perfis de consumo | Assertivo, Enxuto e Resumo (regra de Formatação da origem, igual a `perfis-consumo.md` e `diagnostico.md`) | só Assertivo (lista de padrões suspensos da origem)
+- LI9 "no final do dia" | só o corte do kernel (`AGENTS.md:80`), sem substituto (correção r1) | manter as 3 trocas da origem ou "na prática"
+- ES3, teste da citação (redação ambígua da origem) | redação literal da origem | reescrever o teste
+- PT12 ("Realizou-se a migração" -> "A migração foi realizada") x PT13 ("Concluiu-se o relatório" em vez de "O relatório foi concluído") | troca de PT12 cortada; vale PT13 (passiva sintética), sem inventar agente (correção r1) | manter as 2 trocas opostas
+- Modo hook com payload vazio e marcador de turno presente varre o git do diretório atual | não varre: sai `0` com o aviso (defeito provado: rodar o script sem argumento reescrevia arquivo do usuário; correção r1) | comportamento da origem
+- Hook vivo de `~/.claude/settings.json` aponta para a pasta legada | não reapontado (ação pós 5/5, com aprovação) | reapontar com `install_hooks.py`
+- Indicadores (`entrega.md` x `diagnostico.md` e `reescrita.md`, divergência da origem) | só quando o usuário pede; sem ferramenta confiável, `não medido` | calcular sem pedido quando há ferramenta
+- "jornada" no corte do kernel | só o sentido figurativo (jornada de trabalho e de viagem ficam) | cortar toda ocorrência
+- Leitura de `palavras-banidas.md` no TÉCNICO | todo texto do Modo, commit, PR e doc incluídos (origem: "qualquer texto") | só README, guia ou relatório
+- Teto de frase | acima de 32 palavras, quebre, salvo trecho protegido ou isenção por perfil (faixa do kernel lida como limite) | 32 só como faixa de reflexão, sem teto
+- Comentário de código "só 4 tipos de porquê" (turnitout) x kernel (`motivo:`, `invariante:`, `custo:`, `contorno:`) | o kernel vence; os 4 tipos ficam como exemplos e a regra aponta para `stevanato-skill-code` | manter os 4 tipos como lista fechada
+- Licença declarada no frontmatter do `SKILL.md` (correção r2) | Apache-2.0 só na parte derivada de anti-ai-slop-escrita-ptbr; turnitout-ptbr sem licença declarada, como no NOTICE | Apache-2.0 sobre a obra inteira
+- "sinergia", "holístico" e "virada de chave" em `palavras-banidas.md` (correção r2) | corte sem substituto (kernel, `AGENTS.md:80`) | trocas da origem ("o efeito concreto", "diga o que cobre", "o que mudou e quanto")
+- Leitura de `escrita-limpa.md` no TÉCNICO (correção r2) | todo texto do Modo (origem: "todo texto que você escrever ou reescrever") | só README, guia ou relatório
+- T4 da regressão (redação ambígua da origem) | confere só a preservação; cortar o molde não conta como piora | saída esperada como oráculo literal, molde incluso
+- Leitura de `palavras-banidas.md` e `escrita-limpa.md` no TÉCNICO (troca das decisões 17 e 22, poda pós-avaliação 4) | só README, guia ou relatório; commit, PR e comentário usam `## Lista curta` de `references/tecnico.md` (custo evitado: cerca de 31 mil caracteres por commit) | todo texto do Modo, como na origem

@@ -1,0 +1,28 @@
+# Guia de descoberta: regras de `robotsTxt`, `sitemap`, `linkHeaders`, `dnsAid`, `llmsTxt`, `llmsFullTxt` e `markdownNegotiation` (leia quando `scan.py --check` ou `references/implement.md` apontar este guia)
+- **Site grande (`llmsTxt`, `llmsFullTxt`, `markdownNegotiation`):** antes de fechar o check, leia `references/conteudo-agentes.md`.
+- **`robotsTxt`:** sirva na raiz do site um `/robots.txt` válido (RFC 9309), como `text/plain` com HTTP 200.
+  - Regra por crawler de IA, Content Signals ou gestão do `robots.txt` pelo painel da Cloudflare: leia `references/guia-bots.md`.
+- **`sitemap`:** sirva na raiz do site um `/sitemap.xml` (protocolo Sitemaps), como XML válido com HTTP 200.
+  - Liste 1 entrada `<url><loc>` canônica por página pública | atualize o arquivo a cada conteúdo publicado ou removido.
+  - Referencie o sitemap no `robots.txt`: `Sitemap: https://example.com/sitemap.xml`.
+- **`linkHeaders`:** ponha headers `Link` na resposta da página inicial (RFC 8288; RFC 9727, seção 3), cada um apontando para um recurso legível por máquina.
+  - Use relações registradas: `api-catalog` | `service-desc` | `service-doc` | `describedby`.
+  - Exemplo: `Link: </.well-known/api-catalog>; rel="api-catalog"`. Valem vários headers `Link` ou 1 header com valores separados por vírgula.
+  - Cloudflare: Transform Rules (`https://developers.cloudflare.com/rules/transform/`) ou Workers (`https://developers.cloudflare.com/workers/`) põem os headers; não altere o servidor de origem.
+- **`dnsAid`:** publique registros DNS-AID (DNS for AI Discovery) no namespace `_agents` do domínio, como `_index._agents.example.com` ou `_a2a._agents.example.com`: o agente acha o endpoint de agente pelo DNS.
+  - Use registro `SVCB` em ServiceMode, ou registro `HTTPS` para endpoint HTTPS, com `alpn` e os parâmetros de conexão do endpoint.
+  - Parâmetro customizado experimental: nome numérico `keyNNNNN` de SvcParamKey, até o registro.
+  - Assine com DNSSEC a zona pública de descoberta DNS-AID: o resolvedor validador devolve dado autenticado.
+  - Exemplo: `_a2a._agents.example.com. 3600 IN SVCB 1 agent.example.com. alpn="a2a" port=443 mandatory=alpn,port`
+  - O scanner valida por DNS-over-HTTPS (DoH): resolvedor padrão `https://cloudflare-dns.com/dns-query` | resolvedor de reserva `https://dns.google/resolve`, que o scanner assume sozinho em falha no nível do resolvedor.
+  - Em chamada de biblioteca, `ScanOptions.dohResolverUrl` troca o resolvedor e desliga a reserva.
+  - Diagnóstico: na resposta do scan, `details.queriesAttempted` do check lista cada consulta feita (em scan real: `SVCB` e `HTTPS` em `_index`, `_a2a` e `_mcp`, mais `TXT` em `_index`) e `details.dnssecValidated` diz se o DNSSEC validou.
+- **`llmsTxt`:** sirva `/llms.txt` como texto puro (`text/plain`, UTF-8) com HTTP 200.
+  - 1ª linha = título H1 (`# Site Name`) | 1 parágrafo curto de resumo do site | links para as seções de conteúdo mais importantes para agentes | link opcional para `/llms-full.txt`.
+- **`llmsFullTxt`:** sirva `/llms-full.txt` como texto puro (`text/plain`, UTF-8) com HTTP 200.
+  - Conteúdo estruturado e detalhado, próprio para ingestão por LLM: tópicos-chave, APIs e documentação do site.
+  - Linke o arquivo no `/llms.txt`.
+- **`markdownNegotiation`:** requisição com `Accept: text/markdown` -> devolva a página em markdown, com `Content-Type: text/markdown` (ver `https://llmstxt.org/`).
+  - Requisição sem esse header -> HTML, que segue como padrão.
+  - Inclua o header `x-markdown-tokens` com a contagem de tokens, se disponível.
+  - Cloudflare: ative Markdown for Agents na zona; nenhuma mudança de código.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Stevanato Code"
+  short_description: "Menor mudança completa, teste essencial e gate de diff"
+  default_prompt: "Use $stevanato-skill-code para corrigir este bug com a menor mudança completa."

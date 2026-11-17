@@ -1,0 +1,23 @@
+# Guia de API e auth: regras de implementação de `apiCatalog`, `oauthDiscovery`, `oauthProtectedResource` e `authMd` (leia quando `scan.py --check` ou `references/implement.md` apontar este guia)
+- **`apiCatalog`:** sirva `/.well-known/api-catalog` com `Content-Type: application/linkset+json` e HTTP 200.
+  - Corpo: array `linkset` com 1 entrada por API.
+  - Cada entrada: URL `anchor` + as relações `service-desc` (spec OpenAPI), `service-doc` (documentação) e `status` (endpoint de saúde). As 3 são obrigatórias (mais estrito: o critério do scanner não nomeia as relações).
+  - Exemplos: Apêndice A da RFC 9727 (https://www.rfc-editor.org/rfc/rfc9727#appendix-A).
+- **`oauthDiscovery`:** sirva JSON em `/.well-known/openid-configuration` (OIDC) ou em `/.well-known/oauth-authorization-server` (OAuth 2.0).
+  - Campos obrigatórios: `issuer` | `authorization_endpoint` | `token_endpoint` | `jwks_uri` | `grant_types_supported` | `response_types_supported` (mais estrito: o molde não cita o último).
+  - Site na Cloudflare: Cloudflare Access (https://developers.cloudflare.com/cloudflare-one/identity/) como provedor de identidade, ou Workers como proxy dos metadados de descoberta.
+- **`oauthProtectedResource`:** sirva JSON em `/.well-known/oauth-protected-resource` com HTTP 200.
+  - Campos obrigatórios: `resource` (URL que identifica o recurso) | `authorization_servers` (array de URLs de issuer OAuth ou OIDC) | `scopes_supported` (mais estrito: o critério do scanner nomeia só os 2 primeiros).
+  - Opcional: `WWW-Authenticate` com `resource_metadata` nas respostas 401.
+  - Site na Cloudflare: Workers (https://developers.cloudflare.com/workers/) servem o endpoint de metadados e Access (https://developers.cloudflare.com/cloudflare-one/) é o servidor de autorização.
+- **`authMd`:** sirva `/auth.md` na raiz do serviço, em Markdown, com H1 que contém `auth.md` (ex.: `# auth.md` ou `# Example auth.md`).
+  - Prefira publicar o OAuth Protected Resource Metadata (PRM) do servidor de recursos em `/.well-known/oauth-protected-resource`. PRM publicado leva os campos obrigatórios do bloco `oauthProtectedResource` + `bearer_methods_supported` com `header` (obrigatório: mais estrito que o molde e o scanner).
+  - Publique os metadados de cada servidor de autorização (AS) anunciado na URL `/.well-known/oauth-authorization-server` dele, com `issuer` válido e igual ao issuer anunciado no PRM.
+  - Com metadados de AS disponíveis: acrescente um bloco `agent_auth` com `skill`, `register_uri` e pelo menos 1 método de registro completo.
+  - Sem metadados OAuth: mantenha o `/auth.md` autocontido: identifique o público de agentes | documente o(s) endpoint(s) de registro ou de provisionamento | liste o(s) método(s) suportado(s) | explique o uso da credencial.
+  - Nunca sonde `POST /agent/auth` em scan passivo: o registro pode criar conta, enviar e-mail ou emitir credencial. A fonte segura são os documentos públicos de descoberta.
+  - Publique os metadados de cada fluxo que o serviço suporta:
+    - ID-JAG: `identity_types_supported: ["identity_assertion"]` | `identity_assertion.assertion_types_supported` com `urn:ietf:params:oauth:token-type:id-jag` | os tipos de credencial | `revocation_uri` e o evento de revogação em `events_supported`, quando suportados (o scanner pode avisar da falta; a detecção não depende deles).
+    - Verified email: `identity_assertion.assertion_types_supported` com `verified_email` | os tipos de credencial | `claim_uri`.
+    - Anonymous: `identity_types_supported: ["anonymous"]` | `anonymous.credential_types_supported` | `claim_uri`.
+  - Specs fora do campo `Docs`: RFC 9728, OAuth Protected Resource Metadata (https://www.rfc-editor.org/rfc/rfc9728) | RFC 8414, OAuth Authorization Server Metadata (https://www.rfc-editor.org/rfc/rfc8414).

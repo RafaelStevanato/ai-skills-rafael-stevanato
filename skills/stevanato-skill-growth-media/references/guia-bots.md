@@ -1,0 +1,15 @@
+# Guia de bots: regras de `robotsTxtAiRules`, `contentSignals` e `webBotAuth` (leia quando `scan.py --check` ou `references/implement.md` apontar este guia)
+- **Cloudflare (`robotsTxtAiRules` e `contentSignals`):** use o AI Crawl Control (`https://developers.cloudflare.com/ai-crawl-control/`) para gerenciar pelo painel o `robots.txt`, as regras por crawler de IA e os Content Signals, sem editar o `robots.txt` à mão.
+- **`robotsTxtAiRules`:** ponha no `robots.txt` 1 entrada `User-agent` explícita por crawler de IA: `GPTBot`, `OAI-SearchBot`, `Claude-Web`, `Google-Extended`, `Amazonbot`, `anthropic-ai`, `Bytespider`, `CCBot`, `Applebot-Extended`.
+  - O wildcard sozinho não basta: o bloco `User-agent: *` nunca substitui a entrada explícita por bot.
+  - **Regra Crawler de IA (vale em todo modo):** a política do `robots.txt` (`Allow` e `Disallow` por bot, valores do `Content-Signal`) é do dono (quem responde pelo site): publique só os valores dele e mude o arquivo só com o "sim" dele.
+  - Dono deu intenção (ex.: busca sim, treino não), não lista: monte a tabela bot -> `Allow`/`Disallow` e devolva ao dono antes de publicar; bot de finalidade sem lastro vai na pergunta, nunca bloqueado por palpite.
+  - Diagnóstico: na resposta do scan, `details.checkedBots` do check lista os bots que o scanner avalia (20 em scan real, entre eles os 9 acima) e `details.botPolicies` traz `effectiveAccess` e `ruleSource` de cada um.
+- **`contentSignals`:** declare a preferência de uso do conteúdo por IA com a diretiva `Content-Signal`, dentro do bloco `User-agent` a que ela se aplica.
+  - Declare os 3 sinais: `ai-train` | `search` | `ai-input`.
+  - Repita a diretiva em cada grupo `User-agent` que nomeia bot: pela RFC 9309, bot com grupo próprio ignora o grupo `*`.
+  - Formato: `Content-Signal: ai-train=no, search=yes, ai-input=no`. Valores: regra Crawler de IA, acima; o exemplo mostra só o formato.
+- **`webBotAuth`:** use para o site se identificar quando ele mesmo envia requisição de bot ou de agente.
+  - Publique um JWKS (JSON Web Key Set) em `/.well-known/http-message-signatures-directory`, com pelo menos 1 chave pública para verificação de assinatura.
+  - Assine as requisições que o seu bot ou agente envia, para o site receptor poder verificá-las, e inclua nelas os headers `Signature-Agent` e `Signature-Input`.
+  - Site na Cloudflare: use o Web Bot Auth da Cloudflare (`https://developers.cloudflare.com/bots/reference/bot-verification/web-bot-auth/`) para a verificação embutida da assinatura de requisição de bot.

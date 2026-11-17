@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Testa o instalar.py contra um REPO falso e uma HOME temporária; imprime `ok N` no fim."""
+import io
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+REAL = Path(__file__).resolve().parent / "instalar.py"
+SKILL = "---\nname: {nome}\ndescription: {desc}\n---\n# {nome}\n"
+
+
+class Caso(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        tmp = Path(self._tmp.name)
+        self.repo, self.home = tmp / "repo", tmp / "home"
+        self.home.mkdir()
+        for nome in ("alfa-skill", "beta-skill"):
+            self.skill(nome)
+        alfa = self.repo / "skills" / "alfa-skill"
+        (alfa / "agents").mkdir()
+        (alfa / "agents" / "openai.yaml").write_text("interface: {}\n")
+        (alfa / "scripts").mkdir()
+        (alfa / "scripts" / "test_x.py").write_text("print('ok 1')\n")
+        (self.repo / "kernel").mkdir()
+        (self.repo / "kernel" / "CLAUDE.md").write_text("kernel claude\n")
+        (self.repo / "kernel" / "AGENTS.md").write_text("kernel agents\n")
+        (self.repo / "scripts").mkdir()
+        shutil.copy(REAL, self.repo / "scripts" / "instalar.py")
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def skill(self, nome, pasta=None, desc="Faz coisas."):
+        d = self.repo / "skills" / (pasta or nome)
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "SKILL.md").write_text(SKILL.format(nome=nome, desc=desc))
+
+    def rodar(self, *args):
+        env = {**os.environ, "HOME": str(self.home), "USERPROFILE": str(self.home)}
+        return subprocess.run([sys.executable, "-B", str(self.repo / "scripts" / "instalar.py"), *args],
+                              env=env, capture_output=True, text=True, encoding="utf-8")
+
+    def backups(self):
+        return self.home / ".stevanato-backup"
+
+    def test_claude_sem_agents_e_roda_teste(self):
+        r = self.rodar("--plataforma", "claude", "--kernel")
+        alfa = self.home / ".claude" / "skills" / "alfa-skill"
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertTrue((alfa / "SKILL.md").is_file())
+        self.assertFalse((alfa / "agents").exists())
+        self.assertEqual((self.home / ".claude" / "CLAUDE.md").read_text(), "kernel claude\n")
+        self.assertIn("teste ok: alfa-skill/test_x.py (ok 1)", r.stdout)
+        self.assertIn("exit 0", r.stdout.splitlines()[-1])
+
+    def test_codex_com_agents_e_move_copia_antiga(self):
+        antiga = self.home / ".codex" / "skills" / "alfa-skill"
+        antiga.mkdir(parents=True)
+        (antiga / "SKILL.md").write_text("velha\n")
+        (self.home / ".codex" / "AGENTS.override.md").write_text("x\n")
+        r = self.rodar("--plataforma", "codex", "--kernel")
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertTrue((self.home / ".agents" / "skills" / "alfa-skill" / "agents" / "openai.yaml").is_file())
+        self.assertFalse(antiga.exists())
+        movida = list(self.backups().glob("*/.codex/skills/alfa-skill/SKILL.md"))
+        self.assertEqual(len(movida), 1)
+        self.assertEqual((self.home / ".codex" / "AGENTS.md").read_text(), "kernel agents\n")
+        self.assertIn("aviso:", r.stdout)
+        self.assertTrue((self.home / ".codex" / "AGENTS.override.md").exists())
+
+    def test_gemini_kernel_move_config(self):
+        cfg = self.home / ".gemini" / "config"
+        cfg.mkdir(parents=True)
+        (cfg / "GEMINI.md").write_text("duplicado\n")
+        r = self.rodar("--plataforma", "gemini", "--kernel")
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertEqual((self.home / ".gemini" / "GEMINI.md").read_text(), "kernel agents\n")
+        self.assertFalse((cfg / "GEMINI.md").exists())
+        self.assertEqual(len(list(self.backups().glob("*/.gemini/config/GEMINI.md"))), 1)
+        self.assertFalse((cfg / "skills" / "alfa-skill" / "agents").exists())
+
+    def test_segunda_execucao_igual_sem_backup(self):
+        self.rodar("--plataforma", "claude", "--kernel")
+        r = self.rodar("--plataforma", "claude", "--kernel")
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertIn(f"igual: {self.home / '.claude' / 'skills' / 'alfa-skill'}", r.stdout)
+        self.assertIn(f"igual: {self.home / '.claude' / 'CLAUDE.md'}", r.stdout)
+        self.assertFalse(self.backups().exists())
+        self.assertIn("backup nenhum", r.stdout.splitlines()[-1])
+
+    def test_name_diferente_da_pasta(self):
+        self.skill("outro-nome", pasta="gama-skill")
+        r = self.rodar("--plataforma", "claude")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("erro: gama-skill:", r.stdout)
+        self.assertFalse((self.home / ".claude").exists())
+
+    def test_description_com_sinal_menor(self):
+        self.skill("gama-skill", desc="Usa <tag> aqui.")
+        r = self.rodar("--plataforma", "claude")
+        self.assertEqual(r.returncode, 1)
+        self.assertFalse((self.home / ".claude").exists())
+
+    def test_simular_nao_cria_nada(self):
+        r = self.rodar("--plataforma", "codex", "--kernel", "--simular")
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertIn("simular: instalada:", r.stdout)
+        self.assertEqual(list(self.home.iterdir()), [])
+
+    def test_plataforma_invalida(self):
+        self.assertEqual(self.rodar("--plataforma", "vim").returncode, 2)
+
+    def test_synced_intocado(self):
+        synced = self.home / ".claude" / "skills" / "synced"
+        synced.mkdir(parents=True)
+        (synced / "a.txt").write_text("espelho\n")
+        r = self.rodar("--plataforma", "claude", "--kernel")
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertEqual([p.name for p in synced.iterdir()], ["a.txt"])
+        self.assertEqual((synced / "a.txt").read_text(), "espelho\n")
+        self.assertFalse(list(self.home.rglob("manifest.json")))
+
+
+if __name__ == "__main__":
+    res = unittest.TextTestRunner(stream=io.StringIO()).run(unittest.defaultTestLoader.loadTestsFromTestCase(Caso))
+    for _, tb in res.failures + res.errors:
+        print(tb, file=sys.stderr)
+    if not res.wasSuccessful():
+        sys.exit(1)
+    print(f"ok {res.testsRun}")

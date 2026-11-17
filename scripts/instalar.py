@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Instala as skills Stevanato (e, com --kernel, o kernel de regras) na plataforma escolhida."""
+import argparse
+import re
+import shutil
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+IGNORAR = {"__pycache__", "node_modules", ".DS_Store"}
+CHAVES = {"name", "description", "license", "allowed-tools", "metadata"}
+# invariante: antigas: pastas de skills de instalação anterior; mover: arquivos duplicados do kernel; avisar: arquivos que só avisamos
+PLAT = {
+    "claude": dict(skills=".claude/skills", agents=False, fonte="CLAUDE.md", kernel=".claude/CLAUDE.md",
+                   antigas=[], mover=[], avisar=[]),
+    "codex": dict(skills=".agents/skills", agents=True, fonte="AGENTS.md", kernel=".codex/AGENTS.md",
+                  antigas=[".codex/skills"], mover=[], avisar=[".codex/AGENTS.override.md"]),
+    "gemini": dict(skills=".gemini/config/skills", agents=False, fonte="AGENTS.md", kernel=".gemini/GEMINI.md",
+                   antigas=[], mover=[".gemini/config/GEMINI.md"],
+                   avisar=[".gemini/AGENTS.md", ".gemini/config/AGENTS.md"]),
+}
+
+
+def frontmatter(linhas):
+    """Devolve as chaves do frontmatter como texto, ou None se não abre ou não fecha com ---."""
+    if not linhas or linhas[0].rstrip() != "---":
+        return None
+    fim = next((i for i, l in enumerate(linhas[1:], 1) if l.rstrip() == "---"), None)
+    if fim is None:
+        return None
+    dados, juntas, atual = {}, {}, None
+    for l in linhas[1:fim]:
+        m = re.match(r"([\w-]+):\s*(.*)$", l)
+        if m:
+            atual, v = m.group(1), m.group(2).strip()
+            juntas[atual] = "\n" if v.startswith("|") else " "
+            if re.fullmatch(r"[>|][+-]?", v):
+                v = ""
+            elif len(v) > 1 and v[0] == v[-1] and v[0] in "\"'":
+                v = v[1:-1]
+            dados[atual] = [v] if v else []
+        elif atual and l.strip():
+            dados[atual].append(l.strip())
+    return {k: juntas[k].join(v) for k, v in dados.items()}
+
+
+def validar(pasta):
+    try:
+        linhas = (pasta / "SKILL.md").read_text(encoding="utf-8").splitlines()
+    except (OSError, UnicodeDecodeError) as e:
+        return [f"SKILL.md ilegível ({e})"]
+    erros = [f"SKILL.md com {len(linhas)} linhas (limite: menos de 100)"] if len(linhas) >= 100 else []
+    fm = frontmatter(linhas)
+    if fm is None:
+        return erros + ["frontmatter ausente: SKILL.md deve abrir com --- na linha 1 e fechar com ---"]
+    if set(fm) - CHAVES:
+        erros.append(f"chaves fora da lista permitida: {', '.join(sorted(set(fm) - CHAVES))}")
+    nome, desc = fm.get("name", ""), fm.get("description", "")
+    if nome != pasta.name:
+        erros.append(f"name '{nome}' diferente da pasta '{pasta.name}'")
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", nome) or len(nome) > 64:
+        erros.append("name fora do padrão ^[a-z0-9]+(-[a-z0-9]+)*$ ou com mais de 64 caracteres")
+    if not desc:
+        erros.append("description ausente")
+    if len(desc) > 1024:
+        erros.append(f"description com {len(desc)} caracteres (limite 1024)")
+    if "<" in desc or ">" in desc:
+        erros.append("description com < ou >")
+    return erros
+
+
+def arvore(base, agents):
+    """Mapa caminho relativo -> bytes dos arquivos, sem as exclusões (e sem agents/ se agents=False)."""
+    achados = {}
+    for p in sorted(base.rglob("*")):
+        rel = p.relative_to(base)
+        if p.is_file() and not set(rel.parts) & IGNORAR and (agents or rel.parts[0] != "agents"):
+            achados[rel.as_posix()] = p.read_bytes()
+    return achados
+
+
+def copiar(src, dest, agents):
+    def ign(pasta, nomes):
+        return [n for n in nomes if n in IGNORAR or (not agents and n == "agents" and Path(pasta) == src)]
+    shutil.copytree(src, dest, ignore=ign)  # motivo: copytree usa copy2 e preserva bits de modo
+
+
+def testar(pasta, skill):
+    """Roda cada scripts/test_*.py da skill instalada; devolve True se algum falhou."""
+    falhou = False
+    for t in sorted((pasta / "scripts").glob("test_*.py")):
+        try:
+            r = subprocess.run([sys.executable, "-B", str(t)], cwd=t.parent, stdin=subprocess.DEVNULL,
+                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                               encoding="utf-8", errors="replace", timeout=180)
+            cod, saida = r.returncode, r.stdout
+        except subprocess.TimeoutExpired:
+            cod, saida = "timeout", "passou de 180 s"
+        ultima = next((l.strip() for l in reversed(saida.splitlines()) if l.strip()), "")
+        if cod == 0:
+            print(f"teste ok: {skill}/{t.name} ({ultima})")
+        else:
+            falhou = True
+            print(f"teste FALHOU: {skill}/{t.name} (exit {cod}: {ultima})")
+    return falhou
+
+
+def main():
+    ap = argparse.ArgumentParser(prog="instalar.py", add_help=False,
+                                 description="Instala as skills Stevanato na plataforma de agente escolhida, "
+                                             "com backup do que for substituído em ~/.stevanato-backup/.")
+    g = ap.add_argument_group("opções")
+    g.add_argument("-h", "--help", action="help", help="mostra esta ajuda e sai")
+    g.add_argument("--plataforma", required=True, choices=sorted(PLAT), help="agente de destino: claude, codex ou gemini")
+    g.add_argument("--kernel", action="store_true", help="instala também o kernel de regras globais")
+    g.add_argument("--simular", action="store_true", help="valida e mostra as ações, sem criar, mover nem copiar nada")
+    g.add_argument("--sem-testes", action="store_true", help="não roda os scripts/test_*.py das skills instaladas")
+    a = ap.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8")  # motivo: console do Windows pode vir em cp1252
+
+    home, cfg = Path.home(), PLAT[a.plataforma]
+    backup = home / ".stevanato-backup" / datetime.now().strftime("%Y%m%d-%H%M%S")
+    pref, usou, feitas = ("simular: " if a.simular else ""), [], []
+
+    def fim(codigo):
+        print(f"instalar: {len(feitas)} skills | plataforma {a.plataforma} | kernel {'sim' if a.kernel else 'não'}"
+              f" | backup {backup if usou else 'nenhum'} | exit {codigo}")
+        return codigo
+
+    def guardar(p):
+        destino = backup / p.relative_to(home)
+        print(f"{pref}backup: {p} -> {destino}")
+        usou.append(p)
+        if not a.simular:
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(p), str(destino))
+
+    skills = sorted(p.parent for p in (REPO / "skills").glob("*/SKILL.md"))
+    if not skills:
+        print(f"erro: nenhuma skill com SKILL.md em {REPO / 'skills'}")
+        return fim(2)
+    fonte = REPO / "kernel" / cfg["fonte"]
+    erros = [f"erro: {s.name}: {e}" for s in skills for e in validar(s)]
+    if a.kernel and not fonte.is_file():
+        erros.append(f"erro: kernel: {fonte} não existe")
+    if erros:
+        print("\n".join(erros))
+        return fim(1)
+
+    for s in skills:
+        dest = home / cfg["skills"] / s.name
+        for antiga in cfg["antigas"]:
+            if (home / antiga / s.name).exists():
+                guardar(home / antiga / s.name)  # motivo: o Codex lê as 2 pastas e mostraria a skill 2 vezes
+        feitas.append(s)
+        if dest.exists() and arvore(dest, True) == arvore(s, cfg["agents"]):
+            print(f"igual: {dest}")
+            continue
+        if dest.exists():
+            guardar(dest)
+        print(f"{pref}instalada: {dest}")
+        if not a.simular:
+            copiar(s, dest, cfg["agents"])
+
+    if a.kernel:
+        dest = home / cfg["kernel"]
+        for m in cfg["mover"]:
+            if (home / m).exists():
+                guardar(home / m)  # motivo: o Antigravity soma os 2 arquivos e as regras entrariam 2 vezes
+        for av in cfg["avisar"]:
+            if (home / av).exists():
+                print(f"aviso: {home / av} existe e conflita com o kernel instalado; revise à mão")
+        if dest.is_file() and dest.read_bytes() == fonte.read_bytes():
+            print(f"igual: {dest}")
+        else:
+            if dest.exists():
+                guardar(dest)
+            print(f"{pref}kernel: {dest}")
+            if not a.simular:
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(fonte, dest)
+
+    falhou = False
+    if not (a.simular or a.sem_testes):
+        for s in feitas:
+            falhou |= testar(home / cfg["skills"] / s.name, s.name)
+    return fim(1 if falhou else 0)  # custo: teste falho não desfaz a instalação, só muda o exit
+
+
+if __name__ == "__main__":
+    sys.exit(main())

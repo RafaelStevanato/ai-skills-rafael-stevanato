@@ -1,0 +1,26 @@
+# Guia de ARD e Poppy: regras de implementação de `ard` e `personalAgentProtocol` (leia quando `scan.py --check` ou `references/implement.md` apontar este guia)
+- **`ard`:** manifesto de capacidades com que agentes descobrem os servidores MCP, os agentes A2A, as skills e as ferramentas de API do site.
+  - Ao montar o manifesto, parta do exemplo `assets/ai-catalog.json`.
+  - Sirva `/.well-known/ai-catalog.json` na raiz da origem com `Content-Type: application/json`, HTTP 200 e `Access-Control-Allow-Origin: *`.
+  - Raiz do documento: string `specVersion` | array `entries` não vazio | objeto `host` com `displayName` e um `identifier` estável.
+  - `specVersion` é a versão do modelo de dados ai-catalog, não a da spec ARD: por isso o exemplo traz `1.0`. O scanner só exige string não vazia.
+  - Cada entrada: `identifier` no formato `urn:air:<your-fqdn>:<namespace>:<name>` | `displayName` | `type` (media type) | exatamente 1 de `url` ou `data`, nunca os 2 e nunca nenhum (spec §3.4) | 2 a 5 `representativeQueries`, para os catálogos (registries) montarem embeddings semânticos.
+  - A spec ARD é um draft v0.9: o scanner valida só a estrutura e relata identificador e media type fora da norma sem reprovar o check.
+  - Mecanismos adicionais (spec §6.1): o caminho well-known é o principal; use qualquer um destes para apontar para um manifesto hospedado em outro lugar. O scanner relata o que achou em `details` do check (`discoveryMechanisms`, `searchEndpoints`).
+    - `robots.txt`: diretiva `Agentmap: https://example.com/ai-catalog.json`.
+    - HTML: `<link rel="ai-catalog" href="/.well-known/ai-catalog.json">` no `<head>`.
+    - DNS: registro TXT `_catalog._agents.example.com` com `url=https://example.com/.well-known/ai-catalog.json`.
+    - DNS: registro SRV `_search._agents.example.com` anuncia um endpoint de busca semântica (só relatado: o scanner nunca o consulta).
+- **`personalAgentProtocol`:** publique a descoberta pública do Personal Agent Protocol (Poppy), draft 0.1, em `/.well-known/poppy.json`; o check também valida o vínculo com o issuer OAuth.
+  - Só site: sirva em `https://YOUR-DOMAIN/.well-known/poppy.json` o JSON de `assets/poppy.json` (`protocol_version`, `organization` com `name` e `domain`, `web: {}`), com o nome e o domínio do dono no lugar dos de exemplo.
+  - `organization.domain` = hostname da URL well-known requisitada, sem o `www.` inicial.
+  - Redirecionamento HTTPS para um provedor de hospedagem é aceito; o hostname do provedor nunca substitui o domínio da organização.
+  - Responda JSON, nunca o fallback HTML da SPA.
+  - Campo desconhecido e extensão opcional são permitidos.
+  - Interface com sessão: declare só a que tem implementação em funcionamento: entradas de `agent.protocols` com `type` e `endpoint` HTTPS | entradas de `apis` com `type`, `url` HTTPS e `description` | `web.browser_session_endpoint` para sessão de navegador.
+  - Declarou agente, API ou endpoint de sessão de navegador: defina `auth.issuer` e publique no issuer os metadados RFC 8414 com `issuer` idêntico a `auth.issuer` | `poppy_domains` contendo `organization.domain` | `token_endpoint` e `revocation_endpoint` em HTTPS | `authorization_endpoint` quando declarar `auth.direct` | `device_authorization_endpoint` quando declarar `auth.device`.
+  - Local dos metadados: issuer `https://auth.example.com/tenant` -> `https://auth.example.com/.well-known/oauth-authorization-server/tenant`.
+  - Ponha os arrays de escopo nas declarações de sign-in direto, por dispositivo e mediado.
+  - No sign-in mediado, descreva o endpoint e os campos de credencial. Nunca ponha credencial nem segredo real em metadado de descoberta.
+  - `pass` confirma só a descoberta pública e o vínculo com o issuer: não confirma sessão, sign-in, autorização de API nem conversa em funcionamento.
+  - Diagnóstico: na resposta do scan, leia `details.issuerValidation` em `checks.discovery.personalAgentProtocol`: `verified` | `notRequired` | `unverified` | `invalid` | `notChecked`. Use a evidência da auditoria (`evidence`) para achar campo inválido, redirecionamento e divergência entre issuer e domínio.

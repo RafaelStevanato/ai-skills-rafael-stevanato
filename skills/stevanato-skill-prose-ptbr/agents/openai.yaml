@@ -1,0 +1,4 @@
+interface:
+  display_name: "Stevanato Prose PT-BR"
+  short_description: "Prosa PT-BR com trava factual, voz de quem assina e turnitout"
+  default_prompt: "Use $stevanato-skill-prose-ptbr para escrever ou reescrever este texto com trava factual, voz de quem assina e filtro turnitout no fecho."

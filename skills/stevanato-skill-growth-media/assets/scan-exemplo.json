@@ -1,0 +1,1083 @@
+{
+  "url": "https://example.com",
+  "targetUrl": "https://example.com",
+  "scannedAt": "2026-11-17T20:46:05.535Z",
+  "level": 0,
+  "levelName": "Not Ready",
+  "checks": {
+    "discoverability": {
+      "robotsTxt": {
+        "status": "fail",
+        "message": "robots.txt not found",
+        "messageRef": {
+          "code": "check.robotsTxt.notFound"
+        },
+        "evidence": [
+          {
+            "action": "fetch",
+            "label": "GET /robots.txt",
+            "request": {
+              "url": "https://example.com/robots.txt",
+              "method": "GET"
+            },
+            "response": {
+              "status": 404,
+              "statusText": "Not Found",
+              "headers": {
+                "content-type": "text/html; charset=utf-8",
+                "cf-ray": "a5c194fcc99067e4-MIA",
+                "cf-cache-status": "HIT",
+                "age": "1"
+              }
+            },
+            "finding": {
+              "outcome": "negative",
+              "summary": "Server returned 404 -- robots.txt not found"
+            }
+          }
+        ],
+        "durationMs": 0
+      },
+      "sitemap": {
+        "status": "fail",
+        "message": "sitemap.xml not found",
+        "messageRef": {
+          "code": "check.sitemap.notFound"
+        },
+        "evidence": [
+          {
+            "action": "fetch",
+            "label": "GET /sitemap-index.xml",
+            "request": {
+              "url": "https://example.com/sitemap-index.xml",
+              "method": "GET"
+            },
+            "response": {
+              "status": 404,
+              "statusText": "Not Found",
+              "headers": {
+                "content-type": "text/html; charset=utf-8",
+                "cf-ray": "a5c194fd19a867e4-MIA",
+                "cf-cache-status": "HIT",
+                "age": "0"
+              }
+            },
+            "finding": {
+              "outcome": "negative",
+              "summary": "https://example.com/sitemap-index.xml returned 404"
+            }
+          }
+        ],
+        "durationMs": 58
+      },
+      "linkHeaders": {
+        "status": "fail",
+        "message": "No Link headers found on target page",
+        "messageRef": {
+          "code": "check.linkHeaders.notFound"
+        },
+        "evidence": [
+          {
+            "action": "fetch",
+            "label": "GET /",
+            "request": {
+              "url": "https://example.com",
+              "method": "GET"
+            },
+            "response": {
+              "status": 200,
+              "statusText": "OK",
+              "headers": {
+                "content-type": "text/html; charset=utf-8",
+                "cf-ray": "a5c194fdd9f867e4-MIA",
+                "cf-cache-status": "HIT",
+                "age": "1"
+              }
+            },
+            "finding": {
+              "outcome": "negative",
+              "summary": "No Link header present in response"
+            }
+          }
+        ],
+        "durationMs": 158
+      },
+      "dnsAid": {
+        "status": "fail",
+        "message": "DNS for AI Discovery (DNS-AID) well-known entrypoint records not found",
+        "messageRef": {
+          "code": "check.dnsAid.notFound"
+        },
+        "details": {
+          "domainsChecked": [
+            "example.com"
+          ],
+          "queriesAttempted": [
+            "SVCB _index._agents.example.com",
+            "HTTPS _index._agents.example.com",
+            "SVCB _a2a._agents.example.com",
+            "HTTPS _a2a._agents.example.com",
+            "SVCB _mcp._agents.example.com",
+            "HTTPS _mcp._agents.example.com",
+            "TXT _index._agents.example.com"
+          ],
+          "dnssecValidated": false,
+          "serviceRecordCount": 0,
+          "aliasRecordCount": 0,
+          "txtIndexEntryCount": 0,
+          "txtIndexEntries": [],
+          "records": []
+        },
+        "evidence": [
+          {
+            "action": "fetch",
+            "label": "DoH SVCB _index._agents.example.com",
+            "request": {
+              "url": "https://dns.google/resolve?name=_index._agents.example.com&type=SVCB&do=1",
+              "method": "GET",
+              "headers": {
+                "Accept": "application/dns-json"
+              }
+            },
+            "response": {
+              "status": 200,
+              "statusText": "OK",
+              "headers": {
+                "content-type": "application/json; charset=UTF-8"
+              },
+              "bodyPreview": "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":true,\"CD\":false,\"Question\":[{\"name\":\"_index._agents.example.com.\",\"type\":64}],\"Authority\":[{\"name\":\"example.com.\",\"type\":6,\"TTL\":1800,\"data\":\"elliott.ns"
+            },
+            "finding": {
+              "outcome": "neutral",
+              "summary": "Primary DoH resolver failed (The operation was aborted), retried with fallback. No SVCB answers (NOERROR)"
+            }
+          }
+        ],
+        "durationMs": 5065
+      }
+    },
+    "contentAccessibility": {
+      "markdownNegotiation": {
+        "status": "fail",
+        "message": "Site does not support Markdown for Agents",
+        "messageRef": {
+          "code": "check.markdownNegotiation.unsupported"
+        },
+        "details": {
+          "contentType": "text/html; charset=utf-8"
+        },
+        "evidence": [
+          {
+            "action": "fetch",
+            "label": "GET target page (Accept: text/markdown)",
+            "request": {
+              "url": "https://example.com",
+              "method": "GET",
+              "headers": {
+                "accept": "text/markdown",
+                "cache-control": "no-cache"
+              }
+            },
+            "finding": {
+              "outcome": "negative",
+              "summary": "Response content-type is text/html; charset=utf-8, not text/markdown -- site does not support markdown content negotiation"
+            },
+            "response": {
+              "status": 200,
+              "statusText": "OK",
+              "headers": {
+                "content-type": "text/html; charset=utf-8",
+                "cf-ray": "a5c1951e68ea41e4-MIA"
+              }
+            }
+          }
+        ],
+        "durationMs": 449
+      }
+    },
+    "botAccessControl": {
+      "robotsTxtAiRules": {
+        "status": "fail",
+        "message": "Cannot check AI rules without robots.txt",
+        "messageRef": {
+          "code": "check.aiRules.robotsTxtUnavailable"
+        },
+        "details": {
+          "targetPath": "/",
+          "robotsStatus": "notFound",
+          "botPolicies": [
+            {
+              "userAgent": "gptbot",
+              "effectiveAccess": "allowed",
+              "ruleSource": "default",
+              "rules": []
+            },
+            {
+              "userAgent": "chatgpt-user",
+              "effectiveAccess": "allowed",
+              "ruleSource": "default",
+              "rules": []
+            },
+            {
+              "userAgent": "oai-searchbot",
+              "effectiveAccess": "allowed",
+              "ruleSource": "default",
+              "rules": []
+            },
+            {
+              "userAgent": "google-extended",
+              "effectiveAccess": "allowed",
+              "ruleSource": "default",
+              "rules": []
+            },
+            {
+              "userAgent": "ccbot",
+              "effectiveAccess": "allowed",
+              "ruleSource": "default",
+              "rules": []
+            },
+            {
+              "userAgent": "anthropic-ai",
+              "effectiveAccess": "allowed",
+              "ruleSource": "default",
+              "rules": []
+            },
+            {
+              "userAgent": "claude-web",
+              "effectiveAccess": "allowed",
+              "ruleSource": "default",
+              "rules": []
+            },
+            {
+              "userAgent": "bytespider",
+              "effectiveAccess": "allowed",
+              "ruleSource": "default",
+              "rules": []
+            },
+            {
+              "userAgent": "perplexitybot",
+              "effectiveAccess": "allowed",
+              "ruleSource": "default",
+              "rules": []
+            },
+            {
+              "userAgent": "cohere-ai",
+              "effectiveAccess": "allowed",
+              "ruleSource": "default",
+              "rules": []
+            },
+            {
+              "userAgent": "applebot-extended",
+              "effectiveAccess": "allowed",
+              "ruleSource": "default",
+              "rules": []
+            },
+            {
+              "userAgent": "amazonbot",
+              "effectiveAccess": "allowed",
+              "ruleSource": "default",
+              "rules": []
+            },
+            {
+              "userAgent": "meta-externalagent",
+              "effectiveAccess": "allowed",
+              "ruleSource": "default",
+              "rules": []
+            },
+            {
+              "userAgent": "facebookbot",
+              "effectiveAccess": "allowed",
+              "ruleSource": "default",
+              "rules": []
+            },
+            {
+              "userAgent": "omgilibot",
+              "effectiveAccess": "allowed",
+              "ruleSource": "default",
+              "rules": []
+            },
+            {
+              "userAgent": "diffbot",
+              "effectiveAccess": "allowed",
+              "ruleSource": "default",
+              "rules": []
+            },
+            {
+              "userAgent": "claudebot",
+              "effectiveAccess": "allowed",
+              "ruleSource": "default",
+              "rules": []
+            },
+            {
+              "userAgent": "claude-searchbot",
+              "effectiveAccess": "allowed",
+              "ruleSource": "default",
+              "rules": []
+            },
+            {
+              "userAgent": "claude-user",
+              "effectiveAccess": "allowed",
+              "ruleSource": "default",
+              "rules": []
+            },
+            {
+              "userAgent": "perplexity-user",
+              "effectiveAccess": "allowed",
+              "ruleSource": "default",
+              "rules": []
+            }
+          ],
+          "checkedBots": [
+            "gptbot",
+            "chatgpt-user",
+            "oai-searchbot",
+            "google-extended",
+            "ccbot",
+            "anthropic-ai",
+            "claude-web",
+            "bytespider",
+            "perplexitybot",
+            "cohere-ai",
+            "applebot-extended",
+            "amazonbot",
+            "meta-externalagent",
+            "facebookbot",
+            "omgilibot",
+            "diffbot",
+            "claudebot",
+            "claude-searchbot",
+            "claude-user",
+            "perplexity-user"
+          ]
+        },
+        "evidence": [
+          {
+            "action": "fetch",
+            "label": "GET /robots.txt",
+            "request": {
+              "url": "https://example.com/robots.txt",
+              "method": "GET"
+            },
+            "response": {
+              "status": 404,
+              "statusText": "Not Found",
+              "headers": {
+                "content-type": "text/html; charset=utf-8",
+                "cf-ray": "a5c194fcc99067e4-MIA",
+                "cf-cache-status": "HIT",
+                "age": "1"
+              }
+            },
+            "finding": {
+              "outcome": "negative",
+              "summary": "Server returned 404 -- robots.txt not found"
+            }
+          }
+        ],
+        "durationMs": 0
+      },
+      "contentSignals": {
+        "status": "fail",
+        "message": "Cannot check Content Signals without robots.txt",
+        "messageRef": {
+          "code": "check.contentSignals.robotsTxtUnavailable"
+        },
+        "evidence": [
+          {
+            "action": "fetch",
+            "label": "GET /robots.txt",
+            "request": {
+              "url": "https://example.com/robots.txt",
+              "method": "GET"
+            },
+            "response": {
+              "status": 404,
+              "statusText": "Not Found",
+              "headers": {
+                "content-type": "text/html; charset=utf-8",
+                "cf-ray": "a5c194fcc99067e4-MIA",
+                "cf-cache-status": "HIT",
+                "age": "1"
+              }
+            },
+            "finding": {
+              "outcome": "negative",
+              "summary": "Server returned 404 -- robots.txt not found"
+            }
+          }
+        ],
+        "durationMs": 0
+      },
+      "webBotAuth": {
+        "status": "neutral",
+        "message": "Web Bot Auth directory not found (informational only)",
+        "messageRef": {
+          "code": "scanner.webBotAuthInformational",
+          "params": {
+            "original": {
+              "code": "check.webBotAuth.notFound"
+            }
+          }
+        },
+        "evidence": [
+          {
+            "action": "fetch",
+            "label": "GET /.well-known/http-message-signatures-directory",
+            "request": {
+              "url": "https://example.com/.well-known/http-message-signatures-directory",
+              "method": "GET"
+            },
+            "response": {
+              "status": 404,
+              "statusText": "Not Found",
+              "headers": {
+                "content-type": "text/html; charset=utf-8",
+                "cf-ray": "a5c194fd29b867e4-MIA",
+                "cf-cache-status": "HIT",
+                "age": "0"
+              }
+            },
+            "finding": {
+              "outcome": "negative",
+              "summary": "Server returned 404 -- Web Bot Auth directory not found"
+            }
+          }
+        ],
+        "durationMs": 57
+      }
+    },
+    "discovery": {
+      "apiCatalog": {
+        "status": "fail",
+        "message": "API Catalog not found",
+        "messageRef": {
+          "code": "check.apiCatalog.notFound"
+        },
+        "evidence": [
+          {
+            "action": "fetch",
+            "label": "GET /.well-known/api-catalog",
+            "request": {
+              "url": "https://example.com/.well-known/api-catalog",
+              "method": "GET",
+              "headers": {
+                "Accept": "application/linkset+json, application/json"
+              }
+            },
+            "response": {
+              "status": 404,
+              "statusText": "Not Found",
+              "headers": {
+                "content-type": "text/html; charset=utf-8",
+                "cf-ray": "a5c194fd89df67e4-MIA",
+                "cf-cache-status": "HIT",
+                "age": "0"
+              }
+            },
+            "finding": {
+              "outcome": "negative",
+              "summary": "Server returned 404 -- API Catalog not found"
+            }
+          }
+        ],
+        "durationMs": 105
+      },
+      "oauthDiscovery": {
+        "status": "fail",
+        "message": "No OAuth/OIDC discovery metadata found",
+        "messageRef": {
+          "code": "check.oauthDiscovery.notFound"
+        },
+        "evidence": [
+          {
+            "action": "fetch",
+            "label": "GET /.well-known/openid-configuration",
+            "request": {
+              "url": "https://example.com/.well-known/openid-configuration",
+              "method": "GET"
+            },
+            "response": {
+              "status": 404,
+              "statusText": "Not Found",
+              "headers": {
+                "content-type": "text/html; charset=utf-8",
+                "cf-ray": "a5c194fd39b967e4-MIA",
+                "cf-cache-status": "HIT",
+                "age": "0"
+              }
+            },
+            "finding": {
+              "outcome": "negative",
+              "summary": "openid-configuration returned 404"
+            }
+          }
+        ],
+        "durationMs": 69
+      },
+      "oauthProtectedResource": {
+        "status": "fail",
+        "message": "No OAuth Protected Resource Metadata found",
+        "messageRef": {
+          "code": "check.oauthProtectedResource.notFound"
+        },
+        "evidence": [
+          {
+            "action": "fetch",
+            "label": "GET /",
+            "request": {
+              "url": "https://example.com",
+              "method": "GET"
+            },
+            "response": {
+              "status": 200,
+              "statusText": "OK",
+              "headers": {
+                "content-type": "text/html; charset=utf-8",
+                "cf-ray": "a5c194fd59c967e4-MIA",
+                "cf-cache-status": "HIT",
+                "age": "1"
+              }
+            },
+            "finding": {
+              "outcome": "neutral",
+              "summary": "Target resource returned 200 (no WWW-Authenticate header)"
+            }
+          }
+        ],
+        "durationMs": 73
+      },
+      "authMd": {
+        "status": "fail",
+        "message": "auth.md not found",
+        "messageRef": {
+          "code": "check.authMd.notFound"
+        },
+        "evidence": [
+          {
+            "action": "fetch",
+            "label": "GET /auth.md",
+            "request": {
+              "url": "https://example.com/auth.md",
+              "method": "GET",
+              "headers": {
+                "Accept": "text/markdown, text/plain, */*"
+              }
+            },
+            "response": {
+              "status": 404,
+              "statusText": "Not Found",
+              "headers": {
+                "content-type": "text/html; charset=utf-8",
+                "cf-ray": "a5c194fd69cd67e4-MIA",
+                "cf-cache-status": "HIT",
+                "age": "0"
+              }
+            },
+            "finding": {
+              "outcome": "negative",
+              "summary": "Server returned 404 - auth.md not found"
+            }
+          }
+        ],
+        "durationMs": 78
+      },
+      "mcpServerCard": {
+        "status": "fail",
+        "message": "MCP Server Card not found",
+        "messageRef": {
+          "code": "check.mcpServerCard.notFound"
+        },
+        "evidence": [
+          {
+            "action": "fetch",
+            "label": "GET /.well-known/mcp/server-card.json",
+            "request": {
+              "url": "https://example.com/.well-known/mcp/server-card.json",
+              "method": "GET"
+            },
+            "response": {
+              "status": 404,
+              "statusText": "Not Found",
+              "headers": {
+                "content-type": "text/html; charset=utf-8",
+                "cf-ray": "a5c194fd69cf67e4-MIA",
+                "cf-cache-status": "HIT",
+                "age": "0"
+              }
+            },
+            "finding": {
+              "outcome": "negative",
+              "summary": "/.well-known/mcp/server-card.json returned 404"
+            }
+          },
+          {
+            "action": "fetch",
+            "label": "GET /.well-known/mcp/server-cards.json",
+            "request": {
+              "url": "https://example.com/.well-known/mcp/server-cards.json",
+              "method": "GET"
+            },
+            "response": {
+              "status": 404,
+              "statusText": "Not Found",
+              "headers": {
+                "content-type": "text/html; charset=utf-8",
+                "cf-ray": "a5c194fd69d267e4-MIA",
+                "cf-cache-status": "HIT",
+                "age": "0"
+              }
+            },
+            "finding": {
+              "outcome": "negative",
+              "summary": "/.well-known/mcp/server-cards.json returned 404"
+            }
+          },
+          {
+            "action": "fetch",
+            "label": "GET /.well-known/mcp.json",
+            "request": {
+              "url": "https://example.com/.well-known/mcp.json",
+              "method": "GET"
+            },
+            "response": {
+              "status": 404,
+              "statusText": "Not Found",
+              "headers": {
+                "content-type": "text/html; charset=utf-8",
+                "cf-ray": "a5c194fd79d667e4-MIA",
+                "cf-cache-status": "HIT",
+                "age": "0"
+              }
+            },
+            "finding": {
+              "outcome": "negative",
+              "summary": "/.well-known/mcp.json returned 404"
+            }
+          },
+          {
+            "action": "conclude",
+            "label": "Conclusion",
+            "finding": {
+              "outcome": "negative",
+              "summary": "MCP Server Card not found at any candidate path"
+            }
+          }
+        ],
+        "durationMs": 91
+      },
+      "a2aAgentCard": {
+        "status": "fail",
+        "message": "A2A Agent Card not found",
+        "messageRef": {
+          "code": "check.a2aAgentCard.notFound"
+        },
+        "evidence": [
+          {
+            "action": "fetch",
+            "label": "GET /.well-known/agent-card.json",
+            "request": {
+              "url": "https://example.com/.well-known/agent-card.json",
+              "method": "GET"
+            },
+            "response": {
+              "status": 404,
+              "statusText": "Not Found",
+              "headers": {
+                "content-type": "text/html; charset=utf-8",
+                "cf-ray": "a5c194fd79d867e4-MIA",
+                "cf-cache-status": "HIT",
+                "age": "0"
+              }
+            },
+            "finding": {
+              "outcome": "negative",
+              "summary": "Server returned 404 -- A2A Agent Card not found"
+            }
+          }
+        ],
+        "durationMs": 93
+      },
+      "agentSkills": {
+        "status": "fail",
+        "message": "Agent Skills index not found",
+        "messageRef": {
+          "code": "check.agentSkills.notFound"
+        },
+        "evidence": [
+          {
+            "action": "fetch",
+            "label": "GET /.well-known/agent-skills/index.json",
+            "request": {
+              "url": "https://example.com/.well-known/agent-skills/index.json",
+              "method": "GET"
+            },
+            "response": {
+              "status": 404,
+              "statusText": "Not Found",
+              "headers": {
+                "content-type": "text/html; charset=utf-8",
+                "cf-ray": "a5c194fd89dd67e4-MIA",
+                "cf-cache-status": "HIT",
+                "age": "0"
+              }
+            },
+            "finding": {
+              "outcome": "neutral",
+              "summary": "v0.2.0 path returned 404 \u2014 trying legacy path"
+            }
+          },
+          {
+            "action": "fetch",
+            "label": "GET /.well-known/skills/index.json",
+            "request": {
+              "url": "https://example.com/.well-known/skills/index.json",
+              "method": "GET"
+            },
+            "response": {
+              "status": 404,
+              "statusText": "Not Found",
+              "headers": {
+                "content-type": "text/html; charset=utf-8",
+                "cf-ray": "a5c194fde9fd67e4-MIA",
+                "cf-cache-status": "HIT",
+                "age": "0"
+              }
+            },
+            "finding": {
+              "outcome": "negative",
+              "summary": "Server returned 404 \u2014 Agent Skills index not found"
+            }
+          },
+          {
+            "action": "conclude",
+            "label": "Conclusion",
+            "finding": {
+              "outcome": "negative",
+              "summary": "Agent Skills index not found"
+            }
+          }
+        ],
+        "durationMs": 164
+      },
+      "webMcp": {
+        "status": "fail",
+        "message": "No WebMCP tools detected on page load",
+        "messageRef": {
+          "code": "check.webMcp.noToolsDetected"
+        },
+        "evidence": [
+          {
+            "action": "parse",
+            "label": "WebMCP detection",
+            "finding": {
+              "outcome": "neutral",
+              "summary": "Checking page for WebMCP tool registrations"
+            }
+          },
+          {
+            "action": "fetch",
+            "label": "Navigate to https://example.com",
+            "request": {
+              "url": "https://example.com",
+              "method": "GET"
+            },
+            "finding": {
+              "outcome": "neutral",
+              "summary": "Loading page to detect WebMCP tool registrations"
+            }
+          },
+          {
+            "action": "parse",
+            "label": "Check imperative WebMCP API",
+            "finding": {
+              "outcome": "neutral",
+              "summary": "No tools registered via document.modelContext or navigator.modelContext"
+            }
+          },
+          {
+            "action": "conclude",
+            "label": "Conclusion",
+            "finding": {
+              "outcome": "negative",
+              "summary": "No WebMCP tools detected on page load"
+            }
+          }
+        ],
+        "durationMs": 3742
+      },
+      "ard": {
+        "status": "fail",
+        "message": "ARD capability manifest not found",
+        "messageRef": {
+          "code": "check.ard.notFound"
+        },
+        "evidence": [
+          {
+            "action": "parse",
+            "label": "Extract <link rel=\"ai-catalog\"> from page head",
+            "finding": {
+              "outcome": "neutral",
+              "summary": "No catalog links found"
+            }
+          }
+        ],
+        "details": {
+          "discoveryMechanisms": [],
+          "searchEndpoints": []
+        },
+        "durationMs": 20
+      },
+      "personalAgentProtocol": {
+        "status": "fail",
+        "message": "Personal Agent Protocol manifest not found",
+        "messageRef": {
+          "code": "check.personalAgentProtocol.notFound"
+        },
+        "details": {
+          "manifestDetected": false,
+          "issuerValidation": "notChecked"
+        },
+        "evidence": [
+          {
+            "action": "fetch",
+            "label": "GET /.well-known/poppy.json",
+            "request": {
+              "url": "https://example.com/.well-known/poppy.json",
+              "method": "GET",
+              "headers": {
+                "Accept": "application/json"
+              }
+            },
+            "response": {
+              "status": 404,
+              "statusText": "Not Found",
+              "headers": {
+                "content-type": "text/html; charset=utf-8",
+                "cf-ray": "a5c194fcc98f67e4-MIA",
+                "cf-cache-status": "HIT",
+                "age": "1"
+              }
+            }
+          }
+        ],
+        "durationMs": 35
+      }
+    },
+    "commerce": {
+      "x402": {
+        "status": "neutral",
+        "message": "x402 payment protocol not detected (not a commerce site)",
+        "messageRef": {
+          "code": "scanner.commerceCheckNotApplicable",
+          "params": {
+            "check": "x402",
+            "original": {
+              "code": "check.x402.notDetected"
+            }
+          }
+        },
+        "evidence": [
+          {
+            "action": "fetch",
+            "label": "GET /",
+            "request": {
+              "url": "https://example.com/",
+              "method": "GET"
+            },
+            "response": {
+              "status": 200,
+              "statusText": "OK",
+              "headers": {
+                "content-type": "text/html; charset=utf-8",
+                "cf-ray": "a5c194fda9ec67e4-MIA",
+                "cf-cache-status": "HIT",
+                "age": "1"
+              }
+            },
+            "finding": {
+              "outcome": "neutral",
+              "summary": "/ returned 200 (not 402)"
+            }
+          }
+        ],
+        "durationMs": 604
+      },
+      "mpp": {
+        "status": "neutral",
+        "message": "MPP payment discovery not detected (not a commerce site)",
+        "messageRef": {
+          "code": "scanner.commerceCheckNotApplicable",
+          "params": {
+            "check": "mpp",
+            "original": {
+              "code": "check.mpp.notDetected"
+            }
+          }
+        },
+        "evidence": [
+          {
+            "action": "fetch",
+            "label": "GET /openapi.json",
+            "request": {
+              "url": "https://example.com/openapi.json",
+              "method": "GET"
+            },
+            "response": {
+              "status": 404,
+              "statusText": "Not Found",
+              "headers": {
+                "content-type": "text/html; charset=utf-8",
+                "cf-ray": "a5c194fdc9f367e4-MIA",
+                "cf-cache-status": "HIT",
+                "age": "0"
+              }
+            },
+            "finding": {
+              "outcome": "neutral",
+              "summary": "/openapi.json returned 404"
+            }
+          }
+        ],
+        "durationMs": 150
+      },
+      "ucp": {
+        "status": "neutral",
+        "message": "UCP profile not found (not a commerce site)",
+        "messageRef": {
+          "code": "scanner.commerceCheckNotApplicable",
+          "params": {
+            "check": "ucp",
+            "original": {
+              "code": "check.ucp.notFound"
+            }
+          }
+        },
+        "evidence": [
+          {
+            "action": "fetch",
+            "label": "GET /.well-known/ucp",
+            "request": {
+              "url": "https://example.com/.well-known/ucp",
+              "method": "GET"
+            },
+            "response": {
+              "status": 404,
+              "statusText": "Not Found",
+              "headers": {
+                "content-type": "text/html; charset=utf-8",
+                "cf-ray": "a5c194fd89e267e4-MIA",
+                "cf-cache-status": "HIT",
+                "age": "0"
+              }
+            },
+            "finding": {
+              "outcome": "negative",
+              "summary": "Server returned 404 -- UCP profile not found"
+            }
+          }
+        ],
+        "durationMs": 105
+      },
+      "acp": {
+        "status": "neutral",
+        "message": "ACP discovery document not found (not a commerce site)",
+        "messageRef": {
+          "code": "scanner.commerceCheckNotApplicable",
+          "params": {
+            "check": "acp",
+            "original": {
+              "code": "check.acp.notFound"
+            }
+          }
+        },
+        "evidence": [
+          {
+            "action": "fetch",
+            "label": "GET /.well-known/acp.json",
+            "request": {
+              "url": "https://example.com/.well-known/acp.json",
+              "method": "GET"
+            },
+            "response": {
+              "status": 404,
+              "statusText": "Not Found",
+              "headers": {
+                "content-type": "text/html; charset=utf-8",
+                "cf-ray": "a5c194fdc9f667e4-MIA",
+                "cf-cache-status": "HIT",
+                "age": "0"
+              }
+            },
+            "finding": {
+              "outcome": "negative",
+              "summary": "Server returned 404 -- ACP discovery document not found"
+            }
+          }
+        ],
+        "durationMs": 147
+      },
+      "ap2": {
+        "status": "neutral",
+        "message": "AP2 not detected (no A2A Agent Card) (not a commerce site)",
+        "messageRef": {
+          "code": "scanner.commerceCheckNotApplicable",
+          "params": {
+            "check": "ap2",
+            "original": {
+              "code": "check.ap2.agentCardMissing"
+            }
+          }
+        },
+        "evidence": [
+          {
+            "action": "conclude",
+            "label": "Conclusion",
+            "finding": {
+              "outcome": "negative",
+              "summary": "No A2A Agent Card found -- AP2 requires an A2A Agent Card"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "nextLevel": {
+    "target": 1,
+    "name": "Basic Web Presence",
+    "requirements": [
+      {
+        "check": "robotsTxt",
+        "description": "Publish /robots.txt with clear crawl rules",
+        "shortPrompt": "Create /robots.txt at the site root with explicit User-agent directives and allow/disallow rules for key paths.",
+        "specUrls": [
+          "https://www.rfc-editor.org/rfc/rfc9309"
+        ],
+        "prompt": "Create /robots.txt at the site root with explicit User-agent directives and allow/disallow rules for key paths. Ensure it is plain text and returns 200.",
+        "skillUrl": "https://isitagentready.com/.well-known/agent-skills/robots-txt/SKILL.md"
+      },
+      {
+        "check": "sitemap",
+        "description": "Publish a sitemap and reference it from robots.txt",
+        "shortPrompt": "Generate /sitemap.xml listing canonical URLs, keep it updated on publish, and reference it from /robots.txt.",
+        "specUrls": [
+          "https://www.sitemaps.org/protocol.html"
+        ],
+        "prompt": "Generate /sitemap.xml listing canonical URLs, keep it updated on publish, and reference it from /robots.txt.",
+        "skillUrl": "https://isitagentready.com/.well-known/agent-skills/sitemap/SKILL.md"
+      },
+      {
+        "check": "linkHeaders",
+        "description": "Include Link response headers for agent discovery (RFC 8288)",
+        "shortPrompt": "Add Link response headers to your homepage pointing to API docs, catalogs, or machine-readable descriptions.",
+        "specUrls": [
+          "https://www.rfc-editor.org/rfc/rfc8288",
+          "https://www.rfc-editor.org/rfc/rfc9727#section-3"
+        ],
+        "prompt": "Add Link response headers to your homepage that point agents to useful resources. For example: Link: </.well-known/api-catalog>; rel=\"api-catalog\" to advertise your API catalog, or Link: </docs/api>; rel=\"service-doc\" for API documentation. See RFC 8288 for the Link header format and IANA Link Relations for registered relation types.",
+        "skillUrl": "https://isitagentready.com/.well-known/agent-skills/link-headers/SKILL.md"
+      }
+    ]
+  },
+  "isCommerce": false,
+  "commerceSignals": []
+}

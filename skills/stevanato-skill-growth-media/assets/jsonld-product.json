@@ -1,0 +1,23 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "{{nome do produto}}",
+  "description": "{{descrição}}",
+  "image": "{{URL da imagem}}",
+  "brand": {
+    "@type": "Brand",
+    "name": "{{marca}}"
+  },
+  "offers": {
+    "@type": "Offer",
+    "url": "{{URL da página do produto}}",
+    "priceCurrency": "{{moeda ISO 4217}}",
+    "price": "{{preço}}",
+    "availability": "https://schema.org/{{ItemAvailability}}"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "{{nota média}}",
+    "reviewCount": "{{número de avaliações}}"
+  }
+}

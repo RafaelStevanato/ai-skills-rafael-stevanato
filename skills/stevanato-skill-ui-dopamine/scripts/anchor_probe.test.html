@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>teste da prova de ancora</title>
+<style>
+  body { margin: 0; padding-top: 48px; font: 14px sans-serif; }
+  #barra { position: fixed; top: 0; left: 0; right: 0; height: 40px; background: #ddd; }
+  button { display: block; margin: 8px 16px; }
+</style>
+</head>
+<body>
+<div id="barra"><button id="fixo">Menu</button></div>
+<div id="conteudo" style="height:40px"></div>
+<button id="empurrado">Empurrado</button>
+<button id="coberto">Coberto</button>
+<button id="largo">Salvar</button>
+<button id="some">Some</button>
+<pre id="saida">rodando</pre>
+<script src="anchor_probe.js"></script>
+<script>
+  // motivo: o dump traz o fonte do script, entao os literais lidos por grep nascem partidos aqui
+  var falhas = [], total = 0, A = window.__ancora;
+  function confirma(nome, cond) { total++; if (!cond) falhas.push(nome); }
+  function $(id) { return document.getElementById(id); }
+  function mostra() {
+    var saida = falhas.length ? "FALHO" + "U: " + falhas.join(", ") : ["o" + "k", total].join(" ");
+    document.title = saida;
+    $("saida").textContent = saida;
+  }
+  window.onerror = function (msg) { falhas.push("erro " + msg); mostra(); };
+
+  A.foto();
+  $("conteudo").style.height = "80px";
+  var r = $("coberto").getBoundingClientRect();
+  var capa = document.createElement("div");
+  capa.style.cssText = "position:fixed;left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px;background:#c00";
+  document.body.appendChild(capa);
+  $("largo").textContent = "Salvando agora mesmo";
+  $("some").remove();
+
+  var res = A.confere();
+  var a = res.achados;
+  confirma("resumo", res.resumo === "ancora: 5 controles | FALHA " + a.length);
+  confirma("moveu empurrado", a.some(function (x) { return x.indexOf("moveu empurrado") === 0 && x.indexOf("dy=40") > 0; }));
+  confirma("coberto", a.indexOf("coberto coberto por div") >= 0);
+  confirma("redimensionou largo", a.some(function (x) { return x.indexOf("redimensionou largo") === 0; }));
+  confirma("sumiu some", a.indexOf("sumiu some") >= 0);
+  confirma("fixo intacto", !a.some(function (x) { return x.indexOf(" fixo") >= 0; }));
+
+  // a) compressao em :active (scale mantido no botao fixo) nao acusa; ja coberto na foto tambem nao
+  A.foto();
+  $("fixo").style.transform = "scale(0.97)";
+  setTimeout(function () {
+    var r2 = A.confere();
+    confirma("scale(0.97) mantido nao acusa", r2.resumo === "ancora: 4 controles | FALHA 0");
+    $("fixo").style.transform = "";
+
+    // b) translate que vai e volta antes do confere acusa pelo pico
+    A.foto();
+    $("fixo").style.transform = "translateY(6px)";
+    setTimeout(function () { $("fixo").style.transform = ""; }, 60);
+    setTimeout(function () {
+      var r3 = A.confere();
+      confirma("translate temporario acusa moveu", r3.achados.some(function (x) { return x.indexOf("moveu fixo") === 0 && x.indexOf("(pico)") > 0; }));
+
+      // b2) scale acima de 1 e rotate mantem centro e caixa de layout, so a matriz acusa
+      A.foto();
+      $("fixo").style.transform = "scale(1.15)";
+      confirma("scale(1.15) acusa transformou", A.confere().achados.some(function (x) { return x.indexOf("transformou fixo") === 0; }));
+      A.foto();
+      $("fixo").style.transform = "rotate(25deg)";
+      confirma("rotate(25deg) acusa transformou", A.confere().achados.some(function (x) { return x.indexOf("transformou fixo") === 0; }));
+      $("fixo").style.transform = "";
+
+      // b3) largura fracionaria em content-box (200.4 para 200.6 px) nao vira dw=1
+      var frac = document.createElement("button");
+      frac.style.cssText = "display:block;box-sizing:content-box;padding:0 10px;width:200.4px";
+      document.body.appendChild(frac);
+      A.foto();
+      frac.style.width = "200.6px";
+      confirma("largura fracionaria nao acusa", A.confere().resumo === "ancora: 5 controles | FALHA 0");
+      frac.remove();
+
+      // c) camada aberta pelo operador (dialog) nao conta como coberto
+      A.foto();
+      var dlg = document.createElement("div");
+      dlg.setAttribute("role", "dialog");
+      dlg.style.cssText = "position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.3)";
+      document.body.appendChild(dlg);
+      confirma("modal aberto nao acusa coberto", A.confere().resumo === "ancora: 4 controles | FALHA 0");
+      dlg.remove();
+
+      // d) shadow root entra na medida e iframe e avisado
+      var host = document.createElement("div");
+      host.attachShadow({ mode: "open" }).innerHTML = "<button>Sombra</button>";
+      document.body.appendChild(host);
+      var quadro = document.createElement("iframe");
+      document.body.appendChild(quadro);
+      confirma("shadow root medido", A.foto() === "ancora: foto de 5 controles");
+      confirma("iframe avisado", A.confere().resumo === "ancora: 5 controles | FALHA 0 | iframes fora da medida: 1");
+
+      // e) foto vazia nao passa
+      host.remove();
+      quadro.remove();
+      document.querySelectorAll("button").forEach(function (b) { b.remove(); });
+      confirma("foto vazia", A.foto() === "ancora: foto vazia");
+      var r5 = A.confere();
+      confirma("foto vazia reprova", r5.resumo === "ancora: 0 controles | FALHA 1" && r5.achados[0] === "foto vazia: tire a foto com a tela carregada");
+      mostra();
+    }, 120);
+  }, 80);
+</script>
+</body>
+</html>

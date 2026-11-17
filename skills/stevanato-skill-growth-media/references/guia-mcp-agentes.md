@@ -1,0 +1,18 @@
+# Guia de MCP e agentes: regras de implementação de `mcpServerCard`, `a2aAgentCard`, `agentSkills` e `webMcp` (leia quando `scan.py --check` ou `references/implement.md` apontar este guia)
+- **`mcpServerCard`:** sirva JSON só em `/.well-known/mcp/server-card.json` (mais estrito que o scanner), com HTTP 200.
+  - Campos: `serverInfo` com `name` e `version` | URL `endpoint` do transporte (ex.: `/mcp` em Streamable HTTP) | as `capabilities` que o servidor suporta (`tools`, `resources`, `prompts`).
+  - Site na Cloudflare: Agents SDK (https://developers.cloudflare.com/agents/) e Workers (https://developers.cloudflare.com/workers/) constroem e publicam servidor MCP com suporte ao MCP Server Card.
+- **`a2aAgentCard`:** sirva JSON em `/.well-known/agent-card.json` com HTTP 200.
+  - Campos: `name` | `version` | `description` | `supportedInterfaces` com a URL do serviço e o protocolo de transporte | `capabilities` | `skills` (cada uma com `id`, `name`, `description`).
+  - Schema completo: página Agent Discovery (2ª URL do campo `Docs`).
+  - Site na Cloudflare: Agents SDK (https://developers.cloudflare.com/agents/) constrói agente compatível com A2A em Workers.
+- **`agentSkills`:** sirva JSON só em `/.well-known/agent-skills/index.json` (mais estrito que o scanner), com HTTP 200.
+  - `$schema` = `https://schemas.agentskills.io/discovery/0.2.0/schema.json`.
+  - Array `skills`; cada entrada com os 5 campos: `name` (identificador: letras minúsculas, dígitos e hífen) | `type` (`"skill-md"` = 1 `SKILL.md`; `"archive"` = pacote) | `description` (breve: o que a skill faz) | `url` (do artefato: o `SKILL.md` ou o pacote) | `digest` (SHA-256 do artefato: `sha256:{hex}`).
+- **`webMcp`:** chame `navigator.modelContext.registerTool()` 1 vez por ferramenta exposta.
+  - Cada ferramenta: `name` | `description` | `inputSchema` (JSON Schema) | callback `execute`.
+  - Exponha as ações principais do site: busca, navegação, consulta de dados.
+  - Remova o registro da ferramenta com o sinal de um `AbortController`.
+  - O script roda no carregamento da página: o scanner detecta a API ao abrir a página em um navegador.
+  - Conflito aberto: o `Critério` do scanner e o molde de correção citam `navigator.modelContext.provideContext()`; este bloco segue o guia da origem (`registerTool()` por ferramenta, com sinal de `AbortController`); a evidência da chamada real (`assets/scan-exemplo.json`, `checks.discovery.webMcp.evidence`) diz "No tools registered via document.modelContext or navigator.modelContext" e não nomeia método.
+  - Implemente por este bloco, mantenha o molde intacto, avise o usuário da divergência e prove pelo passo 3 de `references/implement.md`.

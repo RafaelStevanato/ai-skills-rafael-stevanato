@@ -1,0 +1,60 @@
+# Motor de dopamina: estímulo, carga fantasma, botão fixo e movimento (leia quando desenhar carga, feedback, animação ou posição de controle)
+3 vazios derrubam o operador: espera muda, tela sem próximo passo e esforço sem retorno. Cada regra troca 1 vazio por estímulo. Teste de corte: o da filosofia suprema no `SKILL.md`.
+
+## 1. Orçamento de estímulo
+| Nível | Quando | Estímulo | Limite |
+|---|---|---|---|
+| micro | toda ação: clique, tecla, hotkey, toggle, arraste | o estado muda no mesmo frame + cor e compressão (em `:active`; na tecla, o mesmo estado por classe) | 120 a 160 ms |
+| meso | item ou etapa concluída | o resultado se constrói no lugar: a linha entra, o check se desenha, o número anda, a barra avança (em ação repetida ou por hotkey só o número anda: seção 5) | 150 a 250 ms, sem bloquear a próxima ação |
+| pico | objetivo do fluxo atingido (fila zerada, pedido enviado) | 1 momento por fluxo: resultado nomeado + próxima ação, com o maior polimento da tela | 1 sequência, cada passo em até 250 ms |
+- Estímulo proporcional ao esforço: nunca comemore ação trivial com o nível pico. Confete, som e vibração só com `BRIEF: <direção>` em comentário na sintaxe do arquivo.
+- 1 foco por vez: fora os fantasmas (que pulsam todos na mesma fase), no máximo 1 elemento em movimento contínuo por viewport, e ele é o próximo passo ou um status vivo.
+- Recompense só progresso real da tarefa do operador: barra de progresso credita só passo concluído de fato; nunca contador, timer ou escassez inventados, nunca medo fabricado (armadilhas de `references/rcd.md`).
+
+## 2. Mesmo frame (resposta)
+- Aplique a mutação de forma otimista, reconcilie com o servidor e, em falha, desfaça: o item volta à posição e ao estado originais, e a causa + tentar de novo aparecem no lugar da ação. Erro novo nunca apaga erro ainda não resolvido.
+- Prazos: frame novo no mesmo frame (`< 16ms`) | pending no próprio controle em até 100 ms | resultado completo em até 400 ms (Doherty). Bloqueie envio duplo enquanto o controle está pending.
+- Pending não muda a caixa do controle: largura fixa, o rótulo some por `opacity` e o indicador entra por cima.
+
+## 3. Carga fantasma (construir, não surgir)
+- Fantasma = bloco com as dimensões do layout final (mesma altura, largura e número de linhas, pelo maior estado, erro incluso, em cada breakpoint), tinta neutra (`bg-muted`) e pulso de opacidade (`animate-pulse`). Controle nunca vira fantasma.
+- 1º paint: toda região que depende de dado ausente nasce como fantasma, sem atraso. Refetch: o dado antigo fica visível e o pending vai no controle que disparou; nunca troque dado por fantasma. Troca de visão dentro do app: a visão anterior fica até 300 ms; passou disso, entra o fantasma da nova.
+- O conteúdo substitui o fantasma no lugar, por `opacity` com stagger na ordem de leitura; nada em volta se desloca. Preencha por partes: cada pedaço entra quando chega, nunca segure a tela pelo dado mais lento.
+- Só se constrói o que chega depois do 1º paint ou nasce de uma ação. O que já veio no 1º payload aparece no 1º paint, sem reveal (regra absoluta 1). Nunca fade-up disparado por scroll.
+- Faixa de status = região reservada do layout que nunca flutua sobre o conteúdo nem cobre controle; o desfazer mora nela em slot fixo. Aviso, dica e resultado iniciados pelo sistema nascem no lugar da ação ou nela, e nunca roubam o foco. Toast flutuante, snackbar e banner que desce sobre a tela são pop-up: não use.
+- Camada aberta pelo operador (menu, popover, dialog): os itens são controles e nascem no lugar final, por `opacity`; a superfície de fundo pode escalar a partir do gatilho, com `transform-origin: var(--radix-dropdown-menu-content-transform-origin)` (Radix) ou `var(--transform-origin)` (Base UI), de `0.95` a `0.97` com opacity 0, nunca de `scale-0`. Modal fica centralizado.
+- Número que muda por ação do operador ou por dado vivo anda até o valor novo com `tabular-nums`. Número estático nunca conta de zero na carga.
+
+## 4. Botão fixo (X, Y, Z)
+Invariante: o centro e a caixa de layout de todo controle (botão, link, campo, tab, item de menu) são função só do tamanho do viewport. Exceção única: a compressão em `:active`, que encolhe em volta do centro e não desloca o ponto do clique.
+- Ação primária e ação recorrente moram em região que não rola (toolbar, cabeçalho, rodapé fixo de formulário ou de dialog). O dado que decide a ação fica visível sem rolar, junto dos botões.
+- Lista viva (itens entram e saem): o botão pertence ao slot, não ao item. Use barra fixa que age no item em foco, ou N slots de linha com altura fixa e botão em coluna fixa; quando um item sai, os itens andam pelos slots e nenhum botão se move.
+- Reserve o slot: `aria-disabled="true"` (mantém o lugar, o foco e a ordem de Tab; ignore o clique) em vez de desmontar, usar `hidden` ou usar `disabled` nativo. `invisible` guarda o lugar mas sai do Tab: use só para ação que não pode existir no estado. Ação revelada no hover já ocupa o slot (`opacity`, nunca `display`).
+- Conteúdo variável nunca empurra controle: rótulo que troca (Salvar, Salvando) tem largura fixa | texto vizinho trunca em slot de largura fixa (`truncate`) | mensagem de erro e de ajuda ocupa linha já reservada. Nunca trunque erro, status, rótulo de botão nem total; rolagem interna termina em linha inteira.
+- Segure o layout enquanto o dado chega: fantasma com a geometria final | mídia com `width` e `height` ou `aspect-ratio` | `scrollbar-gutter: stable` só no contêiner que rola.
+- Mesma ação = mesma posição, mesmo atalho e mesma ordem de Tab em toda tela e estado; mostre o atalho no próprio controle (`<kbd>`, `aria-keyshortcuts`). Nunca reordene ações por estado, frequência ou personalização. Nada de barra de ações que se esconde ao rolar nem de carrossel que gira sozinho.
+- Nunca aplique a um controle `translate`, `rotate`, `skew`, perspectiva, escala fora de `:active`, nem margem, padding, borda ou tamanho de fonte que mudam por estado: nem no hover, nem no foco, nem na entrada. O controle está no lugar final e clicável desde o 1º frame (sem `pointer-events: none`, sem atraso de animação).
+- Z: nada cobre um controle em repouso; a faixa de status, o widget de chat e a barra de cookies ocupam área sem controle embaixo; `z-index` não muda por estado.
+- Anime no lugar (permitido e desejado): cor, fundo, borda, sombra e opacidade no hover e no foco | conteúdo interno em movimento (ícone, traço, brilho; aqui `translate` pode) dentro da caixa | animação em repouso só na ação primária ou em status vivo, sutil (opacidade, brilho, sombra), nunca `animate-bounce` nem escala.
+
+## 5. Movimento (instant on repeat)
+- Mola `stiffness: 350-450 / damping: 26-32`. Sem lib de mola: ease-out `cubic-bezier(0.23, 1, 0.32, 1)` na entrada e na saída; ease-in-out `cubic-bezier(0.77, 0, 0.175, 1)` em movimento dentro da tela. Nunca ease-in.
+- Compressão tátil em todo botão: `scale(0.97)` com origem no centro, só em `:active` (`active:scale-[0.97]`).
+- Stagger `<= 40ms` por item, com teto `< 150ms` no total, só em conteúdo que não é controle.
+- Duração de UI entre 120 e 250 ms: press 120 a 160 ms | tooltip ou popover pequeno 125 a 200 ms | dropdown, modal e drawer 150 a 250 ms.
+- Zero animação de entrada ou saída: navegação por teclado, paleta de comandos, filtro de lista, resultado de busca, troca de tab e ação repetida por hotkey. O resultado aparece no mesmo frame; ficam o micro-estímulo e o número que anda.
+- Nomeie as propriedades (`transition-[opacity,transform]`, `transition-colors`); nunca `transition-all` nem `transition: all`. Layout que nunca se anima: `width`, `height`, `top`, `left`, `margin`.
+- `prefers-reduced-motion`: tire o movimento e mantenha a mudança de opacidade e de cor (`motion-reduce:transform-none`).
+- Bana loop decorativo (`animate-bounce`; `animate-ping` fora de status vivo), `scale-105` de hover em card e fade-up disparado por scroll.
+
+## 6. Progresso e pico
+- Zeigarnik: mostre progresso em trabalho de vários passos ("Step 2 of 4" + barra) | persista rascunho | mantenha o checklist de setup visível até concluir e então remova.
+- Peak-End: dê o maior polimento ao momento central de valor e ao estado final (texto do fim de fluxo e do estado vazio em `references/copy.md`). Erro e sucesso também terminam em 1 ação: nenhuma tela é beco sem saída.
+- Trabalho longo mostra marcos na mesma página; cada marco concluído ganha estímulo meso.
+- Nunca perca o que o operador digitou: rascunho salvo, retomada de onde parou, erro que não limpa campo.
+
+## Armadilhas
+- Barra de rolagem que aparece quando o conteúdo cresce desloca tudo em X.
+- Fonte web que troca depois do 1º paint realinha texto e controles: use fallback de métrica ajustada (`size-adjust`) ou `font-display: optional`.
+- `disabled` nativo tira o botão da ordem de Tab: o macro de teclado que conta Tabs erra o alvo.
+- Conteúdo que nasce com `opacity: 0` e depende de JS some se o script falha (M1): o fantasma é visível por padrão.

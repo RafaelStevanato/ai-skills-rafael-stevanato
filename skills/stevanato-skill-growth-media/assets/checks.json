@@ -1,0 +1,301 @@
+{
+  "categories": [
+    {
+      "key": "discoverability",
+      "name": "Discoverability"
+    },
+    {
+      "key": "contentAccessibility",
+      "name": "Content"
+    },
+    {
+      "key": "botAccessControl",
+      "name": "Bot Access Control"
+    },
+    {
+      "key": "discovery",
+      "name": "API, Auth, MCP & Skill Discovery"
+    },
+    {
+      "key": "commerce",
+      "name": "Commerce (Optional)"
+    }
+  ],
+  "checks": [
+    {
+      "key": "robotsTxt",
+      "category": "discoverability",
+      "name": "robots.txt",
+      "pass": "Returns 200 with `text/plain` containing at least one `User-agent` directive",
+      "goal": "Publish /robots.txt with clear crawl rules",
+      "fix": "Create /robots.txt at the site root with explicit User-agent directives and allow/disallow rules for key paths. Ensure it is plain text and returns 200.",
+      "skill": "robots-txt",
+      "docs": "https://www.rfc-editor.org/rfc/rfc9309",
+      "guide": "references/guia-descoberta.md"
+    },
+    {
+      "key": "sitemap",
+      "category": "discoverability",
+      "name": "sitemap.xml",
+      "pass": "`/sitemap.xml` returns valid XML, or `Sitemap` directive found in robots.txt",
+      "goal": "Publish /sitemap.xml with canonical URLs",
+      "fix": "Generate /sitemap.xml listing canonical URLs, keep it updated on publish, and reference it from /robots.txt.",
+      "skill": "sitemap",
+      "docs": "https://www.sitemaps.org/protocol.html",
+      "guide": "references/guia-descoberta.md"
+    },
+    {
+      "key": "linkHeaders",
+      "category": "discoverability",
+      "name": "Link headers",
+      "pass": "Homepage includes `Link` headers with agent-useful relations (`service-desc`, `api-catalog`, etc.)",
+      "goal": "Include Link response headers for agent discovery (RFC 8288)",
+      "fix": "Add Link response headers to your homepage that point agents to useful resources. For example: Link: </.well-known/api-catalog>; rel=\"api-catalog\" to advertise your API catalog, or Link: </docs/api>; rel=\"service-doc\" for API documentation. See RFC 8288 for the Link header format and IANA Link Relations for registered relation types.",
+      "skill": "link-headers",
+      "docs": "https://www.rfc-editor.org/rfc/rfc8288, https://www.rfc-editor.org/rfc/rfc9727#section-3",
+      "guide": "references/guia-descoberta.md"
+    },
+    {
+      "key": "dnsAid",
+      "category": "discoverability",
+      "name": "DNS-AID",
+      "pass": "SVCB/HTTPS records found under `_agents` namespace via DNS-over-HTTPS (Cloudflare → Google fallback)",
+      "goal": "Publish DNS for AI Discovery (DNS-AID) records for DNS-based agent discovery",
+      "fix": "Publish SVCB or HTTPS records under your domain's _agents namespace (e.g. _a2a._agents.example.com or _index._agents.example.com). Use alpn and port SvcParamKeys with mandatory=alpn,port. Use numeric keyNNNNN names for experimental custom parameters until registered. Sign zones with DNSSEC.",
+      "skill": "dns-aid",
+      "docs": "https://datatracker.ietf.org/doc/draft-mozleywilliams-dnsop-dnsaid/, https://www.rfc-editor.org/info/rfc9460",
+      "guide": "references/guia-descoberta.md"
+    },
+    {
+      "key": "markdownNegotiation",
+      "category": "contentAccessibility",
+      "name": "Markdown for Agents",
+      "pass": "`Accept: text/markdown` returns `Content-Type: text/markdown`",
+      "goal": "Return HTML responses as markdown when agents request it",
+      "fix": "Enable Markdown for Agents so requests with Accept: text/markdown return a markdown version of your HTML response while HTML stays the default for browsers. Confirm the response uses Content-Type: text/markdown (and x-markdown-tokens if available).",
+      "skill": "markdown-negotiation",
+      "docs": "https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/",
+      "guide": "references/guia-descoberta.md"
+    },
+    {
+      "key": "robotsTxtAiRules",
+      "category": "botAccessControl",
+      "name": "AI bot rules",
+      "pass": "robots.txt contains `User-agent` entries for known AI bots (GPTBot, Claude-Web, Google-Extended, etc.)",
+      "goal": "Add User-agent rules for AI crawlers like GPTBot, Claude-Web, and others",
+      "fix": "Add explicit User-agent entries for AI crawlers (GPTBot, OAI-SearchBot, Claude-Web, Google-Extended) with allow/disallow rules that match your policy.",
+      "skill": "ai-rules",
+      "docs": "https://www.rfc-editor.org/rfc/rfc9309, https://developers.cloudflare.com/ai-crawl-control/",
+      "guide": "references/guia-bots.md"
+    },
+    {
+      "key": "contentSignals",
+      "category": "botAccessControl",
+      "name": "Content Signals",
+      "pass": "robots.txt contains `Content-Signal` directives with ai-train/search/ai-input",
+      "goal": "Declare AI content usage preferences with Content Signals in robots.txt",
+      "fix": "Add Content-Signal directives to your robots.txt declaring preferences for ai-train, search, and ai-input. For example:\nContent-Signal: ai-train=no, search=yes, ai-input=no",
+      "skill": "content-signals",
+      "docs": "https://contentsignals.org/, https://datatracker.ietf.org/doc/draft-romm-aipref-contentsignals/",
+      "guide": "references/guia-bots.md"
+    },
+    {
+      "key": "webBotAuth",
+      "category": "botAccessControl",
+      "name": "Web Bot Auth",
+      "pass": "`/.well-known/http-message-signatures-directory` exists with valid JWKS (informational - neutral does not affect score)",
+      "goal": "Let your site identify itself as a bot with Web Bot Auth",
+      "fix": "Publish a JWKS at /.well-known/http-message-signatures-directory so your site can identify itself when it sends bot or agent requests. Receiving sites can use it to verify those signed requests.",
+      "skill": "web-bot-auth",
+      "docs": "https://datatracker.ietf.org/wg/webbotauth/about/, https://developers.cloudflare.com/bots/reference/bot-verification/web-bot-auth/",
+      "guide": "references/guia-bots.md"
+    },
+    {
+      "key": "apiCatalog",
+      "category": "discovery",
+      "name": "API Catalog",
+      "pass": "`/.well-known/api-catalog` returns valid `linkset+json` with API entries",
+      "goal": "Publish an API catalog for automated API discovery (RFC 9727)",
+      "fix": "Create /.well-known/api-catalog returning application/linkset+json with a \"linkset\" array. Each entry should include an \"anchor\" URL for the API and link relations for service-desc (OpenAPI spec), service-doc (documentation), and status (health endpoint). See RFC 9727 Appendix A for examples.",
+      "skill": "api-catalog",
+      "docs": "https://www.rfc-editor.org/rfc/rfc9727, https://www.rfc-editor.org/rfc/rfc9264",
+      "guide": "references/guia-api-auth.md"
+    },
+    {
+      "key": "oauthDiscovery",
+      "category": "discovery",
+      "name": "OAuth/OIDC",
+      "pass": "`/.well-known/openid-configuration` or `oauth-authorization-server` with valid OAuth metadata",
+      "goal": "Publish OAuth/OIDC discovery metadata so agents can authenticate with your APIs",
+      "fix": "If your site has protected APIs, publish /.well-known/openid-configuration (for OpenID Connect) or /.well-known/oauth-authorization-server (for pure OAuth 2.0) with your issuer, authorization_endpoint, token_endpoint, jwks_uri, and grant_types_supported. This allows AI agents to programmatically discover how to authenticate.",
+      "skill": "oauth-discovery",
+      "docs": "http://openid.net/specs/openid-connect-discovery-1_0.html, https://www.rfc-editor.org/rfc/rfc8414",
+      "guide": "references/guia-api-auth.md"
+    },
+    {
+      "key": "oauthProtectedResource",
+      "category": "discovery",
+      "name": "OAuth Protected Resource",
+      "pass": "`/.well-known/oauth-protected-resource` with `resource` and `authorization_servers`",
+      "goal": "Publish OAuth Protected Resource Metadata so agents can discover how to authenticate",
+      "fix": "Publish /.well-known/oauth-protected-resource with your resource identifier, authorization_servers (list of OAuth/OIDC issuer URLs that can issue tokens for this resource), and scopes_supported. This tells agents how to obtain access tokens for your protected APIs.",
+      "skill": "oauth-protected-resource",
+      "docs": "https://www.rfc-editor.org/rfc/rfc9728",
+      "guide": "references/guia-api-auth.md"
+    },
+    {
+      "key": "authMd",
+      "category": "discovery",
+      "name": "Auth.md",
+      "pass": "`/auth.md` exists with valid H1 heading containing \"auth.md\"; optionally PRM + AS metadata",
+      "goal": "Publish Auth.md agent registration discovery metadata",
+      "fix": "Serve /auth.md from the site root as Markdown with an H1 heading containing \"auth.md\". Include OAuth Protected Resource Metadata at /.well-known/oauth-protected-resource and Authorization Server metadata. Add an agent_auth block with skill, register_uri, and registration methods. If OAuth is not available, keep /auth.md self-contained with audience, registration endpoints, and credential use.",
+      "skill": "auth-md",
+      "docs": "https://auth-md.com",
+      "guide": "references/guia-api-auth.md"
+    },
+    {
+      "key": "mcpServerCard",
+      "category": "discovery",
+      "name": "MCP Server Card",
+      "pass": "Valid card at `/.well-known/mcp/server-card.json`, `server-cards.json`, or `mcp.json` with `serverInfo.name`",
+      "goal": "Publish an MCP Server Card for agent discovery",
+      "fix": "Serve an MCP Server Card (SEP-1649) at /.well-known/mcp/server-card.json with serverInfo (name, version), transport endpoint, and capabilities. The schema is being standardized at https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2127",
+      "skill": "mcp-server-card",
+      "docs": "https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2127",
+      "guide": "references/guia-mcp-agentes.md"
+    },
+    {
+      "key": "a2aAgentCard",
+      "category": "discovery",
+      "name": "A2A Agent Card",
+      "pass": "`/.well-known/agent-card.json` with `name`, `version`, and `supportedInterfaces`",
+      "goal": "Publish an A2A Agent Card for agent-to-agent discovery",
+      "fix": "Serve JSON at /.well-known/agent-card.json with name, version, description, supportedInterfaces (service URL and transport), capabilities, and skills (each with id, name, description). See the A2A Protocol Specification for the full schema.",
+      "skill": "a2a-agent-card",
+      "docs": "https://a2a-protocol.org/latest/specification/, https://a2a-protocol.org/latest/topics/agent-discovery/",
+      "guide": "references/guia-mcp-agentes.md"
+    },
+    {
+      "key": "agentSkills",
+      "category": "discovery",
+      "name": "Agent Skills Index",
+      "pass": "`/.well-known/agent-skills/index.json` with valid `skills` array (legacy `/.well-known/skills/` also accepted)",
+      "goal": "Publish an agent skills discovery index",
+      "fix": "Publish a skills discovery index at /.well-known/agent-skills/index.json (per the Agent Skills Discovery RFC v0.2.0). Include a $schema field, and a skills array where each entry has name, type, description, url, and a sha256 digest.",
+      "skill": "agent-skills",
+      "docs": "https://github.com/cloudflare/agent-skills-discovery-rfc, https://agentskills.io/",
+      "guide": "references/guia-mcp-agentes.md"
+    },
+    {
+      "key": "webMcp",
+      "category": "discovery",
+      "name": "WebMCP",
+      "pass": "Page exposes MCP tools via `navigator.modelContext.provideContext()`",
+      "goal": "Support WebMCP to expose site tools to AI agents via the browser",
+      "fix": "Implement the WebMCP API by calling navigator.modelContext.provideContext() with tool definitions that expose your site's key actions to AI agents. Each tool needs a name, description, inputSchema (JSON Schema), and an execute callback function.",
+      "skill": "webmcp",
+      "docs": "https://webmachinelearning.github.io/webmcp/, https://developer.chrome.com/blog/webmcp-epp",
+      "guide": "references/guia-mcp-agentes.md"
+    },
+    {
+      "key": "ard",
+      "category": "discovery",
+      "name": "ARD",
+      "pass": "`/.well-known/ai-catalog.json` with `specVersion`, `host`, and non-empty `entries`",
+      "goal": "Publish an ARD capability manifest at /.well-known/ai-catalog.json",
+      "fix": "Serve /.well-known/ai-catalog.json with Content-Type application/json, HTTP 200, and Access-Control-Allow-Origin: *. Include specVersion, a host object (displayName + identifier), and a non-empty entries array. Each entry needs identifier, displayName, type, exactly one of url or data, and 2-5 representativeQueries. Use urn:air:<fqdn>:<namespace>:<name> for entry identifiers.",
+      "skill": "ard",
+      "docs": "https://agenticresourcediscovery.org/, https://github.com/Agent-Card/ai-catalog",
+      "guide": "references/guia-ard-poppy.md"
+    },
+    {
+      "key": "personalAgentProtocol",
+      "category": "discovery",
+      "name": "Personal Agent Protocol (Poppy)",
+      "pass": "`/.well-known/poppy.json` (draft 0.1) with valid `organization`/`domain` and interfaces; when auth is declared, a matching OAuth issuer whose metadata lists the domain in `poppy_domains` (informational - does not affect level or score)",
+      "goal": "Publish Personal Agent Protocol (Poppy) discovery at /.well-known/poppy.json",
+      "fix": "Publish the manifest and any required RFC 8414 metadata. Website-only declarations can use web: {} without auth. When agent protocols, APIs, or a browser session endpoint are declared, set auth.issuer and publish issuer metadata with a matching issuer, poppy_domains containing organization.domain, and HTTPS token_endpoint and revocation_endpoint. Informational: does not affect level or score.",
+      "skill": "personal-agent-protocol",
+      "docs": "https://personalagentprotocol.org/docs/spec#3-discovery",
+      "guide": "references/guia-ard-poppy.md"
+    },
+    {
+      "key": "x402",
+      "category": "commerce",
+      "name": "x402",
+      "pass": "API routes return HTTP 402 with valid x402 payment headers",
+      "goal": "Support x402 protocol for agent-native HTTP payments",
+      "fix": "Add x402 payment middleware to your API routes to enable AI agents to pay for access via HTTP. Use @x402/express, @x402/hono, or @x402/next middleware with a facilitator URL and wallet address. Protected routes will return HTTP 402 with payment requirements that agents can fulfill automatically.",
+      "skill": "x402",
+      "docs": "https://x402.org, https://github.com/coinbase/x402, https://docs.x402.org",
+      "guide": "references/guia-comercio.md"
+    },
+    {
+      "key": "mpp",
+      "category": "commerce",
+      "name": "MPP",
+      "pass": "`/openapi.json` with `x-payment-info` extensions on payable operations (Machine Payment Protocol)",
+      "goal": "Support MPP (Machine Payment Protocol) for agent-native HTTP payments",
+      "fix": "Serve /openapi.json at the site root with HTTP 200. Include x-payment-info extensions on payable operations declaring intent (charge or session), method (tempo, stripe, lightning, card), and amount. Optionally include currency, description, and top-level x-service-info with categories.",
+      "skill": "mpp",
+      "docs": "https://mpp.dev, https://paymentauth.org/draft-payment-discovery-00.txt",
+      "guide": "references/guia-comercio.md"
+    },
+    {
+      "key": "ucp",
+      "category": "commerce",
+      "name": "UCP",
+      "pass": "`/.well-known/ucp` with `protocol_version` and `services`",
+      "goal": "Enable content payments via Universal Commerce Protocol",
+      "fix": "Serve /.well-known/ucp with protocol version, services, capabilities, and endpoints, and ensure spec URLs and schemas are reachable.",
+      "skill": "ucp",
+      "docs": "https://ucp.dev/specification/overview/",
+      "guide": "references/guia-comercio.md"
+    },
+    {
+      "key": "acp",
+      "category": "commerce",
+      "name": "ACP",
+      "pass": "`/.well-known/acp.json` with `protocol.name`, `api_base_url`, `transports`, `capabilities.services`",
+      "goal": "Publish ACP discovery metadata so agents can discover your commerce API",
+      "fix": "Serve /.well-known/acp.json at the origin root with protocol.name \"acp\", protocol.version, api_base_url, supported transports, and capabilities.services so agents can discover your ACP implementation without creating a checkout session first.",
+      "skill": "acp",
+      "docs": "https://agenticcommerce.dev, https://github.com/agentic-commerce-protocol/agentic-commerce-protocol/pull/137",
+      "guide": "references/guia-comercio.md"
+    },
+    {
+      "key": "ap2",
+      "category": "commerce",
+      "name": "AP2",
+      "pass": "A2A Agent Card includes AP2 extension with role information",
+      "goal": "Declare AP2 support in your A2A Agent Card for agent payments",
+      "fix": "Add AP2 extension to your A2A Agent Card at /.well-known/agent-card.json with your role (merchant, shopper, etc.) so agents can discover your payment capabilities.",
+      "skill": null,
+      "docs": "https://ap2-protocol.org/",
+      "guide": "references/guia-comercio.md"
+    },
+    {
+      "key": "llmsTxt",
+      "category": null,
+      "name": "llms.txt",
+      "pass": "Deployed site serves `/llms.txt` as plain text (UTF-8), HTTP 200, H1 title first, short summary paragraph, links to the main content sections",
+      "goal": "Publish an LLM-friendly overview at /llms.txt",
+      "fix": "Serve /llms.txt as plain text (UTF-8) with HTTP 200. Start with an H1 title line, include a short summary paragraph, and link to the most important content sections for agents. Optionally link to /llms-full.txt for expanded content.",
+      "skill": "llms-txt",
+      "docs": "https://llmstxt.org/",
+      "guide": "references/guia-descoberta.md"
+    },
+    {
+      "key": "llmsFullTxt",
+      "category": null,
+      "name": "llms-full.txt",
+      "pass": "Deployed site serves `/llms-full.txt` as plain text (UTF-8) with HTTP 200 and `/llms.txt` links to it",
+      "goal": "Publish expanded LLM content at /llms-full.txt",
+      "fix": "Serve /llms-full.txt as plain text (UTF-8) with HTTP 200. Include structured, detailed content suitable for LLM ingestion covering key topics, APIs, and documentation. Link to it from your /llms.txt file.",
+      "skill": "llms-full-txt",
+      "docs": "https://llmstxt.org/",
+      "guide": "references/guia-descoberta.md"
+    }
+  ]
+}

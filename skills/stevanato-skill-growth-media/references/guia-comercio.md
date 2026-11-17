@@ -1,0 +1,19 @@
+# Guia de comércio: pontuação da categoria `commerce` e regras de `x402`, `mpp`, `ucp`, `acp` e `ap2` (leia quando `scan.py --check` ou `references/implement.md` apontar este guia)
+- **Os 5 checks (`x402`, `mpp`, `ucp`, `acp`, `ap2`):** a categoria `commerce` é opcional: eles só pontuam quando o scanner detecta sinal de e-commerce.
+  - Pontuação: leia a detecção nos campos `isCommerce` e `commerceSignals` da resposta do scan | sem sinal detectado: `"isCommerce": false` e `"commerceSignals": []`.
+  - Visto em scan real de site sem loja: os 5 voltam `neutral`, com `(not a commerce site)` no `message`, e o relatório traz 1 prompt para cada um. O prompt não torna o check obrigatório.
+  - Lastro: URL do facilitador, endereço de carteira, `amount`, `currency` e papel no AP2 vêm do dono; valor de exemplo nunca vai a público.
+- **`x402`:** ponha o middleware de pagamento x402 nas rotas de API: `@x402/express`, `@x402/hono` ou `@x402/next`.
+  - Configure 1 URL de facilitador e 1 endereço de carteira.
+  - Rota protegida devolve HTTP 402 com os requisitos de pagamento, que o agente cumpre automaticamente.
+- **`mpp`:** sirva `/openapi.json` na raiz do site com HTTP 200; ao montar o documento, parta do exemplo `assets/openapi-mpp.json`.
+  - Cada operação paga leva a extensão `x-payment-info`, que declara `intent` (`charge` ou `session`), `method` (`tempo`, `stripe`, `lightning`, `card`) e `amount`.
+  - Opcionais: `currency` | `description` | no topo do documento, `x-service-info` com categorias.
+- **`ucp`:** sirva JSON em `/.well-known/ucp` com HTTP 200.
+  - Inclua os 4 campos: `protocol_version` | `services` | `capabilities` | `endpoints` (mais estrito: o critério do scanner nomeia só os 2 primeiros).
+  - Toda URL de especificação e todo schema referenciado responde.
+- **`acp`:** sirva JSON em `/.well-known/acp.json` com HTTP 200.
+  - Campos: `protocol.name` = `"acp"`, com `protocol.version` | `api_base_url` = URL HTTP(S) absoluta | `transports` = array não vazio dos tipos de transporte suportados | `capabilities.services` = array não vazio dos serviços oferecidos.
+- **`ap2`:** publique antes o A2A Agent Card (bloco `a2aAgentCard` de `references/guia-mcp-agentes.md`).
+  - Acrescente a extensão AP2 ao card em `/.well-known/agent-card.json` e declare nela o papel do site (`merchant`, `shopper` etc.).
+  - O molde de `ap2` sai sem linha `Skill:` (não existe sub-skill `ap2` nem URL de skill): não acrescente.

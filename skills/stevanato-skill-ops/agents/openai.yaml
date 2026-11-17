@@ -1,0 +1,4 @@
+interface:
+  display_name: "Stevanato Ops"
+  short_description: "Navegador com paradas, skill com nota e CLI agy com guarda"
+  default_prompt: "Use $stevanato-skill-ops para abrir este site pelo caminho de menos chamadas e parar antes de qualquer envio."
