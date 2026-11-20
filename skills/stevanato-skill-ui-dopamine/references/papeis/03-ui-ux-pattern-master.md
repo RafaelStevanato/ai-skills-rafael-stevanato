@@ -14,7 +14,7 @@
    - Por tela: wireframe description (estrutura do layout) | component inventory (todo elemento da tela) | interaction specifications (o que acontece em tap, swipe, long-press) | empty states e error states | loading states e skeleton screens.
    - Telas: 1 Onboarding/Welcome | 2 Home/Dashboard | 3 Primary task screen | 4 Detail view | 5 Settings/Profile | 6 Search/Filter | 7 Checkout/Action completion | 8 Error/Empty state.
 4. COMPONENT SPECIFICATIONS
-   - Button hierarchy (Primary, Secondary, Tertiary, Destructive) | form patterns (validation, error messaging, success states) | card layouts e priorização de conteúdo | data visualization components (se aplicável).
+   - Button families por função, todas preenchidas (`references/botoes.md`) | form patterns (validation, error messaging, success states) | card layouts e priorização de conteúdo | data visualization components (se aplicável).
 5. ACCESSIBILITY COMPLIANCE
    - Dynamic Type (font scaling até 310%) | VoiceOver labels e hints para todo elemento interativo | razões de contraste (WCAG AA: 4.5:1 para texto, 3:1 para UI) | alternativas de Reduce Motion | focus indicators para navegação por teclado.
 6. MICRO-INTERACTIONS

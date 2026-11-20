@@ -1,10 +1,10 @@
 ---
 name: stevanato-skill-ui-dopamine
 description: >
-  UI e front-end (tela, componente, animação, microcopy), conversão (landing page, preço, checkout, onboarding, retenção), design system (tokens, Figma, auditoria WCAG, design-to-code, `DESIGN.md`) e nota de slop: use em toda tarefa que cria, altera, revisa ou avalia interface, e quando o usuário disser "anti-slop", "Slop Index" ou que a tela tem cara de IA.
+  UI e front-end (tela, componente, botão e estado de ação, animação, microcopy), conversão (landing page, preço, checkout, onboarding, retenção), design system (tokens, Figma, auditoria WCAG, design-to-code, `DESIGN.md`) e nota de slop: use em toda tarefa que cria, altera, revisa ou avalia interface, e quando o usuário disser "anti-slop", "Slop Index" ou que a tela tem cara de IA.
 license: Apache-2.0 (LICENSE-APACHE) e fonte disponível RCD com veto a apostas (LICENSE-RCD)
 ---
-# UI Dopamina: anti-slop, carga fantasma e botão fixo
+# UI Dopamina: anti-slop, fases do botão, carga fantasma e botão fixo
 Filosofia suprema (vence o estímulo em todo conflito): UX profissional e anti-AI-slop. Trate todo operador do sistema como pessoa com deficiência dopaminérgica, que precisa de estímulo bem feito para navegar. Estímulo que não confirma uma ação, não mostra progresso nem aponta o próximo passo é decoração: corte.
 - `S` = caminho absoluto da pasta deste arquivo (troque nos comandos).
 - **Precedência:** pedido explícito do usuário ou do brief vence toda regra daqui. Marque a linha, na sintaxe de comentário do arquivo, com `BRIEF: <direção>` (`// BRIEF:`, `/* BRIEF: */`, `<!-- BRIEF: -->`).
@@ -38,10 +38,14 @@ Filosofia suprema (vence o estímulo em todo conflito): UX profissional e anti-A
 - Zero tell não é pronto: com assinatura fraca (S1 a S7) a tela ainda é slop. No EVALUATE valem as severidades do catálogo e as tolerâncias de `references/contextos.md`, para a nota de design de terceiro ficar calibrada.
 
 ## Motor de dopamina (núcleo de BUILD e SYSTEM; regra completa e números em `references/dopamina.md`)
-- **Mesmo frame:** toda ação muda a tela em `< 16ms` (UI otimista com rollback em erro); nenhuma espera muda.
+- **Mesmo frame:** toda ação muda a tela em `< 16ms`: o botão entra em fase e o fantasma do resultado nasce no lugar (rollback em erro); nenhuma espera muda.
+- **Fases do botão (crítico; campo `phases`, prova `__fase`):** toda ação se conta no próprio botão, em cadência que o olho acompanha: `carga -> feito -> assenta`, com `espera` antes quando ela abre superfície. `references/fases.md`.
+- **Botão vivo (crítico; campo `families`):** nenhum botão apagado, cinza, `ghost` ou escondido atrás de hover; ação diferente = cor e ícone diferentes. `references/botoes.md`.
+- **Nada em 1 quadro:** o que uma ação cria, abre, remove ou troca entra e sai por `opacity`, em tempo de token; nunca por montagem, `display` ou corte de animação. Navegação e filtro trocam a visão no mesmo frame.
 - **Carga fantasma:** informação nova se constrói no lugar, nunca surge do nada. Região sem dado no 1º paint nasce como fantasma com a geometria final. Nada de spinner de tela inteira nem de toast, modal, popover ou tooltip aberto pelo sistema.
-- **Botão fixo (crítico: o operador automatiza cliques por hotkey em coordenada fixa; no PRE-FLIGHT é o campo `anchors`, na prova é `__ancora`):** nenhum controle muda de X, Y ou Z. O centro e a caixa de layout dependem só do viewport. Anime no lugar; nunca desloque o controle. A falha reprova a entrega em BUILD e SYSTEM (fora das 6 regras absolutas: não muda nota de EVALUATE).
-- **Movimento:** só `transform` e `opacity` movem; cor, fundo, borda e sombra podem transicionar; layout nunca se anima; compressão `scale(0.97)` só em `:active`.
+- **Botão fixo (crítico: o operador automatiza cliques por hotkey em coordenada fixa; campo `anchors`, prova `__ancora`):** nenhum controle muda de X, Y ou Z. O centro e a caixa de layout dependem só do viewport. Anime no lugar; nunca desloque o controle.
+- **Movimento:** só `transform` e `opacity` movem (dentro do botão, também `clip-path`, traço do aro e contorno do pulso: `references/fases.md`); cor, fundo, borda e sombra podem transicionar; layout nunca se anima; compressão `scale(0.97)` só em `:active`.
+- Falha em fases do botão, botão vivo ou botão fixo reprova a entrega em BUILD e SYSTEM (fora das 6 regras absolutas: não muda nota de EVALUATE).
 
 ## Mapa de referências (leia só quando a condição vale)
 | Arquivo | Leia quando |
@@ -50,15 +54,19 @@ Filosofia suprema (vence o estímulo em todo conflito): UX profissional e anti-A
 | `references/interacao.md` | a tela tem ação, tabela, formulário, navegação ou fluxo |
 | `references/copy.md` | escreve texto visível: rótulo, CTA, erro, estado vazio, microcopy |
 | `references/dopamina.md` | desenha carga, feedback, animação ou posição de controle |
+| `references/fases.md` | cria ou altera botão de ação, carga, confirmação, diálogo ou feedback de ação |
+| `references/botoes.md` | escolhe cor, ícone ou vão de botão, estado que não vale, ação de linha ou exclusão |
+| `references/fases-armadilhas.md` | implementa as fases do zero, porta o molde ou depura salto de 1 quadro |
 | `references/tokens.md` | cria ou muda token, `globals.css`, `tailwind.config.*` ou `components/ui/*` |
 | `references/tells-c-t-w-k.md`, `references/tells-l-m-x.md` | SELF-CHECK do BUILD e EVALUATE: catálogo de tells por eixo |
 | `references/premium.md` | define a assinatura de tela nova; vai banir ou acusar um padrão |
 | `references/hooks.md` | o usuário aprova instalar o hook do gate ou do veto |
-| `references/rcd-<tema>.md`, `references/papeis/NN-*.md`, `references/pontuacao.md`, `references/exclusoes.md`, `references/contextos.md`, `references/design-md-tokens.md`, `assets/slop-report*.md` | só quando o arquivo do modo mandar |
+| `references/rcd-<tema>.md`, `references/papeis/NN-*.md`, `references/pontuacao.md`, `references/exclusoes.md`, `references/contextos.md`, `references/design-md-tokens.md`, `assets/slop-report*.md`, `assets/fases/*` | só quando o arquivo do modo mandar |
 
 ## Scripts (`python3 S/scripts/<nome>`; nunca calcule nem varra à mão)
-- `slop_scan.py [ARQUIVO|PASTA...]`: gate de UI (`--hook`: `references/hooks.md`) | `anchor_probe.js`: prova de botão fixo no navegador | `score.py axis|overall`: nota do EVALUATE | `revenue_math.py sample-size|churn-ltv|cac`: número de CONVERSÃO | `check_usage_boundary.py [caminho ...]`: veto.
-- Testes: `python3 S/scripts/test_slop_scan.py` imprime `ok N`; `anchor_probe.test.html` aberto no navegador põe `ok N` no título.
+- `slop_scan.py [ARQUIVO|PASTA...]`: gate de UI (`--hook`: `references/hooks.md`) | `anchor_probe.js`: prova de botão fixo no navegador | `fase_probe.js`: prova das fases do botão no navegador |
+  `score.py axis|overall`: nota do EVALUATE | `revenue_math.py sample-size|churn-ltv|cac`: número de CONVERSÃO | `check_usage_boundary.py [caminho ...]`: veto.
+- Testes: `python3 S/scripts/test_slop_scan.py` imprime `ok N`; `anchor_probe.test.html` e `fase_probe.test.html`, abertos no navegador, põem `ok N` no título.
 
 ## Armadilhas
 - O gate é piso: ele lê texto de código e não vê card demais, hierarquia fraca nem layout que salta em runtime.

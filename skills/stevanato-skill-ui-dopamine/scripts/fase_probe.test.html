@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>teste da prova de fases</title>
+<style>
+  body { margin: 0; padding: 16px; font: 14px sans-serif; }
+  .slot { display: inline-block; width: 160px; height: 44px; vertical-align: top; }
+  .slot button { width: 120px; height: 36px; position: relative; }
+  #retangulo[data-fase="feito"] { width: 124px; }
+  #retangulo[data-fase="assenta"] { transform: translateY(6px); }
+  #ok-longo[data-fase="carga"] { transform: scale(0.96); transition: transform 100ms linear; }
+  .suave { opacity: 0; transition: opacity 200ms linear; }
+  [data-fase="feito"] .suave { opacity: 1; }
+  .gira { display: inline-block; animation: gira 1s linear infinite; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+  [data-acao="halo"] { animation: halo 1s linear infinite; }
+  @keyframes halo { 50% { box-shadow: 0 0 0 4px #8cf; } }
+  #escala-solta[data-fase="carga"] { transform: scale(0.96); }
+  .fade { transition: opacity 200ms linear; }
+  .pulso::after { content: ""; position: absolute; right: 2px; top: 2px; width: 6px; height: 6px; background: #f90; animation: pisca 1s linear infinite; }
+  @keyframes pisca { 50% { background: #09f; } }
+  .vig { width: 100px; height: 20px; margin: 4px 0; background: #9cf; }
+  #entra, #some-fade { transition: opacity 300ms linear; }
+  .col3 { display: inline-block; width: 180px; vertical-align: top; }
+  .esp3 { height: 0; }
+  #troca3 { position: relative; width: 200px; height: 60px; }
+  .vig3 { position: absolute; left: 0; width: 100px; height: 20px; background: #9cf; }
+</style>
+</head>
+<body>
+<div class="slot"><button id="ok-longo" data-pressionado>Longo<span class="suave">v</span></button></div>
+<div class="slot"><button data-acao="ok-curto" data-ritmo="curta">Curto</button></div>
+<div class="slot"><button id="carga-curta">Carga curta</button></div>
+<div class="slot"><button id="salta-fase">Salta</button></div>
+<div class="slot"><button id="retangulo">Retangulo</button></div>
+<div class="slot"><button id="salto">Salto<span id="peca" style="opacity:0">p</span></button></div>
+<div class="slot"><button id="sem-busy" data-busy="nao">Sem busy</button></div>
+<div class="slot"><button id="desabilitado" disabled>Desabilitado</button></div>
+<div class="slot"><button id="anim">Anim<span class="gira">o</span></button></div>
+<div class="slot"><button data-acao="halo">Halo</button></div>
+<div class="slot"><button id="semfase">Sem fase</button></div>
+<div class="slot"><button id="red-ok">Red ok</button></div>
+<div class="slot"><button id="red-curta">Red curta</button></div>
+<div class="slot"><button id="red-salto">Red salto<span id="peca2" style="opacity:0">p</span></button></div>
+<div class="slot"><button id="escala-solta">Escala solta</button></div>
+<div class="slot"><button id="p-surge">Surge<span class="p3" style="display:none">p</span></button></div>
+<div class="slot"><button id="p-surge-ok">Surge ok<span class="p3 fade" style="display:none;opacity:0">p</span></button></div>
+<div class="slot"><button id="p-some">Some<span class="p3">p</span></button></div>
+<div class="slot"><button id="p-some-ok">Some ok<span class="p3 fade">p</span></button></div>
+<div class="slot"><button id="desab-fase">Desab na fase</button></div>
+<div class="slot"><button id="aria-ok">Aria ok</button></div>
+<div class="slot"><button id="pseudo" class="pulso">Pseudo</button></div>
+<div class="slot"><button id="red-surge">Red surge<span class="p3" style="display:none">p</span></button></div>
+<div id="vigias">
+  <div class="vig" id="some-seco"></div>
+  <div class="vig" id="some-fade"></div>
+</div>
+<div id="area3">
+  <div class="col3"><div class="esp3" id="esp-antes"></div><button id="empurra-antes">Empurrado antes</button></div>
+  <div class="col3"><div class="esp3" id="esp-fase"></div><button id="empurra-fase">Empurrado na fase</button></div>
+  <div id="troca3"></div>
+</div>
+<pre id="saida">rodando</pre>
+<script src="fase_probe.js"></script>
+<script>
+  // motivo: o dump traz o fonte do script, entao os literais lidos por grep nascem partidos aqui
+  var falhas = [], total = 0, F = window.__fase;
+  // motivo: o teste nao tem como segurar o mouse; o atributo data-pressionado faz o botao casar :active
+  var matches0 = Element.prototype.matches;
+  Element.prototype.matches = function (s) { return s === ":active" ? this.hasAttribute("data-pressionado") : matches0.call(this, s); };
+  function confirma(nome, cond) { total++; if (!cond) falhas.push(nome); }
+  function $(id) { return document.getElementById(id); }
+  function mostra() {
+    var saida = falhas.length ? "FALHO" + "U: " + falhas.join(", ") : ["o" + "k", total].join(" ");
+    document.title = saida;
+    $("saida").textContent = saida;
+  }
+  window.onerror = function (msg) { falhas.push("erro " + msg); mostra(); };
+
+  // motor minimo: cada passo [fase, ms parado nela, gancho]; timer encadeado, nunca adianta o minimo
+  function seta(b, f) {
+    if (f === "parado") b.removeAttribute("data-fase"); else b.setAttribute("data-fase", f);
+    if (f === "carga" && b.dataset.busy !== "nao") b.setAttribute("aria-busy", "true"); else b.removeAttribute("aria-busy");
+  }
+  function ciclo(b, seq, i) {
+    i = i || 0;
+    if (i >= seq.length) return;
+    seta(b, seq[i][0]);
+    if (seq[i][2]) seq[i][2]();
+    setTimeout(function () { ciclo(b, seq, i + 1); }, seq[i][1]);
+  }
+  function cheio(id, carga, extra) {
+    var s = [["carga", carga], ["feito", 1400], ["assenta", 600], ["parado", 0]];
+    if (extra) extra(s);
+    ciclo($(id), s);
+  }
+  function achados(res) {
+    var por = {};
+    res.achados.forEach(function (a) {
+      var m = /^(FALHA|REVISE) (\S+) (ordem|cadencia|retangulo|salto|busy|disabled|surgiu|sumiu|troca com salto|peca surgiu inteira|peca sumiu inteira|repouso|clique sem fase):/.exec(a);
+      if (!m) { confirma("linha fora do formato: " + a, false); return; }
+      (por[m[2]] = por[m[2]] || []).push(m[3]);
+    });
+    return por;
+  }
+  function igual(por, esperado, rotulo) {
+    Object.keys(esperado).concat(Object.keys(por)).forEach(function (q) {
+      confirma(rotulo + " " + q, JSON.stringify(por[q] || []) === JSON.stringify(esperado[q] || []));
+    });
+  }
+
+  // 0) nenhuma fase vista reprova
+  F.grava();
+  var r0 = F.confere();
+  confirma("sem fase reprova", r0.resumo === "fase: 0 botoes | FALHA 1");
+
+  // 1) gravacao principal: cada botao com 1 defeito, os certos sem achado
+  F.grava(".vig");
+  var curto = document.querySelector('[data-acao="ok-curto"]');
+  curto.addEventListener("click", function () { ciclo(this, [["carga", 500], ["feito", 1000], ["assenta", 600], ["parado", 0]]); });
+  curto.click();
+  $("semfase").click();
+  setTimeout(function () {
+    cheio("ok-longo", 1250, function (s) { s.unshift(["espera", 200]); });
+    cheio("carga-curta", 600);
+    ciclo($("salta-fase"), [["feito", 1400], ["assenta", 600], ["parado", 0]]);
+    cheio("retangulo", 1250);
+    cheio("salto", 1250, function (s) {
+      s[1].push(function () { $("peca").style.opacity = 1; });
+      s[2].push(function () { $("peca").style.opacity = 0; });
+    });
+    cheio("sem-busy", 1250);
+    cheio("escala-solta", 1250);
+    // peca por display: surge/some inteira acusa; entra e sai por opacity passa
+    cheio("p-surge", 1250, function (s) { s[1].push(function () { $("p-surge").firstElementChild.style.display = "inline"; }); });
+    cheio("p-surge-ok", 1250, function (s) {
+      s[1].push(function () { var p = $("p-surge-ok").firstElementChild; p.style.display = "inline"; void p.offsetWidth; setTimeout(function () { p.style.opacity = 1; }, 50); });
+    });
+    cheio("p-some", 1250, function (s) { s[2].push(function () { $("p-some").firstElementChild.style.display = "none"; }); });
+    cheio("p-some-ok", 1250, function (s) {
+      s[2].push(function () { var p = $("p-some-ok").firstElementChild; p.style.opacity = 0; setTimeout(function () { p.style.display = "none"; }, 300); });
+    });
+    // disabled nativo na fase acusa mesmo voltando antes do confere; aria-disabled passa
+    cheio("desab-fase", 1250, function (s) {
+      s[0].push(function () { $("desab-fase").disabled = true; });
+      s[1].push(function () { $("desab-fase").disabled = false; });
+    });
+    cheio("aria-ok", 1250, function (s) {
+      s[0].push(function () { $("aria-ok").setAttribute("aria-disabled", "true"); });
+      s[1].push(function () { $("aria-ok").removeAttribute("aria-disabled"); });
+    });
+    cheio("pseudo", 1250);
+    cheio("anim", 1250);
+    ciclo(document.querySelector('[data-acao="halo"]'), [["carga", 1250], ["feito", 1400], ["assenta", 600], ["parado", 0]]);
+  }, 100);
+  setTimeout(function () { $("some-seco").remove(); $("some-fade").style.opacity = 0; }, 300);
+  setTimeout(function () { $("some-fade").remove(); }, 800);
+  setTimeout(function () {
+    var surge = document.createElement("div");
+    surge.className = "vig"; surge.id = "surge";
+    var entra = document.createElement("div");
+    entra.className = "vig"; entra.id = "entra"; entra.style.opacity = 0;
+    $("vigias").append(surge, entra);
+    void entra.offsetWidth;
+    setTimeout(function () { entra.style.opacity = 1; }, 50);
+  }, 400);
+
+  setTimeout(function () {
+    var res = F.confere();
+    igual(achados(res), {
+      "carga-curta": ["cadencia"], "salta-fase": ["ordem"], "retangulo": ["retangulo"], "salto": ["salto"], "sem-busy": ["busy"],
+      "desabilitado": ["disabled"], "surge": ["surgiu"], "some-seco": ["sumiu"], "anim": ["repouso"], "semfase": ["clique sem fase"],
+      "escala-solta": ["retangulo"], "p-surge": ["peca surgiu inteira"], "p-some": ["peca sumiu inteira"], "desab-fase": ["disabled"], "pseudo": ["repouso"]
+    }, "principal");
+    confirma("translate acusa o deslocamento", res.achados.some(function (a) { return a.indexOf("FALHA retangulo retangulo:") === 0 && a.indexOf("dy=6") > 0 && a.indexOf("na fase assenta") > 0; }));
+    confirma("resumo principal", res.resumo === "fase: 17 botoes | FALHA 14 | REVISE 1");
+
+    // 2) movimento reduzido: carga de 400 ms e feito -> parado valem, salto e peca por display nao sao medidos, carga de 200 ms ainda reprova
+    var mm = window.matchMedia;
+    window.matchMedia = function (q) { return /reduced-motion/.test(q) ? { matches: true, media: q } : mm.call(window, q); };
+    F.grava();
+    ciclo($("red-ok"), [["carga", 400], ["feito", 900], ["parado", 0]]);
+    ciclo($("red-curta"), [["carga", 200], ["feito", 900], ["parado", 0]]);
+    ciclo($("red-surge"), [["carga", 400], ["feito", 900, function () { $("red-surge").firstElementChild.style.display = "inline"; }], ["parado", 0]]);
+    ciclo($("red-salto"), [["carga", 400], ["feito", 900, function () { $("peca2").style.opacity = 1; }], ["parado", 0]]);
+    setTimeout(function () {
+      var r2 = F.confere();
+      window.matchMedia = mm;
+      igual(achados(r2), { "red-curta": ["cadencia"], "desabilitado": ["disabled"] }, "reduzido");
+      confirma("resumo reduzido", r2.resumo === "fase: 4 botoes | FALHA 2 | REVISE 0");
+      fase3();
+    }, 2200);
+  }, 5300);
+
+  // 3) botao empurrado por conteudo de fora em repouso nao acusa; empurrado dentro da fase acusa; troca no lugar so acusa salto de opacidade
+  function vig3(id, top, op) {
+    var d = document.createElement("div");
+    d.className = "vig3"; d.id = id; d.style.top = top + "px"; d.style.opacity = op;
+    return d;
+  }
+  function fase3() {
+    F.grava(".vig3");
+    var area = $("troca3"), seq = function (gancho) { return [["carga", 1250], ["feito", 1400, gancho], ["assenta", 600], ["parado", 0]]; };
+    $("esp-antes").style.height = "10px";
+    setTimeout(function () { ciclo($("empurra-antes"), seq()); }, 200);
+    ciclo($("empurra-fase"), seq(function () { $("esp-fase").style.height = "10px"; }));
+    setTimeout(function () { area.append(vig3("troca-ok-a", 0, 0.5), vig3("troca-salto-a", 30, 0.2)); }, 100);
+    setTimeout(function () {
+      $("troca-ok-a").remove(); $("troca-salto-a").remove();
+      area.append(vig3("troca-ok-b", 0, 0.5), vig3("troca-salto-b", 30, 1));
+    }, 400);
+    setTimeout(function () {
+      var r3 = F.confere();
+      igual(achados(r3), { "empurra-fase": ["retangulo"], "troca-salto-b": ["troca com salto"], "desabilitado": ["disabled"] }, "empurrao e troca");
+      confirma("resumo empurrao e troca", r3.resumo === "fase: 2 botoes | FALHA 3 | REVISE 0");
+      mostra();
+    }, 4400);
+  }
+</script>
+</body>
+</html>

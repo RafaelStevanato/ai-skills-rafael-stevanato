@@ -14,7 +14,7 @@
    - Master component structure | Variant properties (boolean, instance swap, text) | Variant combinations matrix | Component properties (text, boolean, instance swap, variant).
    - Exemplo de formato:
      Component: Button
-     - Variants: Primary, Secondary, Tertiary, Destructive × Default, Hover, Active, Disabled, Loading
+     - Variants: 1 por família de ação (`references/botoes.md`) × Default, Hover, Active, Não vale (contorno) e as fases `espera`, `carga`, `feito`, `erro` (`references/fases.md`)
      - Properties: Label (text) | Icon left (boolean + instance swap) | Icon right (boolean + instance swap) | Size (variant: Small, Medium, Large)
 4. DESIGN TOKEN INTEGRATION
    - Color styles (solid, gradient) com valores hex exatos | Text styles (font family, weight, size, line height, letter spacing) | Effect styles (shadows, blurs) | Grid styles.

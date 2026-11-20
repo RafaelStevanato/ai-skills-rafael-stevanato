@@ -18,7 +18,7 @@ Limite o eixo 4 a 40 quando este grupo tiver ≥3 tells major (teto composto: `r
 | L10 | Image card with overlay caption | minor | Tile retrato, scrim gradiente embaixo, label meta em caixa alta, nome serif e seta de link. |
 | L11 | Flat fill under everything after the hero | major | Hero atmosférico e depois toda seção cai num campo chapado escuro/creme com caixas; a página inteira precisa de atmosfera, não só a dobra. |
 | L12 | Numbered steps beside a vertical rail | minor | Itens 01/02/03 ao longo de uma régua; pior com pontas quadradas (também K21). |
-| L13 | Filled + outlined button pair | major | Primário sólido ao lado de secundário ghost como linha de ação padrão, em qualquer cor/raio. (só em hero e CTA de landing; em app o par primária + secundária é regra de `references/visual.md`) |
+| L13 | Filled + outlined button pair | major | Primário sólido ao lado de secundário ghost como linha de ação padrão, em qualquer cor/raio. (só em hero e CTA de landing; em app o botão de ação segue a família de `references/botoes.md`) |
 | L14 | Standard footer | minor | Wordmark + tagline, régua, 4 colunas de links sob labels em caixa alta, régua, copyright com despedida fofa: correto, esperado, sem ideia. |
 | L15 | The SaaS meta-skeleton | major | Clone Stripe/Linear/Vercel: hero 2 colunas -> 3 cards de feature com icon-tile -> troca por abas -> cards de preço -> acordeão FAQ -> CTA slab -> rodapé multicoluna; conta como 1 major E cada bloco presente conta por si, e é assim que o teto composto dispara. |
 | L16 | Hero doesn't own the fold | major | Hero menor que o viewport com a próxima seção espiando desalinhada; o primeiro frame é acidente, não composição. |

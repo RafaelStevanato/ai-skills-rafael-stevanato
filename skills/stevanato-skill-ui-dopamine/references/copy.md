@@ -4,6 +4,9 @@ Texto corrido, copy longa de landing e roteiro vão para a skill de prosa PT-BR 
 - Nunca ponha linha de descrição sob toda seção ou card.
 - CTA = verbo + objeto ("Create invoice", "Invite member", "Exportar CSV"). Nunca "Get started", "Learn more", "Submit", "Click here", "Sign up", "Saiba mais", "Começar", "Enviar".
 - O rótulo do botão casa com o título da tela que ele abre.
+- Rótulo de botão enxuto: verbo + objeto em até 2 palavras no vão fixo (`Baixar recibo`); o complemento vai no `title` ou em texto só de leitor de tela.
+- Rótulo de fase: 1 palavra por fase, na voz do repouso: `espera` = o que falta do operador (`Escolhendo`, `Confirmando`) | `carga` = gerúndio da ação (`Guardando`) | `feito` = o resultado, curto (`Guardei`) | `erro` = `Falhou`.
+- A causa do erro e a frase do resultado vão na faixa de status, nunca no botão. Botão de dispensa (Cancelar, Fechar, Voltar) não tem rótulo de fase: a superfície que fecha é a resposta.
 - Nunca invente métrica ou prova social ("10x faster", "99.9% uptime", "Trusted by 10,000+ teams"): use dado real ou omita.
 - Erro = causa + conserto ("Card declined. Use another card or contact your bank.").
 - Microcopy: diga o que houve e o que fazer; zero graça em erro, perda ou dinheiro.

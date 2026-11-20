@@ -8,9 +8,14 @@ Uso: slop_scan.py [ARQUIVO|PASTA...] | slop_scan.py --hook
 Saida: 1 linha de resumo e 1 linha por achado (FALHA ou REVISE).
   corta em 40 achados e fecha com `+N achados`.
 Exit: 0 sem FALHA | 1 com FALHA | 2 em erro de uso, de git ou inesperado.
-Exclusao: comentario `BRIEF:` isenta a linha; comentario `motivo:` isenta tudo menos `controle se move`.
+Exclusao: comentario `BRIEF:` isenta a linha; comentario `motivo:` isenta tudo menos `controle se move` e `botao apagado`,
+  que so passam com `BRIEF:`. `disabled nativo` e `spinner solto` aceitam os 2; em tag de varias linhas o comentario vai na linha do `<button`.
+Recorte de `botao apagado`: (1) JSX: `<button`/`<Button` com `variant="ghost"`, `opacity-N`, `grayscale` ou `disabled:opacity-N`;
+  (2) CSS: seletor com `button` ou `btn` (sem caixa) ou `[role="button"]` que termina em `:disabled`, `[disabled]` ou `[aria-disabled="true"]`
+  e cujo bloco declara `opacity` abaixo de 1. Campo de formulario (`input:disabled`) fica fora.
 --hook: le de stdin o JSON de um hook PostToolUse e escaneia tool_input.file_path (linhas novas se rastreado, inteiro se nao).
         Com FALHA: resumo e achados em stderr e exit 2. Sem FALHA, sem arquivo de UI, JSON invalido ou erro proprio: exit 0.
+Limite: botao so em `<button` e `<Button` (nao `<motion.button`, `<Button.Group`, `<button-group` nem wrapper proprio); `variant` e classe vindos de variavel nao se resolvem.
 Limite: variavel em whileHover={x} ou variants, curva cubic-bezier de easeIn e hex em objeto de estilo nao se resolvem por regex.
 """
 import json
@@ -40,6 +45,9 @@ HEX_OK = re.compile(r"--[\w-]+\s*:[^;]*$|(?:fill|stroke|stop-color|flood-color|h
 EIXO = re.compile(r"translate|rotate|skew|matrix|perspective")
 GIRO = ("transform", "translate", "scale", "rotate")
 UPPER = re.compile(r"\buppercase\b")
+APAGADO = "bot\u00e3o apagado"
+NATIVO = "disabled nativo (use aria-disabled + nega, references/fases.md)"
+SPIN_R = "spinner solto (use o aro das fases, references/fases.md)"
 MOVE_R, LAYOUT_R, INNER_R = "controle se move", "anima layout", "conte\u00fado interno em movimento"
 BOX_R = "controle muda de caixa por estado"
 ZIDX = re.compile(r"(?<![\w-])z-index\s*:")
@@ -95,6 +103,67 @@ WORD = re.compile(
     r"|Next-level)\b(?![\w-])(?!\s*[(=:.])", re.I
 )
 
+# invariante: abertura de <button|<Button, de 1 ou varias linhas; aspas e chaves (qualquer nivel) nao fecham a tag, e `>` de seta ou de `[&>svg]` fica dentro delas
+_ABRE = re.compile(r"<(?:button|Button)(?![\w.:-])")
+
+
+class _Tag:
+    """Abertura de botao: `t` = texto da tag, `limpo` = `t` sem o que esta entre aspas ou chaves."""
+
+    def __init__(self, ini, t, limpo):
+        self.ini, self.t, self.limpo = ini, t, limpo
+
+    def start(self):
+        return self.ini
+
+    def group(self, _nome=None):
+        return self.t
+
+
+class _Botoes:
+    def finditer(self, texto):
+        for m in _ABRE.finditer(texto):
+            fundo, aspa, limpo, i = 0, "", [], m.end()
+            while i < len(texto):
+                c = texto[i]
+                if aspa:
+                    aspa = "" if c == aspa else aspa
+                elif c in "\"'`":
+                    aspa = c
+                elif c == "{":
+                    fundo += 1
+                elif c == "}":
+                    fundo = max(0, fundo - 1)
+                elif c == ">" and not fundo:
+                    yield _Tag(m.start(), texto[m.end():i], "".join(limpo))
+                    break
+                if not (aspa or fundo or c in "\"'`{}"):
+                    limpo.append(c)
+                i += 1
+
+
+BTN = _Botoes()
+APAGA = re.compile(
+    r"(?<=\s)variant\s*=\s*(?:[\"']ghost[\"']|\{\s*[\"'`]ghost[\"'`]\s*\})"
+    r"|(?<![\w:-])(?:(?:aria-)?disabled:)?(?:opacity-(?:\d{1,2}(?![\d.])|\[0?\.\d+\])|grayscale(?![\w-]))"
+)
+NATIVO_RX = re.compile(r"(?<=\s)disabled(?![\w-])")
+# motivo: ancora na palavra `button|btn` (`[role="button"]` ja a contem) e limita o vao ate o fim do seletor; sem ancora o regex vira quadratico em arquivo sem chaves
+CSS_OFF = re.compile(
+    r"(?i:button|btn)[^{},]{0,80}?(?::disabled|\[disabled\]|\[aria-disabled=(?:\"true\"|'true')\])"
+    r"\s*(?:,[^{}]*)?\{[^}]*?(?<![\w-])opacity\s*:\s*(?:0?\.\d+|0)(?![\d.%])"
+)
+
+
+def _apaga(m):
+    a = APAGA.search(m.group("t"))
+    return a and a.group(0)
+
+
+def _nativo(m):
+    a = NATIVO_RX.search(m.limpo)
+    return a and a.group(0)
+
 
 def _mola(m):
     v = int(m.group(2))
@@ -103,7 +172,7 @@ def _mola(m):
 
 def _dur(m):
     n = int(m.group(1) or m.group(2))
-    return n != 0 and not 120 <= n <= 250
+    return n != 0 and not 120 <= n <= 250 and "--fase-" not in m.string  # motivo: fase de botao tem tempo proprio (references/fases.md)
 
 
 # invariante: tupla = (nivel, rotulo, nao roda em arquivo de token, regex, filtro opcional sobre o casamento)
@@ -129,7 +198,7 @@ RULES = (
     ("FALHA", "travess\u00e3o", False, re.compile("[\u2013\u2014]|&[mn]dash;|&#(?:8211|8212|x201[34]);|\\\\u201[34]", re.I), None),
     ("REVISE", INNER_R, False, re.compile(r"(?:group-hover|peer-hover|group-focus|group-active):-?(?:translate|scale|rotate)-"), None),
     ("REVISE", "loop decorativo", False, re.compile(r"animate-ping"), None),
-    ("REVISE", "dura\u00e7\u00e3o fora de 120-250 ms", False, re.compile(r"(?<![\w-])duration-(?:(\d+)|\[(\d+)ms\])(?![\w-])"), _dur),
+    ("REVISE", "dura\u00e7\u00e3o fora de 120-250 ms (fase de bot\u00e3o: references/fases.md)", False, re.compile(r"(?<![\w-])duration-(?:(\d+)|\[(\d+)ms\])(?![\w-])"), _dur),
     ("REVISE", "escala nasce do zero", False, re.compile(r"(?<![\w:-])scale-0\b|scale\(0\)"), None),
     ("REVISE", "gradiente em CSS", False, re.compile(r"(?:linear|radial|conic)-gradient\("), None),
     ("REVISE", "reveal de entrada", False, re.compile(
@@ -146,6 +215,7 @@ RULES = (
     ("REVISE", "stagger acima de 40 ms", False, re.compile(r"staggerChildren:\s*(\d*\.?\d+)"), lambda m: float(m.group(1)) > 0.04),
     ("REVISE", "eyebrow", False, re.compile(r"\btracking-(?:wide|wider|widest)\b"), lambda m: UPPER.search(m.string)),
     ("REVISE", "palavra proibida", False, WORD, lambda m: not re.match(r"\s*import\b", m.string)),
+    ("REVISE", SPIN_R, False, re.compile(r"(?<![\w-])animate-spin(?![\w-])"), None),
 )
 # invariante: regras sobre o arquivo inteiro (casam em varias linhas); o achado cai na linha onde o casamento comeca
 WHOLE = (
@@ -159,6 +229,9 @@ WHOLE = (
     ("REVISE", "bot\u00e3o condicional", re.compile(
         r"&&\s*\(?\s*<(?:\w*Button|button)\b|<(?:\w*Button|button)\b[^>]*\bv-if="
         r"|\?\s*\(?\s*<(?:\w*Button|button)\b[^>]*>[^:]*:\s*(?:null|undefined|false)")),
+    ("FALHA", APAGADO, BTN, _apaga),
+    ("FALHA", APAGADO, CSS_OFF),
+    ("REVISE", NATIVO, BTN, _nativo),
 )
 
 
@@ -192,9 +265,11 @@ def scan(path, lines):
     p = Path(path)
     token, estilo, state, out, extra = bool(TOKEN.fullmatch(p.name)), p.suffix in ESTILO, None, [], {}
     whole = "\n".join(t for _, t in lines)
-    for nivel, rotulo, rx in WHOLE:
+    for nivel, rotulo, rx, *ok in WHOLE:
         for m in rx.finditer(whole):
-            extra.setdefault(lines[whole.count("\n", 0, m.start())][0], []).append((nivel, rotulo, m.group(0)))
+            trecho = ok[0](m) if ok else m.group(0)
+            if trecho:
+                extra.setdefault(lines[whole.count("\n", 0, m.start())][0], []).append((nivel, rotulo, trecho))
     for n, text in lines:
         hits = list(extra.get(n, ()))
         for nivel, rotulo, no_token, rx, ok in RULES:
@@ -232,7 +307,7 @@ def scan(path, lines):
         # contorno: chave aninhada no bloco fecha o estado cedo e `{` na linha de baixo (estilo Allman) fica fora, trate se um repo usar
         tag = TAG.search(text)
         if tag:
-            hits = [] if tag.group(1) == "BRIEF" else [h for h in hits if h[1] == MOVE_R]
+            hits = [] if tag.group(1) == "BRIEF" else [h for h in hits if h[1] in (MOVE_R, APAGADO)]
         vistos = set()
         for nivel, rotulo, trecho in hits:
             if rotulo not in vistos:
@@ -283,7 +358,7 @@ def findings(files):
         if want is not None:
             # motivo: achado de bloco multilinha nasce na 1a linha; linha nova no meio do bloco tambem o acusa
             whole = "\n".join(t for _, t in lines)
-            for _, _, rx in WHOLE:
+            for _, _, rx, *_ in WHOLE:
                 for m in rx.finditer(whole):
                     a, b = whole.count("\n", 0, m.start()) + 1, whole.count("\n", 0, m.end()) + 1
                     if want & set(range(a, b + 1)):

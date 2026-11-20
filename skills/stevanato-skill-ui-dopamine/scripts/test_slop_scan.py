@@ -13,12 +13,15 @@ from slop_scan import eh_ui, parse, scan
 
 TELL, PAL, MOVE = "FALHA tell de slop", "FALHA paleta crua", "FALHA controle se move"
 LAYOUT, EASE, DASH = "FALHA anima layout", "FALHA ease-in", "FALHA travess\u00e3o"
-INNER, LOOP, DUR = "REVISE conte\u00fado interno em movimento", "REVISE loop decorativo", "REVISE dura\u00e7\u00e3o fora de 120-250 ms"
+INNER, LOOP, DUR = "REVISE conte\u00fado interno em movimento", "REVISE loop decorativo", "REVISE dura\u00e7\u00e3o fora de 120-250 ms (fase de bot\u00e3o: references/fases.md)"
 ZERO, COND, EYEBROW, WORD = "REVISE escala nasce do zero", "REVISE bot\u00e3o condicional", "REVISE eyebrow", "REVISE palavra proibida"
 GRAD, REVEAL, POP = "REVISE gradiente em CSS", "REVISE reveal de entrada", "REVISE pop-up do sistema"
 CTA, SPRING, STAG = "REVISE CTA gen\u00e9rico", "REVISE mola fora de 350-450 / 26-32", "REVISE stagger acima de 40 ms"
 HEX, BOXST, COMP = "REVISE hex fora do arquivo de token", "REVISE controle muda de caixa por estado", "REVISE compress\u00e3o fora de 0.97"
 LAYANIM, MOCK = "REVISE layout animado", "REVISE mock gen\u00e9rico"
+APAG = "FALHA bot\u00e3o apagado"
+NATIVO = "REVISE disabled nativo (use aria-disabled + nega, references/fases.md)"
+SPIN = "REVISE spinner solto (use o aro das fases, references/fases.md)"
 done = 0
 
 
@@ -140,6 +143,8 @@ CASES = [
     ("animate-ping", "a.tsx", ["animate-ping"], [LOOP]),
     ("duration-500", "a.tsx", ["duration-500"], [DUR]),
     ("duration-75", "a.tsx", ["duration-75"], [DUR]),
+    ("duration-700 solto", "a.tsx", ["className=\"duration-700\""], [DUR]),
+    ("duration com variavel --fase-", "a.tsx", ["className=\"duration-700 [--fase-selo:1]\"", "transition: opacity var(--fase-selo)"], []),
     ("duration-150", "a.tsx", ["duration-150"], []),
     ("duration-0 passa", "a.tsx", ["motion-reduce:duration-0"], []),
     ("duration arbitraria", "a.tsx", ["duration-[300ms]"], [DUR]),
@@ -185,7 +190,7 @@ CASES = [
     ("hover display", "a.tsx", ["hover:hidden"], [MOVE]),
     ("hover position", "a.tsx", ["hover:absolute"], [MOVE]),
     ("hover font-normal", "a.tsx", ["hover:font-normal"], [MOVE]),
-    ("hover animate-spin", "a.tsx", ["hover:animate-spin"], [MOVE]),
+    ("hover animate-spin", "a.tsx", ["hover:animate-spin"], [MOVE, SPIN]),
     ("hover flex-col nao e display", "a.tsx", ["hover:flex-col"], []),
     ("hover inset-ring nao e posicao", "a.tsx", ["hover:inset-ring-2"], []),
     ("group-hover display e interno", "a.tsx", ["group-hover:block"], []),
@@ -248,6 +253,54 @@ CASES = [
     ("mock preco 99", "a.tsx", ["<p>$99</p>"], [MOCK]),
     ("loop css bounce", "a.css", [".a { animation: bounce 1s infinite; }"], [LOOP]),
     ("loop css pulso passa", "a.css", [".a { animation: pulso 1s infinite; }"], []),
+    ("apagado: variant ghost", "a.tsx", ['<Button variant="ghost">Ver</Button>'], [APAG]),
+    ("apagado: variant ghost em chaves", "a.tsx", ["<Button variant={'ghost'}>Ver</Button>"], [APAG]),
+    ("apagado: opacity baixa", "a.tsx", ['<button className="px-4 opacity-50">Ver</button>'], [APAG]),
+    ("apagado: opacity arbitraria", "a.tsx", ['<button className="opacity-[.4]">Ver</button>'], [APAG]),
+    ("apagado: disabled:opacity", "a.tsx", ['<button className="bg-primary disabled:opacity-40">Ver</button>'], [APAG]),
+    ("apagado: grayscale", "a.tsx", ['<Button className="grayscale">Ver</Button>'], [APAG]),
+    ("apagado: tag de varias linhas", "a.tsx", ["<button", '  className="px-4"', "  onClick={() => go()}", '  data-x="a>b"', "  variant=\"ghost\"", ">", "  Ver", "</button>"], [APAG]),
+    ("apagado: opacity em chaves e [&>svg]", "a.tsx", ["<button className={cn('[&>svg]:size-4', ok && 'opacity-60')}>x</button>"], [APAG]),
+    ("apagado: opacity-100 passa", "a.tsx", ['<button className="opacity-100 hover:opacity-90">Ver</button>'], []),
+    ("apagado: variant link passa", "a.tsx", ['<Button variant="link">Ver</Button>'], []),
+    ("apagado: a com classe parecida passa", "a.tsx", ['<a className="opacity-50 grayscale" variant="ghost">Ver</a>'], []),
+    ("apagado: opacity fora da tag do botao passa", "a.tsx", ['<div className="opacity-50"><button className="p-4">x</button></div>'], []),
+    ("apagado: ButtonGroup passa", "a.tsx", ['<ButtonGroup className="opacity-50" />'], []),
+    ("apagado: Button.Group passa", "a.tsx", ['<Button.Group className="opacity-50" disabled>x</Button.Group>'], []),
+    ("apagado: Button.Icon ghost passa", "a.tsx", ['<Button.Icon variant="ghost" />'], []),
+    ("apagado: button-group passa", "a.tsx", ['<button-group className="opacity-50">x</button-group>'], []),
+    ("nativo: chaves em 4 niveis", "a.tsx", ["<button disabled onClick={() => { setForm({ ...f, extra: { a: 1 } }) }}>Ver</button>"], [NATIVO]),
+    ("apagado: chaves em 4 niveis", "a.tsx", ['<button onClick={() => { setForm({ ...f, extra: { a: 1 } }) }} className="opacity-50">Ver</button>'], [APAG]),
+    ("apagado: BRIEF isenta", "a.tsx", ['<Button variant="ghost"> {/* BRIEF: pedido do usuário */}'], []),
+    ("apagado: motivo nao isenta", "a.tsx", ['<Button variant="ghost"> {/* motivo: link de navegacao */}'], [APAG]),
+    ("apagado: BRIEF na linha do botao em tag de varias linhas", "a.tsx", ["<button {/* BRIEF: x */}", '  className="opacity-50"', ">"], []),
+    ("apagado css: button:disabled", "a.css", ["button:disabled { opacity: .5; }"], [APAG]),
+    ("apagado css: button[disabled] em 3 linhas", "a.css", ["button[disabled] {", "  cursor: not-allowed;", "  opacity: 0;", "}"], [APAG]),
+    ("apagado css: .btn:disabled", "a.css", [".btn:disabled {", "  opacity: 0.4;", "}"], [APAG]),
+    ("apagado css: opacity 1 passa", "a.css", ["button:disabled { opacity: 1; }"], []),
+    ("apagado css: outra classe passa", "a.css", [".card:disabled { opacity: .5; }"], []),
+    ("apagado css: classe com button acusa", "a.css", [".social-secondary-button:disabled { opacity: .5 }"], [APAG]),
+    ("apagado css: aria-disabled aspas simples", "a.css", ["button[aria-disabled='true'] { opacity: .5 }"], [APAG]),
+    ("apagado css: aria-disabled aspas duplas", "a.css", ['.BTN[aria-disabled="true"] { opacity: 0 }'], [APAG]),
+    ("apagado css: role button", "a.css", ['[role="button"]:disabled { opacity: .5 }'], [APAG]),
+    ("apagado css: lista de seletores", "a.css", ["button:disabled, input:disabled { opacity: .5 }"], [APAG]),
+    ("apagado css: input passa", "a.css", ["input:disabled { opacity: .5 }", "select:disabled { opacity: .5 }"], []),
+    ("apagado css: sem disabled passa", "a.css", [".btn:hover { opacity: .5; }"], []),
+    ("apagado css: BRIEF isenta", "a.css", ["button:disabled { opacity: .5; } /* BRIEF: x */"], []),
+    ("apagado css: motivo nao isenta", "a.css", ["button:disabled { opacity: .5; } /* motivo: x */"], [APAG]),
+    ("nativo: disabled solto", "a.tsx", ["<button disabled>Ver</button>"], [NATIVO]),
+    ("nativo: disabled com valor", "a.tsx", ["<Button disabled={busy} onClick={() => go()}>Ver</Button>"], [NATIVO]),
+    ("nativo: tag de varias linhas", "a.tsx", ["<button", '  type="button"', "  disabled", ">", "  Ver", "</button>"], [NATIVO]),
+    ("nativo: aria-disabled passa", "a.tsx", ['<button aria-disabled="true">Ver</button>'], []),
+    ("nativo: data-disabled passa", "a.tsx", ["<Button data-disabled={x}>Ver</Button>"], []),
+    ("nativo: variante disabled em classe passa", "a.tsx", ['<button className="disabled:cursor-not-allowed" aria-disabled>Ver</button>'], []),
+    ("nativo: input passa", "a.tsx", ["<input disabled />"], []),
+    ("nativo: BRIEF isenta", "a.tsx", ["<button disabled> {/* BRIEF: x */}"], []),
+    ("nativo: motivo isenta", "a.tsx", ["<button disabled> {/* motivo: x */}"], []),
+    ("spinner: animate-spin", "a.tsx", ['<Loader2 className="size-4 animate-spin" />'], [SPIN]),
+    ("spinner: animate-spinner passa", "a.tsx", ['<i className="animate-spinner" />'], []),
+    ("spinner: BRIEF isenta", "a.tsx", ['<Loader2 className="animate-spin" /> {/* BRIEF: x */}'], []),
+    ("spinner: motivo isenta", "a.tsx", ['<Loader2 className="animate-spin" /> {/* motivo: x */}'], []),
 ]
 for nome, path, lines, want in CASES:
     check(hit(path, lines) == set(want), nome, hit(path, lines))

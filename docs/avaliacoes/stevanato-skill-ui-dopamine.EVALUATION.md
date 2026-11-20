@@ -1,40 +1,42 @@
 # Skill Evaluation: stevanato-skill-ui-dopamine
 
-> Evaluated: 2026-11-15
+> Evaluated: 2026-11-20
 > Source: /home/rafael-stevanato/Área de trabalho/Global/Nova versão/Stevanato AI Agents Skills/Claude/stevanato-skill-ui-dopamine
-> Evaluator: skill-evaluation v2.1.0 (avaliador independente, sem leitura de avaliações anteriores)
+> Evaluator: stevanato-skill-ops AVALIAR (derived from skill-evaluation v2.1.0)
 > Framework: [Anthropic Skill Best Practices](https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills) + Matt Pocock's [writing-great-skills](https://www.youtube.com/watch?v=UNzCG3lw6O0)
 
 ## Summary
 
 | Metric | Value |
 |--------|-------|
-| Overall Score | 81.19/100 |
+| Overall Score | 81.54/100 |
 | Grade | A |
 | Category | code-quality-and-review |
 | Invocation | model-invoked (sem `disable-model-invocation`, SKILL.md:1-6) |
-| Files | 55 (SKILL.md, 3 de licença e NOTICE, 2 assets, 42 em references/ incluindo 10 papéis, 7 em scripts/ incluindo o teste HTML) |
+| Files | 63 (SKILL.md, LICENSE-APACHE, LICENSE-RCD, NOTICE, 2 moldes de relatório, 3 em assets/fases/, 44 .md em references/ incluindo 10 papéis, 8 em scripts/ incluindo 2 testes HTML) |
 | Criteria scored / N/A | 17 scored, 1 N/A |
 
-Contagem de linhas (teto da casa, menos de 100): SKILL.md 65 | maior .md de references/ 90 (premium.md, design-md-tokens.md) | assets/slop-report.md 90. Nenhum .md chega a 100. LICENSE-APACHE (202) não é .md e é texto de licença literal.
+Contagem de linhas (teto da casa, menos de 100): SKILL.md 73 (9.425 bytes; base 65) | maior .md de references/ 90 | novos: fases.md 61, botoes.md 30, fases-armadilhas.md 24. `doc_gate.py` sobre a pasta: `63 arquivos | FALHA 0`. A nota fica 1,54 ponto acima do corte de 80: qualquer regressão de duplicação a derruba.
 
-### Categoria (decisão pela árvore de `references/categories.md`)
+Esta avaliação é da versão com fases do botão, família de ação, veto a botão apagado e card de atrito na exclusão, lida contra a cópia de antes da mudança (diff: SKILL.md, build.md, copy.md, dopamina.md, interacao.md, system.md, visual.md, tells-l-m-x.md, papeis/03 e 05, NOTICE, slop_scan.py, test_slop_scan.py, mais os arquivos novos e assets/fases/ e fase_probe). Escopo, critérios 6 e 11: o dono tornou obrigatórias em toda interface as fases, a família de ação, o veto a botão apagado e o card de atrito; a válvula é `BRIEF:` (SKILL.md:10) e o módulo de fases que o projeto já tem (fases.md:17). A obrigatoriedade em si não foi punida; só a prescrição que a válvula não alcança.
 
-- Perguntas 1 a 4: não. A skill não ensina chamada de API, não verifica produto, não consulta dado, não automatiza rotina de time.
-- Pergunta 5 (gera arquivo a partir de molde): em parte. BUILD escreve UI e SYSTEM entrega papéis com molde (`references/papeis/*`). Mas nada é boilerplate copiado: toda saída nasce sob restrição.
-- Pergunta 6 (revisa, lint, impõe qualidade): é o eixo dominante. O que o usuário recebe ao invocar é UI sob gate (PRE-FLIGHT e SELF-CHECK, `references/build.md:4,25`), `slop_scan.py` com modo hook, Slop Index com 6 regras absolutas, auditoria RCD e lint de `DESIGN.md`. 3 dos 5 modos (CONVERSÃO em auditoria, VALIDATE, EVALUATE) são revisão pura.
-- Resultado: `code-quality-and-review` (ação primária = impor qualidade). Aplicam-se 17 e 18. Ficam fora 15 (sem setup: `design-md.md:9` proíbe instalar a CLI) e, por regra, 16, com override explicado no critério 16.
+Delta contra a avaliação anterior desta skill (79,77, B): a contradição sobre `espera` sumiu (SKILL.md:42 e fases.md:13 agora dizem "`espera` antes só quando a ação abre superfície"); papeis/03:17 e 05:17 pedem família e fases na origem e system.md:52-53 não sobrepõe mais exceção; a linha off-topic de blob saiu de fases-armadilhas.md; build.md:5 só manda ler fases e botões "com botão de ação"; as linhas de SKILL.md:41-48 caíram abaixo de 280 caracteres; interacao.md, visual.md e dopamina.md passaram a apontar para botoes.md e fases.md em vez de repetir a regra.
+
+### Categoria (árvore de `references/categorias.md`)
+
+- Perguntas 1 a 4: não. Não ensina API, não verifica produto, não consulta dado, não automatiza rotina de time.
+- Pergunta 5 (gera arquivo de molde): em parte. `assets/fases/` é molde de copiar (fases.md:55), mas a saída do BUILD nasce sob restrição, não de boilerplate.
+- Pergunta 6 (impõe qualidade): dominante. O usuário recebe UI sob gate (PRE-FLIGHT e SELF-CHECK, build.md:7-12 e 28-38), `slop_scan.py` com modo hook, 3 sondas de navegador e nota de slop. Categoria: `code-quality-and-review`. Aplicam-se 17 e 18; 15 fica fora (sem setup: design-md.md proíbe instalar a CLI); 16 pontuado por override (CONVERSÃO tem memória: rcd.md:11 e 16).
 
 ## Evidência primária executada (critério 17)
 
 | Execução | Saída |
 |---|---|
-| `python3 scripts/test_slop_scan.py` | `ok 233` (cobre slop_scan, `--hook`, score.py, revenue_math, check_usage_boundary: test_slop_scan.py:268-308, 322-326) |
-| Chrome headless sobre `scripts/anchor_probe.test.html` | `ok 16` (o grep devolveu a linha 2 vezes: título e corpo) |
-| `slop_scan.py` em HTML com `hover:-translate-y-1`, `bg-gradient-to-r from-purple-500`, travessão e "Unleash" | 4 FALHA + 1 REVISE, exit 1 (gate acusa o que o SKILL.md:34-37 e 43 bane) |
-| `check_usage_boundary.py "cassino online"` | exit 2 com mensagem de veto |
-| `revenue_math.py sample-size --baseline 0.03 --mde 0.20` | 13.914 por variante (bate com `rcd.md:13`) |
-| `score.py overall --cap 59` | 72,50 limitado a 59,00, nota C |
+| `python3 scripts/test_slop_scan.py` | `ok 283` (avaliação anterior: 277; base: 233) |
+| `scripts/fase_probe.test.html` no chrome-headless-shell (título lido por CDP depois de 28 s) | `ok 45` (antes: 35) |
+| `scripts/anchor_probe.test.html`, mesmo método | `ok 16` |
+| `slop_scan.py` em `.tsx` com `variant="ghost"`, `disabled` e `bg-blue-500` | FALHA 2 (`botão apagado`, `paleta crua`) + REVISE 1 (`disabled nativo`), exit 1 |
+| `doc_gate.py .` | `63 arquivos, FALHA 0` |
 
 ## Scorecard
 
@@ -42,136 +44,128 @@ Contagem de linhas (teto da casa, menos de 100): SKILL.md 65 | maior .md de refe
 
 | # | Criterion | Weight | Score | Notes |
 |---|-----------|--------|-------|-------|
-| 1 | Invocation design | 2x | 82/100 | Model-invoked é a escolha certa: a skill precisa disparar sozinha em toda tarefa de UI e ser alcançável por outras (SKILL.md:1-6, sem flag). O custo de contexto é 1 descrição de ~390 caracteres (SKILL.md:4), contida para uma skill de 5 modos. Desconto: as skills legadas anti-slop e anti-slop-ui-ux seguem model-invoked na mesma sessão e disputam o mesmo gatilho (portfólio, fora de nota; registrado como custo). |
-| 2 | Description quality | 2x | 78/100 | Abre pelo domínio ("UI e front-end", SKILL.md:4), tem 1 ramo por modo (UI, conversão, design system, nota de slop) e gatilhos de fala real ("anti-slop", "Slop Index", "cara de IA"). Fecha com catch-all ("toda tarefa que cria, altera, revisa ou avalia interface"). Fraquezas: lista de sinônimos dentro do 1º ramo (tela, componente, animação, microcopy) re-nomeia o mesmo ramo; "microcopy" colide com a skill de prosa (SKILL.md:23); VALIDATE só aparece como `DESIGN.md` solto. Sem trigger eval rodado, o piso fica sem prova. |
+| 1 | Invocation design | 2x | 84/100 | Model-invoked certo: a skill precisa disparar sozinha em toda tarefa de UI (SKILL.md:1-6). Custo de contexto: 1 description de 394 caracteres (SKILL.md:4), contido para 5 modos, mas 30 caracteres maior que a base. Desconto de portfólio (microcopy também é gatilho da skill de prosa, SKILL.md:23), fora de nota. |
+| 2 | Description quality | 2x | 80/100 | Abre pelo domínio, 1 ramo por modo e gatilhos de fala real ("anti-slop", "Slop Index"). A lacuna da avaliação anterior fechou: "botão e estado de ação" entra na 1ª frase (SKILL.md:4) e alcança o núcleo crítico de SKILL.md:42-43. Sinônimos do 1º ramo (tela, componente, animação, botão) seguem listando exemplos do mesmo ramo; sem trigger eval, sem prova de disparo. |
 
 ### Axis 2: Structure
 
 | # | Criterion | Weight | Score | Notes |
 |---|-----------|--------|-------|-------|
-| 3 | Steps vs. reference clarity | 1x | 85/100 | Separação nítida: SKILL.md é roteador + regras sempre ativas (14-44), build.md é passo a passo numerado com "Pronto quando" (build.md:4-32), dopamina/visual/tells são referência com cabeçalho "leia quando" (dopamina.md:1, visual.md:1). Co-locação boa: motor de dopamina inteiro em dopamina.md:4-54. Desconto: SKILL.md:40-44 resume o motor que dopamina.md detalha (resumo + ponteiro, aceitável). |
-| 4 | Branch-aware disclosure & pointers | 2x | 88/100 | Tabela de modos com "Leia e siga" (SKILL.md:15-21) e mapa com condição por arquivo (SKILL.md:47-57). Cada arquivo de modo reabre a escolha por tema: rcd.md:30-45 ("abra só o que a pergunta pede"), system.md:34-44, avaliacao.md:10. build.md:5-6 separa tela nova (5 leituras) de edição pontual. Ponteiros com ramo explícito, sem "see also". Fraqueza: SKILL.md:57 junta 8 grupos de arquivo em 1 linha com "só quando o arquivo do modo mandar", indireto; o agente precisa ter lido o arquivo do modo antes. |
-| 5 | Conciseness | 2x | 78/100 | SKILL.md tem 65 linhas e todo .md fica abaixo de 100 (teto da casa cumprido). Mas várias linhas passam de 500 caracteres (SKILL.md:36, 43; build.md:27, 29) e custam leitura. BUILD de tela nova carrega ~525 linhas (SKILL.md 65 + build 39 + visual 63 + interacao 38 + copy 20 + dopamina 60 + premium 90 + tokens 18 + dois catálogos de tells 132) por mandato de build.md:5 e :30. Disclosure por ramo segura o sprawl, mas o caminho BUILD é pesado. |
-| 6 | Coherent scope | 1x | 66/100 | Um domínio (UI de qualidade) e uma espinha comum (Slop Index = 0, motor de dopamina, veto: SKILL.md:26-44). Mas são 5 modos com saídas diferentes: código de UI, auditoria de receita (rcd.md), 10 geradores de marca/deck/Figma (system.md:34-44), CLI de `DESIGN.md` (design-md.md) e nota de slop. SYSTEM papéis 04 (47+ assets de marketing) e 10 (apresentação) já saem do campo "interface". A fusão é decisão registrada; nota é pelo resultado: composição real, escopo largo. |
+| 3 | Steps vs. reference clarity | 1x | 80/100 | fases.md e botoes.md são referência por seção numerada (fases.md:4-52) e fecham com passos e "Pronto quando" (fases.md:54-61, botoes.md:30): separação boa. Co-locação melhorou, porque interacao.md:5, visual.md:34-36 e dopamina.md:34 agora apontam a seção em vez de repetir; falta ainda ler SKILL.md, botoes.md e visual.md para ter a regra de botão inteira. |
+| 4 | Branch-aware disclosure & pointers | 2x | 88/100 | Os 3 arquivos novos entram no mapa com condição (SKILL.md:57-59) e build.md:5 restringe a leitura a "com botão de ação"; edição pontual lê só o eixo tocado (build.md:6). Ponteiros cruzados com seção exata conferem (fases.md:2, botoes.md:19 e 28 -> "seção 4" e "seção 3" de fases.md; fases-armadilhas.md:2 define "Seção N"). Fraqueza pequena: as condições de SKILL.md:57 e :58 se sobrepõem em "botão de ação", e na prática todo botão abre os 2. |
+| 5 | Conciseness | 2x | 70/100 | SKILL.md em 73 linhas (teto 100), mas 9,4 KB e 4 linhas acima de 280 caracteres (SKILL.md:4, 8, 12, 37); os arquivos novos são telegráficos e abaixo de 62 linhas. O custo está no caminho: tela nova em BUILD lê ~619 linhas (SKILL 73, build 45, visual 63, interacao 37, copy 23, dopamina 65, premium 90, fases 61, botoes 30, 2 catálogos de tells 132) contra ~517 na base; o "com botão de ação" quase nunca exclui uma tela. |
+| 6 | Coherent scope | 1x | 70/100 | Com o escopo dado pelo dono (botão, fases e atrito obrigatórios em toda interface), as adições são UI do próprio BUILD e compõem por ponteiro (copy.md, interacao.md, visual.md), sem criar skill nova: coerente. Desconto: a skill segue com 5 modos (BUILD, CONVERSÃO, SYSTEM, VALIDATE, EVALUATE, SKILL.md:14-21) e a tese do painel de operador (SKILL.md:8 e 46) pesa sobre landing e checkout sem ramo próprio. |
 
 ### Axis 3: Steering
 
 | # | Criterion | Weight | Score | Notes |
 |---|-----------|--------|-------|-------|
-| 7 | Leading words | 2x | 90/100 | Vocabulário próprio, repetido igual em todos os arquivos: "Mesmo frame", "Carga fantasma", "Botão fixo" (SKILL.md:41-43, dopamina.md:14,19,28, build.md:31, system.md:52), "Slop Index = 0", PRE-FLIGHT/SELF-CHECK, "premium pair", IDs de tell (M1, X3). Trace-checkable de verdade: a linha `PRE-FLIGHT:` (build.md:7-8), o fecho `SELF-CHECK: pass` (build.md:32), `FALHA 0` (build.md:29) e a tag `BRIEF:` (SKILL.md:10) aparecem no output e dão grep. Desconto: a premissa "deficiência dopaminérgica" (SKILL.md:8) é longa e some depois; o que ancora é "estímulo" e "decoração: corte". |
-| 8 | Completion criteria & legwork | 2x | 86/100 | "Pronto quando" checável em build.md:9,17,23; fecho com string exata em build.md:32; avaliacao.md:47,50,52,54,58,62 (cada passo com critério exaustivo: "todo grupo do catálogo foi varrido e todo tell registrado tem citação"); rcd.md:14 (3 condições); rcd-diagnostico-lp.md:10; papéis com "Critério de pronto" (papeis/01:31, papeis/06:27); regras absolutas como piso de reprovação (SKILL.md:26). Lacunas: rcd.md:11-13 e system.md:6-8 não fecham passo com critério; design-md.md:38 diz "confirme que o arquivo passa" sem número de findings. |
-| 9 | Gotchas section | 2x | 92/100 | Seção Armadilhas em 6 arquivos: SKILL.md:63-65, build.md:34-39 (5 itens, "vistas em ensaio desta skill"), dopamina.md:56-60, tokens.md:15-18, rcd.md:47-57 (11 itens), avaliacao.md:64-71. Cada item é falha específica com mecanismo (build.md:35 "coluna `auto` cedeu 3 px", build.md:37 `--virtual-time-budget` congela `requestAnimationFrame`). SKILL.md:63-65 é fina (2 itens), mas o resto compensa. |
-| 10 | Grounded in expertise | 2x | 82/100 | Alto onde houve ensaio: build.md:35-39 com números medidos (3 px, 16,4 px, 54,6 px), rcd-auditoria.md:21 (corrige regra que vazou no ensaio de CONVERSÃO), scripts testados contra regressão real. Versões e hashes reais em design-md.md:43,77. Pior onde herdou: papéis 01 a 10 são role-play genérico ("Principal Designer na Apple", papeis/01:2) e premium.md:45-47 traz opinião de gosto sem caso. SYSTEM, VALIDATE e EVALUATE não tiveram ensaio próprio. |
-| 11 | Avoids railroading | 1x | 64/100 | Muita declaração fixa: faixas numéricas (dopamina.md:7-9, 41-44: 120 a 160 ms, stiffness 350-450), linha PRE-FLIGHT com 10 campos obrigatórios (build.md:8), "mantenha os moldes sem alteração" (system.md:49), "vale a mais estrita" (SKILL.md:11). Válvulas reais: `BRIEF:` e `motivo:` (SKILL.md:10, build.md:28), pares premium (SKILL.md:11), testes de alma como procedimento (premium.md:49-67) e "julgue" em build.md:27. A rigidez é a tese do dono, mas reduz adaptação. |
+| 7 | Leading words | 2x | 90/100 | Vocabulário repetido igual em SKILL.md, build.md, dopamina.md, copy.md, fases.md e botoes.md: `espera`/`carga`/`feito`/`erro`/`assenta`/`nega`, "Botão vivo", "família de ação", "Nada em 1 quadro", aro, tinta, trilho, halo, fantasma. Trace-checkable: campos `families=` e `phases=` (build.md:11), `data-fase`, `__fase`, `FALHA 0`. Desconto: aro, tinta, trilho e pulso são termos cunhados sem prior de treino (definidos em fases.md:21-25); "vão" e "slot" nomeiam o mesmo conceito (botoes.md:21, dopamina.md:34). |
+| 8 | Completion criteria & legwork | 2x | 86/100 | fases.md:61 e botoes.md:30 fecham com "todo botão de ação da tela tem linha/família no campo" e o probe com `FALHA 0` em 1 viewport estreito e 1 largo; build.md:12 e 35 repetem o gate e build.md:33 manda declarar "fases não verificadas" sem navegador. Lacuna: botoes.md:30 ("nenhum par de famílias divide cor") não tem prova por script nem por probe (só autodeclaração) e fases.md:4-52 não traz critério por seção. |
+| 9 | Gotchas section | 2x | 94/100 | fases-armadilhas.md: 20 linhas sintoma, causa medida, conserto, com número (145 camadas contra 5 em :9; 14 a 16 px em :20; 3º Esc em :14; bandeja vazia por 0,7 s em :17). SKILL.md:71-73 e build.md:39-43 completam. Chave de busca por sintoma é o formato certo. |
+| 10 | Grounded in expertise | 2x | 88/100 | Tabela de armadilhas e mínimos de cadência vêm de medida quadro a quadro numa tela real (fases-armadilhas.md:2); `fase_probe.js` tem teste próprio (`ok 45`). Desconto: gestos de hover de botoes.md:7-11 (`scale(1.1)`, 2 px, -12 graus) e a cor por família não trazem caso nem medida. |
+| 11 | Avoids railroading | 1x | 62/100 | Dado o mandato do dono, a obrigatoriedade passa; pesa a prescrição fina que só a válvula única alcança: tempos exatos (fases.md:7-12), carga mínima até em ação instantânea (fases.md:14), gesto por família com graus (botoes.md:7-11), "até 3 botões por linha" (botoes.md:21), digitação em toda exclusão (botoes.md:26). Válvulas reais: `BRIEF:` (SKILL.md:10; fases.md:13), módulo de fases existente (fases.md:17), ritmo `curta`, default de atrito "nome do item" sem brief (botoes.md:26). Texto é declaração, não procedimento adaptável. |
 
 ### Axis 4: Pruning
 
 | # | Criterion | Weight | Score | Notes |
 |---|-----------|--------|-------|-------|
-| 12 | No-ops (deletion test) | 2x | 76/100 | Núcleo limpo: SKILL.md e build.md quase não têm frase removível. Candidatos a no-op, por linha: references/rcd-diagnostico-lp.md:58-60 (reapresenta a lista dos 10 passos), :69-77 (9 linhas de teoria e créditos), :4-5 (pergunta retórica); references/design-md.md:7 e :80 (repetem :10, :12, :33), :81 (exemplo de relatório); references/copy.md:9 (repete :8 "causa + conserto" e a regra global de microcopy); references/interacao.md:9 (repete :8 "campos que `goal` exige"); references/dopamina.md:2 (1ª frase restate da filosofia, SKILL.md:8); references/rcd.md:3 (1ª metade é slogan); SKILL.md:22 (último ramo "sem sinal -> pergunte qual" é default); references/premium.md:36 duplica a lógica de dopamina.md:41-48. Soma de ~30 a 40 linhas em ~2.170, concentradas fora do núcleo. |
-| 13 | Single source of truth | 1x | 62/100 | Duplicações reais: (a) references/exclusoes.md:57-89 (checklist) repete avaliacao.md:46-63 (cite-or-cut :62-66 = avaliacao :46-49; "6 regras" :77 = :51; "math from script" :81 = :57); (b) pontuacao.md:77-82 repete avaliacao.md:51 e SKILL.md:26-33; (c) download local do `DESIGN.md` 3 vezes em design-md.md:7,10,33 e "relinte" 2 vezes em :12 e :38; (d) ban de eyebrow/pill em SKILL.md:36, visual.md:47, tells K2/K20, contextos.md:12; (e) "barra de progresso credita só passo concluído" em dopamina.md:12 e rcd.md:48; (f) `S` definido em SKILL.md:9 e build.md:2 (este último é defensável: arquivo carregado isolado). Boa prática: veto fica em 1 lugar com ponteiro (rcd.md:6) e `references/rcd-conversao.md:3` aponta o SKILL.md em vez de copiar. |
-| 14 | Relevance & sediment | 1x | 72/100 | Obra de 2026-11-15, sem camadas velhas no núcleo. Sedimento visível: design-md.md:43-55 (lista de regras com versão e hash de 2026-07-27 que o próprio arquivo manda tratar como "fallback", :34), design-md.md:77-79 (nomes de skills externas "conferidos em 2026-09-16" e aviso de skill que "não existe mais"), rcd-diagnostico-lp.md:69-78 (citações). SKILL.md:23 e copy.md:2 apontam para `stevanato-skill-prose-ptbr` "quando instalada": referência condicional a skill que não está na lista da sessão. |
+| 12 | No-ops (deletion test) | 2x | 78/100 | Tabelas e armadilhas passam no teste. Candidatas, frase inteira: fases.md:2 (1ª frase = SKILL.md:42 e fases.md:13); fases.md:26 ("sempre por token ou variável" = fases.md:16); fases.md:59 (lista do probe = cabeçalho de fase_probe.js:5, que o probe imprime sozinho); botoes.md:2 ("cheio, colorido e vivo" = SKILL.md:43); botoes.md:12 (4.5:1 já em SKILL.md:31; "meça os 3" fica); botoes.md:22 (`aria-label` de botão `⋯` é padrão do modelo). Resto passa: fases.md:14 e 15 mudam o padrão do modelo (carga zero; spinner trocado por check). ~6 frases em ~145 linhas novas. |
+| 13 | Single source of truth | 1x | 62/100 | Melhorou onde os arquivos antigos passaram a apontar (interacao.md:5, visual.md:34-36, dopamina.md:34, botoes.md:19). Resta: (a) os mínimos de tempo em fases.md:7-12 e 52, `assets/fases/fases.js:5-7` e `scripts/fase_probe.js:15-17` (3 cópias do número; fases.md:16 nomeia o fases.js só como fonte do CSS); (b) SKILL.md:42-44 x fases.md:13 e 47 x botoes.md:2 e 18; (c) fases.md:10 x copy.md:9 (causa do erro na faixa de status); (d) fases.md:43 x fases-armadilhas.md:21; (e) fases.md:48 x dopamina.md:49 (navegação sem animação); (f) halo único por tela em botoes.md:20, build.md:35 e visual.md:34; (g) fases.md:59-60 x fase_probe.js:1-12. |
+| 14 | Relevance & sediment | 1x | 74/100 | Material novo é atual e a sobreposição por camada dos papéis foi corrigida na fonte. Sedimento restante: dopamina.md:48 guarda o teto de 120 a 250 ms com a exceção remendada ("Fase de botão fica fora desse teto") em vez de reescrever a regra; NOTICE:10 carrega narrativa de decisão ("onde divergiam, as regras medidas venceram"), tolerável só como aviso de modificação da licença; interacao.md:33 ("1 clique com desfazer em vez de diálogo") convive com botoes.md:26 (card de atrito em toda exclusão) e depende de interacao.md:34 para fechar o conflito. |
 
 ### Conditional criteria
 
 | # | Criterion | Weight | Score | Notes |
 |---|-----------|--------|-------|-------|
-| 15 | Setup flow | 1x | N/A | Fora da categoria. Nenhuma instalação: design-md.md:9 proíbe instalar a CLI e manda `npx`; scripts usam só a biblioteca padrão. Não há o que configurar além do veto, que o critério 18 cobre. |
-| 16 | Memory mechanism | 1x | 78/100 | Override: fora das categorias listadas, mas CONVERSÃO tem memória projetada. `rcd-log.md` na raiz do projeto (rcd.md:11,16): formato fixo (`## <data>`, `via:`, `principle:`, `move:`, `result:`), leitura antes de agir ("nunca repita jogada que falhou"), atualização de `pending` e campo `via:` como telemetria de gatilho. Fica no projeto, não na pasta da skill, então sobrevive a atualização. Limites: só o modo CONVERSÃO usa; EVALUATE faz tracking por caminho de relatório (avaliacao.md:14), não por log. |
-| 17 | Scripts & libraries | 1x | 92/100 | 5 scripts + sonda de navegador, todos documentados em SKILL.md:59-61. Executados por mim: test_slop_scan.py `ok 233`, anchor_probe.test.html `ok 16`, slop_scan, check_usage_boundary, revenue_math e score.py com saída correta (tabela acima). Cobertura de teste inclui score.py, revenue_math e boundary (test_slop_scan.py:322-326) e o modo hook (268-308). Contratos claros: exit 0/1/2 (slop_scan.py:3-14), limites declarados (slop_scan.py:14, SKILL.md:64). Descontos: a prova de âncora exige Chrome headless e a regex não vê layout em runtime (limite honesto, mas deixa um buraco no gate de BUILD). |
-| 18 | On-demand hooks | 1x | 88/100 | references/hooks.md (13 linhas): 2 blocos JSON prontos (PostToolUse com `slop_scan.py --hook`, UserPromptSubmit e PreToolUse com o veto), instalação só com aprovação (hooks.md:1), prova antes de confiar (hooks.md:11), saída de falso positivo (hooks.md:12) e incerteza declarada sobre subagente (hooks.md:13). Modo `--hook` testado (test_slop_scan.py:268-308). Falta apenas a matriz de que ferramentas e de que modos o hook cobre. |
+| 15 | Setup flow | 1x | N/A | Fora da categoria. Nada a instalar: design-md.md proíbe instalar a CLI e os scripts usam só a biblioteca padrão ou o navegador. |
+| 16 | Memory mechanism | 1x | 78/100 | Override, fora das categorias listadas: CONVERSÃO guarda `rcd-log.md` na raiz do projeto, com leitura antes de agir (rcd.md:11 e 16). Os arquivos novos não acrescentam memória; nota herdada, reconferida. |
+| 17 | Scripts & libraries | 1x | 92/100 | Executado: `ok 283`, `ok 45`, `ok 16`; `slop_scan.py` acusa `variant="ghost"` e acusa `disabled` como REVISE. Contratos e limites declarados no docstring (slop_scan.py:15-20: só `<button`/`<Button`, sem wrapper). Descontos: o gate não enxerga família, cor nem fase (por isso a sonda de navegador); `disabled` nativo é só REVISE enquanto botoes.md:18 e build.md:36 o banem; nada acusa "ação só no hover". |
+| 18 | On-demand hooks | 1x | 86/100 | hooks.md (13 linhas) inalterado; o modo `--hook` já carrega as regras novas (slop_scan.py:13-14). Falta registrar que o hook cobre `<button`, não wrapper próprio, e que a prova de fases não tem hook. |
 
 ## Pontuação (saída literal do script)
 
 ```
-$ python3 /home/rafael-stevanato/.claude/skills/skill-evaluation/scripts/score.py --fail-below 80 1:82:2 2:78:2 3:85:1 4:88:2 5:78:2 6:66:1 7:90:2 8:86:2 9:92:2 10:82:2 11:64:1 12:76:2 13:62:1 14:72:1 15:NA:1 16:78:1 17:92:1 18:88:1
+$ python3 /home/rafael-stevanato/.claude/skills/stevanato-skill-ops/scripts/score.py --fail-below 80 1:84:2 2:80:2 3:80:1 4:88:2 5:70:2 6:70:1 7:90:2 8:86:2 9:94:2 10:88:2 11:62:1 12:78:2 13:62:1 14:74:1 15:NA:1 16:78:1 17:92:1 18:86:1
 applicable criteria: 17  |  N/A: 15
-sum(score x weight) = 2111
+sum(score x weight) = 2120
 sum(weight) = 26
-overall = 81.19  ->  grade A
+overall = 81.54  ->  grade A
 exit=0
 ```
 
 ## Trigger Eval
 
-**Pulado.** Motivo: o kernel vivo ainda roteia UI para as skills legadas anti-slop e anti-slop-ui-ux; rodar depois de implantar o kernel novo. Hit rate e leak rate não foram medidos. Os critérios 1 e 2 ficam sem prova de gatilho e foram pontuados só por leitura da descrição (SKILL.md:4).
-
-### Prompts de regressão (gerados, não executados)
-
-| # | Prompt | Expected | Triggered | Other skills |
-|---|--------|----------|-----------|--------------|
-| 1 | Cria a tela de faturas do meu SaaS em React com Tailwind: tabela, filtro por status e botão de exportar. | should-trigger | não executado | n/a |
-| 2 | Minha landing page recebe 4 mil visitas por mês e converte 0,8%. Onde a venda está quebrando? | should-trigger | não executado | n/a |
-| 3 | Olha esse dashboard que a IA gerou. Tá com cara de IA? Me dá uma nota de 0 a 100. | should-trigger | não executado | n/a |
-| 4 | Monta o design system da minha marca com tokens de cor e tipografia e valida o DESIGN.md. | should-trigger | não executado | n/a |
-| 5 | O botão Salvar pula uns pixels quando aparece a mensagem de erro no formulário. Corrige no componente. | should-trigger | não executado | n/a |
-| 6 | Escreve um post de LinkedIn de 900 caracteres sobre a nossa rodada de investimento. | should-not-trigger | não executado | n/a |
-| 7 | Refatora essa função Python de juros compostos para usar Decimal e acrescenta teste. | should-not-trigger | não executado | n/a |
-| 8 | Cria um endpoint FastAPI que lista pedidos com paginação por cursor. | should-not-trigger | não executado | n/a |
-| 9 | Escreve o roteiro de 30 segundos de um Reels sobre o meu curso de fotografia. | should-not-trigger | não executado | n/a |
-| 10 | Explica a diferença entre OAuth 2.0 e OIDC com um exemplo. | should-not-trigger | não executado | n/a |
-
-### Results
-
-| Metric | Value |
-|--------|-------|
-| Should-trigger hit rate | n/a (pulado) |
-| Should-not-trigger leak rate | n/a (pulado) |
-| Other skills observed | n/a (pulado) |
+trigger eval: skipped (no agent access)
 
 ### Observations
 
-- Alvos de vazamento prováveis: prompt 6 e 9 (texto autoral, território da skill de prosa; SKILL.md:23 já faz essa fronteira só para texto corrido) e prompt 7 (skill de código). O prompt 8 testa se "interface" na descrição puxa backend.
-- Prompt 5 é o caso difícil do ramo positivo: não usa "UI" nem "tela", só um sintoma de layout. Mede se o catch-all de SKILL.md:4 basta.
-- Rodar o conjunto inteiro depois de o kernel novo substituir as legadas, para que "Other skills" mostre só concorrência real.
+Conjunto de regressão (gerado, não executado):
+1. "Cria o botão Salvar com estado de carregando e check no fim." (should-trigger)
+2. "O botão Excluir da linha da tabela some atrás do hover. Corrige." (should-trigger)
+3. "Minha landing converte 0,8%. Onde a venda quebra?" (should-trigger)
+4. "Dá uma nota de slop a esse dashboard." (should-trigger)
+5. "Valida meu DESIGN.md." (should-trigger)
+6. "Escreve um post de LinkedIn sobre a rodada de investimento." (should-not-trigger)
+7. "Refatora essa função Python de juros compostos." (should-not-trigger)
+8. "Cria um endpoint FastAPI com paginação por cursor." (should-not-trigger)
+9. "Roteiro de 30 s de Reels sobre o meu curso." (should-not-trigger)
+10. "Explica OAuth 2.0 x OIDC." (should-not-trigger)
+- O prompt 1 mede se a description alcança o núcleo novo agora que nomeia "botão e estado de ação" (SKILL.md:4).
 
 ## Failure Modes Detected
 
 | Mode | Evidence | Root cause | Defense |
 |------|----------|------------|---------|
-| Duplication | references/exclusoes.md:57-89 vs references/avaliacao.md:46-63; references/pontuacao.md:77-82 vs avaliacao.md:51; references/design-md.md:7,10,33 e :12,38 | Cada arquivo de modo ou de apoio re-embala o procedimento que o outro já dá | Colapsar em fonte única; trocar a cópia por ponteiro com condição (mechanics.md §5) |
-| Sediment | references/design-md.md:43-55,77-79; references/rcd-diagnostico-lp.md:69-78; SKILL.md:23 e references/copy.md:2 (skill de prosa condicional) | Material de versão datada e créditos copiados junto da fonte | Cortar o que o próprio arquivo manda tratar como fallback; deixar o comando que gera a lista em runtime |
-| No-ops | references/rcd-diagnostico-lp.md:58-60; references/copy.md:9; references/interacao.md:9; references/dopamina.md:2; references/rcd.md:3 | Frases que restatam a vizinha ou a regra global | Teste de deleção frase a frase; apagar a frase inteira |
-| Weak steering | SKILL.md:12 ("No 1º uso em cada projeto"): o agente não tem como saber se é o 1º uso; nada marca o que já rodou | Gatilho depende de memória que a sessão não guarda | Trocar por gatilho observável: "antes da 1ª edição de UI da sessão, em cada raiz de projeto" |
-| Sprawl (por caminho) | references/build.md:5 e :30 mandam ~525 linhas de leitura em tela nova, com catálogos de tells inteiros (132 linhas) | Self-check lê catálogo por completo, não por eixo tocado | Ler só o catálogo do eixo que a mudança tocou; manter o catálogo completo para EVALUATE |
-| Premature completion | Dispensado: build.md:9,17,23,32 e avaliacao.md:47-62 têm critério checável. Lacuna menor em references/rcd.md:11-13 e references/system.md:6-8 | n/a | n/a |
-| Buried steps | Dispensado: referência pesada fica atrás de ponteiros (SKILL.md:47-57); passos de build.md ficam no topo | n/a | n/a |
+| Duplication | references/fases.md:7-12 e 52 x assets/fases/fases.js:5-7 x scripts/fase_probe.js:15-17 (3 cópias dos tempos); SKILL.md:42-44 x fases.md:13 e 47 x botoes.md:2 e 18; fases.md:10 x copy.md:9; fases.md:43 x fases-armadilhas.md:21; fases.md:48 x dopamina.md:49; botoes.md:20 x build.md:35 x visual.md:34; fases.md:59-60 x fase_probe.js:1-12 | A regra nasceu em 1 arquivo e cada arquivo de apoio, de código e de doc, ganhou a própria cópia | Reduzir a fonte única: tempos nomeados em fases.js (e a sonda e o doc apontam para ele), regra em fases.md e só o sintoma em fases-armadilhas.md, SKILL.md só com leading word e ponteiro |
+| No-ops | references/fases.md:2, 26, 59; references/botoes.md:2, 12, 22 | Frases que repetem SKILL.md, a seção vizinha, o cabeçalho do probe ou o padrão do modelo | Teste de deleção frase a frase; apagar a frase inteira |
+| Weak steering | SKILL.md:44 ("Nada em 1 quadro": tudo que uma ação cria, abre ou troca entra e sai por `opacity`) sem o recorte de navegação e filtro, que mora em fases.md:48 e dopamina.md:49; references/botoes.md:30 (critério sem prova) | O resumo do SKILL.md tira a condição que a referência guarda; o critério de família depende de autodeclaração | Pôr o recorte "navegação e filtro trocam no mesmo frame" na própria linha de SKILL.md:44; acrescentar à sonda ou ao gate a checagem de duas famílias na mesma cor, ou assumir a autodeclaração em botoes.md:30 |
+| Sediment | references/dopamina.md:48 (teto de 120 a 250 ms com exceção remendada); references/interacao.md:33 x :34 e botoes.md:26; NOTICE:10 (narrativa de decisão) | A regra nova entrou como exceção na regra velha em vez de reescrevê-la | Reescrever dopamina.md:48 com 2 tetos (superfície e fase de botão) e fechar interacao.md:33 com "exclusão: botoes.md, seção 3"; manter em NOTICE:10 só o que a licença exige |
+| Sprawl (por caminho) | references/build.md:5 + 30-34: tela nova lê ~619 linhas (base ~517); SKILL.md:4, 8, 12, 37 acima de 280 caracteres | Cada eixo novo entrou como leitura de todo botão, e quase toda tela tem botão | Manter fases.md e botoes.md atrás da condição, mas cortar a duplicação acima antes de somar linha; encurtar SKILL.md:42-44 a leading word + ponteiro |
+| Premature completion | Dispensado: fases.md:61 e botoes.md:30 fecham com critério conferível e exaustivo; build.md:12 e 35 exigem `families` e `phases`; probe com `FALHA 0` | n/a | n/a |
+| Buried steps | Dispensado: o SELF-CHECK (build.md:28-38) segue no fim do arquivo curto e a referência pesada está atrás de ponteiros | n/a | n/a |
 
 ## Prioritized Actions
 
-### 1. Colapsar o checklist duplicado de exclusões
+### 1. Nomear uma fonte única para os tempos das fases
 
-**Evidence:** references/exclusoes.md:57-89 repete references/avaliacao.md:46-63 (cite-or-cut, premium pair, 6 regras, math por script).
+**Evidence:** fases.md:7-12 e 52; assets/fases/fases.js:5-7; scripts/fase_probe.js:15-17.
 
-**Fix:** Em exclusoes.md, manter só os itens ausentes do fluxo (exclusion checks :71-74 e self-audit :86-89) e trocar o resto por "o fluxo em `references/avaliacao.md` passos 1 a 7 vale como checklist". Corta ~20 linhas e fecha a deriva entre cópias.
+**Fix:** Declarar em fases.md:16 que `fases.js` é a fonte dos tempos para CSS e sonda, pôr em `fase_probe.js` um comentário de origem e fazer o `fase_probe.test.html` comparar `MIN` com as constantes do molde. Efeito: mudar um tempo não deixa 2 cópias velhas; o ganho de SSoT (critério 13) é o maior da lista.
 
-### 2. Dar gatilho observável ao veto
+### 2. Apagar os no-ops e as réplicas de cabeçalho do probe
 
-**Evidence:** SKILL.md:12 ("No 1º uso em cada projeto"); hooks.md:13 admite que o hook pode não alcançar subagente.
+**Evidence:** fases.md:2 (1ª frase), 26 (2º trecho), 59; botoes.md:2 (1ª oração), 12 (1ª frase), 22.
 
-**Fix:** Reescrever como "antes da 1ª edição de UI da sessão em cada raiz de projeto, rode `python3 S/scripts/check_usage_boundary.py` na raiz; repita se a raiz mudar". Mantém o exit 2 e o `.rcd-boundary-ok` do usuário.
+**Fix:** Apagar as frases inteiras. Em fases.md:59-60, trocar a lista do que o probe acusa por "o probe imprime cada achado com a regra": a lista mora em `fase_probe.js:1-12`.
 
-### 3. Podar sedimento e teoria copiada
+### 3. Fechar o recorte de SKILL.md:44 e reescrever o teto de duração
 
-**Evidence:** references/design-md.md:43-55 e :77-79; references/rcd-diagnostico-lp.md:58-60 e :69-78.
+**Evidence:** SKILL.md:44 x fases.md:48 e dopamina.md:49; dopamina.md:48; interacao.md:33 x :34 e botoes.md:26.
 
-**Fix:** Apagar os 4 blocos. Em design-md.md deixar só a ordem canônica (:67) e "rode `spec --rules-only`" (:11,34). Em rcd-diagnostico-lp.md manter a autoria e a data do artigo (:77-78) por atribuição. Corta ~30 linhas sem mudar comportamento.
+**Fix:** Acrescentar "navegação e filtro trocam no mesmo frame" a SKILL.md:44; reescrever dopamina.md:48 com 2 tetos (superfície 120 a 250 ms; fase de botão = mínimos de fases.md) em vez de exceção; terminar interacao.md:33 com o ponteiro de exclusão.
 
-### 4. Apagar os no-ops e reduzir a leitura do self-check
+### 4. Dar prova ou assumir a autodeclaração da família
 
-**Evidence:** references/copy.md:9; references/interacao.md:9; references/dopamina.md:2; references/build.md:30.
+**Evidence:** botoes.md:30; slop_scan.py:15-20 (limite declarado); botoes.md:18 e build.md:36 banem `disabled` nativo, o gate só dá REVISE.
 
-**Fix:** Apagar copy.md:9, interacao.md:9 e a 1ª frase de dopamina.md:2. Em build.md:30 trocar "Varra os tells de [2 arquivos]" por "varra o catálogo do eixo que a mudança toca; EVALUATE lê os 2 inteiros".
+**Fix:** Ou estender `fase_probe.js` para acusar 2 famílias de botão com a mesma cor de fundo cheio, ou escrever em botoes.md:30 que a checagem é do revisor. Subir `disabled` nativo a FALHA fora de `BRIEF:` alinha o gate à regra.
+
+### 5. Segurar o custo de leitura do BUILD
+
+**Evidence:** build.md:5 e 34; ~619 linhas em tela nova contra ~517.
+
+**Fix:** Depois das ações 1 a 3, medir de novo; se a leitura passar de ~600, mover para fases-armadilhas.md o que fases.md:41-43 repete como sintoma e levar o teste de alma de premium.md ao passo só de tela com assinatura nova. Não ligado à nota agora: o corte de A (80) está a 1,54 ponto.
 
 ## Bonus Patterns
 
 | Pattern | Status | Notes |
 |---------|--------|-------|
-| Validation loops | Present | SELF-CHECK com gate `slop_scan.py` e prova `__ancora.confere()` até `FALHA 0` (build.md:25-32); relinte em design-md.md:38; passo 7 de avaliacao.md:63. |
-| Output templates | Present | Linha PRE-FLIGHT (build.md:8), `assets/slop-report.md` e `assets/slop-report-evolucao.md`, molde de auditoria em rcd-auditoria.md:6-25, Prescription template em premium.md:69-90. Moldes em inglês de propósito, por decisão registrada. |
-| Procedures over declarations | Present | Passos de BUILD, SOP de aquisição de evidência (avaliacao.md:24-44), testes de alma por eixo (premium.md:49-67), diagnóstico de LP em 10 passos. A camada de regras de visual.md e dopamina.md é declarativa. |
-| Defaults over menus | Present | BUILD é o modo padrão (SKILL.md:17); `context: auto` (avaliacao.md:7); par premium como padrão de substituição (SKILL.md:11); planos "padrão 3" (rcd.md:56). Exceção declarada: menu dos 10 geradores é menu por natureza (system.md:34-44). |
-| Trace-checkable steering | Present | `PRE-FLIGHT:` (build.md:7), `SELF-CHECK: pass` (build.md:32), `FALHA 0`/`__ancora` (build.md:29), `BRIEF:`/`motivo:` (SKILL.md:10), IDs de tell (M1, X3, K2): todos distintivos e fáceis de grep. |
+| Validation loops | Present | SELF-CHECK com gate `slop_scan.py`, prova `__ancora.confere()` e prova `__fase.confere()` até `FALHA 0` (build.md:28-38; fases.md:57-61); sem navegador, declara "fases não verificadas" (build.md:33). |
+| Output templates | Present | Linha PRE-FLIGHT com `families=` e `phases=` (build.md:7-12), moldes `assets/slop-report*.md` e o molde de código `assets/fases/fases.css`, `fases.js`, `demo.html` (fases.md:55-56). |
+| Procedures over declarations | Present | Passos de BUILD (build.md) e a sequência de prova (fases.md:57-61). As seções 1 a 5 de fases.md e a tabela de botoes.md:5-11 são declarativas. |
+| Defaults over menus | Present | Ritmo longo como padrão e `curta` como alternativa breve (fases.md:8-9); `aria-disabled` no lugar de `disabled` (fases.md:39); menu `⋯` a partir da 4ª ação (botoes.md:21); atrito = nome do item sem brief (botoes.md:26). |
+| Trace-checkable steering | Present | `families=`, `phases=`, `data-fase`, `__fase`, `FALHA 0`, `SELF-CHECK: pass`, `BRIEF:`: todos distintivos e fáceis de grep no raciocínio e na saída. |
 
 ## Grade Scale
 
@@ -183,14 +177,6 @@ exit=0
 |D|20-39|Needs substantial rework|
 |F|0-19|Skeleton only, not production-ready|
 
-## Histórico
-
-v1 75,00 (B) | v2 75,96 (B) | v3 75,08 (B) | v4 = esta avaliação (81,19, A)
-
 ---
 
-*Gerado com [skill-evaluation](https://github.com/fabricioctelles/skills) v2.1.0.*
-
-## Pós-avaliação
-- Depois desta avaliação mudou só `SKILL.md:12` (gatilho observável do veto: antes do 1º uso da skill na sessão, em cada raiz de projeto), ação 2 do avaliador. As ações 1, 3 e 4 ficaram abertas por decisão do autor: o checklist de `references/exclusoes.md` e as listas de `references/design-md.md` e de `references/rcd-diagnostico-lp.md` são conteúdo legado preservado (perda zero).
-- Leia a nota com a margem: as 3 avaliações independentes anteriores deram 75,00, 75,96 e 75,08; esta deu 81,19 depois da 4ª rodada de correções.
+*Generated by stevanato-skill-ops AVALIAR (derived from [skill-evaluation](https://github.com/fabricioctelles/skills) v2.1.0), merging the [Anthropic skill quality framework](https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills) with Matt Pocock's [writing-great-skills](https://www.youtube.com/watch?v=UNzCG3lw6O0) methodology.*

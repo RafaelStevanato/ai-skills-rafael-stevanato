@@ -1,14 +1,13 @@
 # Interação: ações, densidade, navegação, entrada e fluxo (leia quando a tela tiver ação, tabela, formulário, navegação ou fluxo)
 Posição de controle, carga e feedback vivem em `references/dopamina.md`. `goal` e `top20` são campos do PRE-FLIGHT.
 
-## Ações e densidade (quiet rows: a linha mostra dado; as ações da linha moram em 1 menu)
-- No máximo 1 ação visível por linha; o resto em 1 menu `⋯` por linha, espelhado no menu de contexto do botão direito quando a stack tem um.
-- Nunca botões de ícone soltos por linha (olho + copiar + editar + lixeira). Faça do valor o controle: clique no badge do ID para copiar; revele segredo mascarado pelo menu da linha.
-- Revele ação de hover também em `focus-within` e mantenha o gatilho `⋯` sempre visível em ponteiro grosso: ação só de hover é invisível para toque e teclado.
+## Ações e densidade (a linha mostra dado; cada ação da linha mora em vão fixo)
+- Ações da linha: vãos de coluna fixa, na cor da família; quantas ficam visíveis, o menu `⋯` e os itens dele: `references/botoes.md`, seção 2. Espelhe o menu no menu de contexto do botão direito quando a stack tem um.
+- Nunca ícones cinza iguais soltos por linha: botão de linha tem cor e ícone da família. Faça do valor o controle: clique no badge do ID para copiar; revele segredo mascarado pelo menu da linha.
 - Tabela com as 3 a 4 colunas que `goal` exige; o resto vai para o detalhe da linha (sheet, drawer ou página).
 - Exponha só os campos que `goal` exige. Tire coluna de métrica e tile de número que não mudam decisão nesta página.
 - Hick: no máximo 3 ações na toolbar; o resto em menu de overflow; opções avançadas atrás de 1 disclosure.
-- Posição serial: item mais usado primeiro e o próximo mais importante por último em menu, lista e nav; item destrutivo por último, depois de um separador, em `text-destructive`.
+- Posição serial: item mais usado primeiro e o próximo mais importante por último em menu, lista e nav; item destrutivo por último, depois de um separador, na cor da família excluir; ele abre o card de atrito (`references/botoes.md`, seção 3).
 - Pareto: as ações `top20` ganham a área nobre (início do conteúdo, botão primário, atalho de teclado) e polimento completo de estado; os outros 80% vão para menus e settings.
 - Miller: fatie valor longo: telefone `(11) 98765-4321`, CEP `01310-100`, cartão `4242 4242 4242 4242`, CPF `123.456.789-09`, chave `sk_live_••••4f2a`. Agrupe item de menu e de nav em blocos de 5 a 7 sob rótulo apagado.
 
@@ -32,7 +31,7 @@ Posição de controle, carga e feedback vivem em `references/dopamina.md`. `goal
 
 ## Fluxo
 - Parkinson: comprima o fluxo: edição inline em vez de página de edição; ação de 1 clique com desfazer em vez de diálogo de confirmação (o desfazer nasce no lugar da ação ou na faixa de status, `references/dopamina.md`).
-- Parkinson: diálogo de confirmação só em ação destrutiva irreversível; digitar-para-confirmar só em exclusão de alto risco.
+- Parkinson: diálogo de confirmação só em ação destrutiva; exclusão: `references/botoes.md`, seção 3.
 - Parkinson: wizard de vários passos só quando o passo seguinte depende da resposta anterior; senão 1 página.
 - Conexão uniforme: una os passos de 1 fluxo com trilho visível no stepper; cole controles que agem como 1 unidade (input + botão com `rounded-r-none`, controle segmentado); agrupe com fundo comum, não com card.
 - Similaridade: mesmo visual, mesmo comportamento: badge estático sem hover, sem `cursor-pointer`, sem sombra; badge clicável é `<button>` com estados de hover e foco; 1 ícone por ação em todas as telas.

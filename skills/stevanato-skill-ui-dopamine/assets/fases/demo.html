@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fases do botão: demo</title>
+<link rel="stylesheet" href="fases.css">
+<style>
+  :root { color-scheme: dark; --bg: #0f1115; --painel: #171a21; --ink: #f2f4f8; --suave: #9aa3b2; --linha: #2a2f3a; --t: 250ms; --t-rapida: 150ms; --saida: cubic-bezier(0.22, 1, 0.36, 1); scrollbar-gutter: stable; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { margin: 0 0 4px; font-size: 20px; }
+  p { margin: 0; color: var(--suave); }
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 16px 12px; margin: 20px 0; }
+  .item { display: grid; gap: 6px; justify-items: start; padding: 4px; }
+  .dica { color: var(--suave); font-size: 12px; }
+  /* 5 famílias de exemplo: cor cheia, tinta escura, gesto do ícone no hover */
+  .btn { --fase-halo: var(--cor); display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 0 16px; border: 0; border-radius: 8px;
+    background: var(--cor); color: #101014; font: 600 14px system-ui, sans-serif; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28);
+    transition: background-color var(--fase-troca-rapida), box-shadow var(--fase-troca-rapida), transform var(--fase-troca-rapida), --halo-forca var(--fase-rolo) linear; }
+  .btn:not([aria-disabled='true']):hover { background: var(--hov); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 0 0 3px color-mix(in srgb, var(--cor) 32%, transparent); }
+  .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .btn > svg, .btn .fase-glifo > svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .btn.mini { width: 30px; min-height: 30px; padding: 0; }
+  .fam-gravar { --cor: #bdc92a; --hov: #d0db4e; }
+  .fam-arquivo { --cor: #4d8eff; --hov: #7aa9ff; }
+  .fam-ler { --cor: color-mix(in oklab, #4d8eff 40%, #2fd38a); --hov: color-mix(in oklab, var(--cor) 82%, var(--ink)); }
+  .fam-andar { --cor: color-mix(in oklab, #f2c14e 85%, #ff5c5f); --hov: color-mix(in oklab, var(--cor) 82%, var(--ink)); }
+  .fam-excluir { --cor: #ff5c5f; --hov: color-mix(in oklab, #ff5c5f 82%, var(--ink)); }
+  /* ação que não vale: contorno na cor da família, nunca apagada */
+  .btn[aria-disabled='true'] { background: color-mix(in srgb, var(--cor) 16%, var(--painel)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cor) 85%, transparent); color: var(--cor); cursor: not-allowed; }
+  .faixa { display: grid; align-items: center; height: 3.2em; padding: 0 12px; background: var(--painel); border-radius: 8px; overflow: hidden; }
+  .faixa span { grid-area: 1 / 1; }
+  .faixa .sai { opacity: 0; transition: opacity var(--t-rapida) linear; }
+  .cab { display: flex; justify-content: space-between; align-items: center; height: 40px; margin-top: 20px; }
+  .vao { width: 40px; height: 40px; display: grid; place-items: center; overflow: auto; }
+  #lista { list-style: none; margin: 0; padding: 0; height: 9.5rem; overflow: auto; border: 1px solid var(--linha); border-radius: 8px; }
+  #lista li { display: flex; justify-content: space-between; gap: 12px; align-items: center; height: 2.4rem; padding: 0 12px; border-bottom: 1px solid var(--linha); }
+  #lista .novo { color: var(--suave); transition: opacity var(--t) var(--saida); }
+  #lista .fantasma .novo { opacity: 0; }
+  .card { width: min(92vw, 360px); padding: 20px; border: 1px solid var(--linha); border-radius: 12px; background: var(--painel); color: var(--ink); }
+  .card::backdrop { background: rgba(0, 0, 0, .6); }
+  .card h2 { margin: 0 0 8px; font-size: 16px; }
+  .card input { width: 100%; margin-top: 12px; padding: 8px 10px; border: 1px solid var(--linha); border-radius: 6px; background: var(--bg); color: var(--ink); font: inherit; }
+  .card .erro { height: 1.4em; margin: 6px 0 12px; color: #ff8a8c; font-size: 13px; }
+  .card .botoes { display: flex; justify-content: space-between; gap: 8px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .btn:not([aria-disabled='true']):active { transform: scale(.97); }
+    .btn .fase-glifo > svg { transition: transform var(--fase-troca) var(--fase-ease-saida); }
+    .fam-gravar:not([aria-disabled='true'], [data-fase]):hover .fase-glifo > svg, .fam-ler:not([aria-disabled='true'], [data-fase]):hover .fase-glifo > svg { transform: scale(1.1); }
+    .fam-arquivo:not([aria-disabled='true'], [data-fase]):hover .fase-glifo > svg { transform: translateY(2px); }
+    .fam-andar:not([aria-disabled='true'], [data-fase]):hover .fase-glifo > svg { transform: translateX(2px); }
+    .fam-andar[data-sentido='volta']:not([aria-disabled='true'], [data-fase]):hover .fase-glifo > svg { transform: translateX(-2px); }
+    .fam-excluir:not([aria-disabled='true'], [data-fase]):hover .fase-glifo > svg { transform: rotate(-12deg); }
+    .faixa span:not(.sai) { animation: entra var(--t) var(--saida) 120ms backwards; }
+    #lista li { transition: opacity var(--t) var(--saida); }
+    #lista li.some { opacity: 0; }
+    @starting-style { #lista li { opacity: 0; } }
+  }
+  @keyframes entra { from { opacity: 0; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mais" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-baixa" viewBox="0 0 24 24"><path d="M12 15V3m0 12-4-4m4 4 4-4M4 17v3h16v-3"/></symbol>
+  <symbol id="i-envia" viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4M4 17v3h16v-3"/></symbol>
+  <symbol id="i-copia" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></symbol>
+  <symbol id="i-vai" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-volta" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+  <symbol id="i-lixo" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+</svg>
+<main>
+  <h1>Fases do botão</h1>
+  <p>1 botão por tipo de ação. Clique em cada um e veja o botão contar a ação, sem se mover.</p>
+  <div class="grade">
+    <div class="item"><span class="dica">grava (fantasma no clique)</span><button id="grava" class="btn fam-gravar"><svg width="14" height="14"><use href="#i-mais"/></svg>Gravar item</button></div>
+    <div class="item"><span class="dica">lê ou baixa (cai com o visto)</span><button id="baixa" class="btn fam-arquivo"><svg width="14" height="14"><use href="#i-baixa"/></svg>Baixar arquivo</button></div>
+    <div class="item"><span class="dica">instantânea (curta, clique seguido)</span><button id="copia" class="btn fam-ler"><svg width="14" height="14"><use href="#i-copia"/></svg>Copiar valor</button></div>
+    <div class="item"><span class="dica">abre superfície (card de atrito)</span><button id="exclui" class="btn fam-excluir"><svg width="14" height="14"><use href="#i-lixo"/></svg>Excluir item</button></div>
+    <div class="item"><span class="dica">ação que não vale agora</span><button id="volta" class="btn fam-andar" data-sentido="volta" aria-disabled="true" title="Ainda não há passo anterior."><svg width="14" height="14"><use href="#i-volta"/></svg>Voltar</button></div>
+    <div class="item"><span class="dica">próximo passo (halo)</span><button id="vai" class="btn fam-andar" data-proximo><svg width="14" height="14"><use href="#i-vai"/></svg>Avançar</button></div>
+    <div class="item"><span class="dica">falha (erro e conserto)</span><button id="falha" class="btn fam-arquivo"><svg width="14" height="14"><use href="#i-envia"/></svg>Exportar</button></div>
+  </div>
+  <div class="faixa" id="faixa" role="status"><span>Pronto. Escolha uma ação.</span></div>
+  <div class="cab"><strong id="contador">2 itens</strong><div class="vao"><button id="mini" class="btn mini fam-ler" data-pulso="dentro" aria-label="Copiar a lista" title="Copiar a lista"><svg width="14" height="14"><use href="#i-copia"/></svg></button></div></div>
+  <ul id="lista">
+    <li data-linha><span>Recibo de março</span><span class="novo">R$ 20,00 · hoje</span></li>
+    <li data-linha><span>Recibo de fevereiro</span><span class="novo">R$ 10,00 · hoje</span></li>
+  </ul>
+</main>
+<dialog class="fase-superficie card" id="card" aria-labelledby="card-t">
+  <h2 id="card-t">Excluir o item?</h2>
+  <p>Digite <b>excluir</b> para confirmar. Isso pede atenção, não protege dado.</p>
+  <input id="entrada" autocomplete="off" aria-label="Digite excluir">
+  <p class="erro" id="card-erro" role="alert"></p>
+  <div class="botoes">
+    <button id="cancela" class="btn fam-andar" data-sentido="volta"><svg width="14" height="14"><use href="#i-volta"/></svg>Cancelar</button>
+    <button id="confirma" class="btn fam-excluir"><svg width="14" height="14"><use href="#i-lixo"/></svg>Excluir</button>
+  </div>
+</dialog>
+<script src="fases.js"></script>
+<script>
+  var $ = function (s) { return document.querySelector(s); };
+  var dormir = function (ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); };
+  var reduz = function () { return matchMedia('(prefers-reduced-motion: reduce)').matches; };
+  var NOMES = ['Recibo de fevereiro', 'Recibo de março', 'Recibo de abril', 'Recibo de maio', 'Recibo de junho', 'Recibo de julho', 'Recibo de agosto', 'Recibo de setembro', 'Recibo de outubro', 'Recibo de novembro'];
+  var faixa = $('#faixa'), lista = $('#lista'), card = $('#card'), itens = 2, passo = 1;
+  var mk = function (id, rotulos) { fases.montar($(id), { rotulos: rotulos }); return fases.criar($(id)); };
+
+  function dizer(texto) {
+    faixa.querySelectorAll('span').forEach(function (o) { o.classList.add('sai'); setTimeout(function () { o.remove(); }, 200); });
+    var s = document.createElement('span');
+    s.textContent = texto;
+    faixa.append(s);
+  }
+
+  // grava: o fantasma entra no clique (só nome); a linha real e o contador acendem junto do visto
+  function fantasma() {
+    var li = document.createElement('li');
+    li.setAttribute('data-linha', '');
+    li.className = 'fantasma';
+    li.innerHTML = '<span>' + NOMES[itens % NOMES.length] + '</span><span class="novo">R$ ' + (itens + 1) * 10 + ',00 · hoje</span>';
+    lista.prepend(li);
+    return li;
+  }
+
+  function tirarLinha() {
+    var li = lista.firstElementChild;
+    if (!li) return;
+    li.classList.add('some');
+    setTimeout(function () { li.remove(); }, reduz() ? 0 : 260);
+    $('#contador').textContent = --itens + (itens === 1 ? ' item' : ' itens');
+  }
+
+  var grava = mk('#grava', { carga: 'Gravando', feito: 'Gravado', erro: 'Falhou' });
+  $('#grava').addEventListener('click', function () {
+    if (grava.fase() !== 'parado') return;
+    var li = fantasma();
+    grava.rodar(function () { return dormir(300); }, {
+      aoRevelar: function () { li.classList.remove('fantasma'); $('#contador').textContent = ++itens + ' itens'; dizer('Item gravado.'); },
+    });
+  });
+
+  var baixa = mk('#baixa', { carga: 'Baixando', feito: 'Baixado', erro: 'Falhou' });
+  $('#baixa').addEventListener('click', function () {
+    if (baixa.fase() !== 'parado') return;
+    baixa.rodar(function () { return dormir(Math.max(0, fases.ritmo().carga - 250)).then(function () { return 'relatorio-exemplo.txt'; }); },
+      { aoRevelar: function (nome) { dizer('Arquivo ' + nome + ' pronto.'); } });
+  });
+
+  // instantânea: o efeito roda no clique, a carga é curta e o clique seguido não trava
+  var copia = mk('#copia', { carga: 'Copiando', feito: 'Copiado' });
+  var mini = mk('#mini');
+  [[copia, '#copia', 'Valor copiado.'], [mini, '#mini', 'Lista copiada.']].forEach(function (c) {
+    $(c[1]).addEventListener('click', function () { c[0].rodar(function () { dizer(c[2]); }, { curta: true, livre: true }); });
+  });
+
+  var vai = mk('#vai', { carga: 'Indo', feito: 'Feito' });
+  $('#vai').addEventListener('click', function () { vai.rodar(function () { dizer('Passo ' + ++passo + '.'); }, { curta: true, livre: true }); });
+
+  var volta = mk('#volta');
+  $('#volta').addEventListener('click', function () { volta.negar(); dizer('Voltar não vale agora: ainda não há passo anterior.'); });
+
+  var falha = mk('#falha', { carga: 'Enviando', erro: 'Falhou' });
+  $('#falha').addEventListener('click', function () {
+    if (falha.fase() !== 'parado') return;
+    falha.rodar(function () { return Promise.reject(new Error('sem conexão')); }).then(function (r) {
+      if (r === undefined) dizer('Falhou: sem conexão simulada. Confira a rede e tente de novo.');
+    });
+  });
+
+  // abre superfície: o botão de origem espera; carga e visto rodam no botão de dentro, e o card fecha sozinho
+  var exclui = mk('#exclui', { espera: 'Confirmando' });
+  var cancela = mk('#cancela');
+  var confirma = mk('#confirma', { carga: 'Excluindo', feito: 'Excluído', erro: 'Falhou' });
+  $('#exclui').addEventListener('click', function () {
+    if (exclui.fase() !== 'parado') return;
+    exclui.esperar();
+    $('#entrada').value = '';
+    $('#card-erro').textContent = '';
+    card.showModal();
+  });
+  card.addEventListener('close', function () { exclui.soltar(); });
+  // motivo: com a exclusão em curso o Esc e o Cancelar tremem em vez de fechar
+  function sair() {
+    if (confirma.fase() !== 'parado') cancela.negar();
+    else fases.fecharComSaida(card);
+  }
+  // motivo: o 3º Esc fechava o card no meio da carga; barrar no keydown mantém o foco e o `cancel` fica de reserva
+  card.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); sair(); } });
+  card.addEventListener('cancel', function (e) { e.preventDefault(); sair(); });
+  $('#cancela').addEventListener('click', sair);
+  $('#confirma').addEventListener('click', async function () {
+    if (confirma.fase() !== 'parado') return;
+    if ($('#entrada').value.trim().toLowerCase() !== 'excluir') {
+      $('#card-erro').textContent = 'Digite exatamente: excluir';
+      confirma.negar();
+      return;
+    }
+    $('#card-erro').textContent = '';
+    // motivo: `rodar` devolve undefined na falha; o trabalho devolve `true` para o sucesso não se confundir com ela
+    var r = await confirma.rodar(function () { return dormir(400).then(function () { return true; }); });
+    if (r === undefined) { dizer('Falhou: a exclusão não terminou. Tente de novo.'); return; }
+    await dormir(fases.ritmo().feito);
+    await fases.fecharComSaida(card);
+    tirarLinha();
+    dizer('Item excluído.');
+  });
+</script>
+</body>
+</html>

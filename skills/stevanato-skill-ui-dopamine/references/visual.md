@@ -12,7 +12,7 @@ Vale além da lista Slop Index = 0 e das regras absolutas do `SKILL.md`. Tag ent
 - Ênfase por peso e cor, não só por tamanho: no máximo 3 cores de texto (`text-foreground`, `text-muted-foreground`, 1 terciária) e 2 pesos.
 - Título de app modesto: `<h1>` de página em `text-xl` a `text-2xl font-semibold tracking-tight`; `<h2>` de seção em `text-sm` a `text-base font-medium`.
 - Atenue os concorrentes antes de destacar o foco: primeiro silencie texto e ícone secundários.
-- Corte rótulo que o valor já explica (`ana@kovir.com` dispensa "Email:"). Em par chave-valor, silencie o rótulo e destaque o valor.
+- Corte rótulo que o valor já explica (`ana@exemplo.com` dispensa "Email:"). Em par chave-valor, silencie o rótulo e destaque o valor.
 - Nunca texto cinza sobre fundo colorido: use um passo mais claro ou mais escuro do matiz do fundo.
 - Alinhe número à direita em coluna de tabela. Nunca centralize texto com mais de 2 linhas.
 - Alinhe tamanhos de fonte diferentes na mesma linha com `items-baseline`, não `items-center`.
@@ -30,15 +30,15 @@ Vale além da lista Slop Index = 0 e das regras absolutas do `SKILL.md`. Tag ent
 - Nunca escureça borda para consertar hierarquia fraca: conserte espaço e peso.
 - Depois de apagar um card, aplique a regra de proximidade e devolva um título se o grupo perdeu o nome; senão o conteúdo fica solto.
 
-## Cor (one primary: 1 elemento preenchido de acento por viewport)
-- 1 primária: o único botão `variant="default"` (preenchido) do viewport; `outline` ou `secondary` para ação secundária; `ghost` ou `link` para terciária.
-- Lista com a mesma ação em várias linhas: só o item em foco mostra o botão preenchido (a cor muda no lugar, sem mudar a caixa); os outros usam `outline` ou `ghost`. Conte 1 primária por viewport pelo item em foco.
-- 1 matiz de acento, gasto só em botão primário, anel de foco, estado selecionado e link.
-- Toda cor não neutra tem 1 significado: acento = primário ou selecionado | destructive = erro ou irreversível | warning = pede atenção | success = feito. O resto é neutro.
+## Cor (1 significado por cor; botão de ação veste a cor da família)
+- Botão de ação: cheio, na cor da família dele (`references/botoes.md`). A primária do viewport é o próximo passo do operador e se marca pelo halo, não por ser a única preenchida.
+- Lista com a mesma ação em várias linhas: todo vão mostra o botão cheio da família; a linha em foco se marca no fundo da linha, nunca por apagar os botões das outras.
+- 1 matiz de acento, gasto só em anel de foco, estado selecionado e link; botão de ação usa a cor da família.
+- Toda cor não neutra tem 1 significado: acento = selecionado ou foco | cada família de ação = 1 função | destructive = excluir, erro ou irreversível | warning = pede atenção | success = feito. O resto é neutro.
 - Badge neutro por padrão (`bg-muted text-muted-foreground`); colorido só quando codifica estado sobre o qual o usuário age.
-- Nunca codifique tabs, cards, categorias ou tiles de ícone em arco-íris.
-- Status suave: texto tingido sobre fundo com 10 a 15% de tinta. Preenchimento sólido só na primária e em botão de confirmação destrutiva.
-- Confira a tela em escala de cinza primeiro: a hierarquia tem de se ler sem cor; o acento entra depois.
+- Nunca codifique tabs, cards, categorias ou tiles de ícone em arco-íris: cor por família é só de botão de ação.
+- Status suave: texto tingido sobre fundo com 10 a 15% de tinta. Preenchimento sólido só em botão de ação.
+- Confira a tela em escala de cinza primeiro: a hierarquia tem de se ler sem cor; a cor entra depois, e 2 famílias também se distinguem pelo ícone.
 - Bana `indigo-*`, `violet-*` e `purple-*` do Tailwind como acento, salvo se o matiz da marca for um deles (`BRIEF:`).
 - Bana `#000`, `#fff`, `oklch(0 0 0)` e `oklch(1 0 0)` como cor de superfície ou de texto.
 - Gradiente (C1, C2, C13, C14): as classes banidas são `bg-gradient-to-*` (v3), `bg-linear-to-*` (v4) e `bg-clip-text text-transparent`; use cor sólida de marca ou monocromia estrita; mesh ou gradiente com grão só em família de matiz fora de roxo/azul e com `motivo:`; nunca gradiente em faixas (C14).

@@ -49,4 +49,5 @@
 - Mantenha os moldes dos papéis sem alteração; nos papéis 01, 05 e 09 acrescente a saída dos tokens como frontmatter `DESIGN.md` (`references/design-md-tokens.md`) e passe por VALIDATE.
 - Entregue a versão do par premium quando o molde do papel pedir elemento sinalizado.
 - Registre a troca na entrega. Trocas por par premium (elemento -> IDs): testimonial card (K10, W3) | icon bullets (K1, K4) | Liquid Glass (K25) | gradient logo tile (K12) | default hero stack (L1) | three-tier pricing (L3).
-- Toda entrega de UI de um papel cumpre o motor de dopamina do `SKILL.md` (`references/dopamina.md`): hover nunca desloca controle; onde o molde do papel pede toast, modal de informação ou loading de tela inteira, entregue faixa de status, conteúdo no lugar e fantasma; som e háptico só com `BRIEF: <direção>` em comentário na sintaxe do arquivo.
+- Toda entrega de UI de um papel cumpre o motor de dopamina do `SKILL.md` (`references/dopamina.md`): hover nunca desloca controle;
+  onde o molde do papel pede toast, modal de informação ou loading de tela inteira, entregue faixa de status, conteúdo no lugar e fantasma; som e háptico só com `BRIEF: <direção>` em comentário na sintaxe do arquivo.
