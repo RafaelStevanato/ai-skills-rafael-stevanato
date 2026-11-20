@@ -20,6 +20,9 @@
   .fade { transition: opacity 200ms linear; }
   .pulso::after { content: ""; position: absolute; right: 2px; top: 2px; width: 6px; height: 6px; background: #f90; animation: pisca 1s linear infinite; }
   @keyframes pisca { 50% { background: #09f; } }
+  .brilho::after { content: ""; position: absolute; right: 2px; top: 2px; width: 6px; height: 6px; background: #f90; animation: some 100ms linear 1 forwards; }
+  @keyframes some { to { opacity: 0.3; } }
+  .pausa::after { content: ""; position: absolute; right: 2px; top: 2px; width: 6px; height: 6px; background: #f90; animation: pisca 1s linear infinite paused; }
   .vig { width: 100px; height: 20px; margin: 4px 0; background: #9cf; }
   #entra, #some-fade { transition: opacity 300ms linear; }
   .col3 { display: inline-block; width: 180px; vertical-align: top; }
@@ -51,6 +54,8 @@
 <div class="slot"><button id="desab-fase">Desab na fase</button></div>
 <div class="slot"><button id="aria-ok">Aria ok</button></div>
 <div class="slot"><button id="pseudo" class="pulso">Pseudo</button></div>
+<div class="slot"><button id="brilho-fim" class="brilho">Brilho</button></div>
+<div class="slot"><button id="pausa" class="pausa">Pausa</button></div>
 <div class="slot"><button id="red-surge">Red surge<span class="p3" style="display:none">p</span></button></div>
 <div id="vigias">
   <div class="vig" id="some-seco"></div>
@@ -151,6 +156,8 @@
       s[1].push(function () { $("aria-ok").removeAttribute("aria-disabled"); });
     });
     cheio("pseudo", 1250);
+    cheio("brilho-fim", 1250);
+    cheio("pausa", 1250);
     cheio("anim", 1250);
     ciclo(document.querySelector('[data-acao="halo"]'), [["carga", 1250], ["feito", 1400], ["assenta", 600], ["parado", 0]]);
   }, 100);
@@ -171,10 +178,11 @@
     igual(achados(res), {
       "carga-curta": ["cadencia"], "salta-fase": ["ordem"], "retangulo": ["retangulo"], "salto": ["salto"], "sem-busy": ["busy"],
       "desabilitado": ["disabled"], "surge": ["surgiu"], "some-seco": ["sumiu"], "anim": ["repouso"], "semfase": ["clique sem fase"],
-      "escala-solta": ["retangulo"], "p-surge": ["peca surgiu inteira"], "p-some": ["peca sumiu inteira"], "desab-fase": ["disabled"], "pseudo": ["repouso"]
+      "escala-solta": ["retangulo"], "p-surge": ["peca surgiu inteira"], "p-some": ["peca sumiu inteira"], "desab-fase": ["disabled"], "pseudo": ["repouso"], "pausa": ["repouso"]
     }, "principal");
     confirma("translate acusa o deslocamento", res.achados.some(function (a) { return a.indexOf("FALHA retangulo retangulo:") === 0 && a.indexOf("dy=6") > 0 && a.indexOf("na fase assenta") > 0; }));
-    confirma("resumo principal", res.resumo === "fase: 17 botoes | FALHA 14 | REVISE 1");
+    confirma("brilho terminado com forwards esta em getAnimations e passa", document.getAnimations().some(function (a) { return a.playState === "finished" && a.effect.target === $("brilho-fim"); }));
+    confirma("resumo principal", res.resumo === "fase: 19 botoes | FALHA 15 | REVISE 1");
 
     // 2) movimento reduzido: carga de 400 ms e feito -> parado valem, salto e peca por display nao sao medidos, carga de 200 ms ainda reprova
     var mm = window.matchMedia;

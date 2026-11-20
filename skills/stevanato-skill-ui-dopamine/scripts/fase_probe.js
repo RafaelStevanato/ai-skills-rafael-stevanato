@@ -6,7 +6,7 @@ Regras: ordem | cadencia | retangulo | salto | peca surgiu inteira | peca sumiu 
 retangulo: o repouso de uma fase e a ultima medida do botao antes dela (amostra por quadro); empurrao de conteudo de fora em repouso e assunto do anchor_probe, nao da fase. Escala pura de 0,95 a 1 passa so no quadro em que o botao casa :active; fora dele, escala diferente de 1 e retangulo mudado.
 peca surgiu/sumiu inteira: descendente do botao que passa a ser desenhado (display) com opacity efetiva dentro do botao de 0,9 ou mais, ou que deixa de ser desenhado com a ultima amostra em 0,9 ou mais; entrada por @starting-style e saida com allow-discrete (opacity baixa) passam. Pula com movimento reduzido.
 disabled: qualquer quadro de botao gravado com o atributo disabled (padrao disabled={ocupado}) e FALHA, mesmo que volte antes do confere(); use aria-disabled="true".
-repouso: animacao com alvo no proprio botao passa (halo) so sem pseudo-elemento; animacao em ::before ou ::after do botao em repouso e achado.
+repouso: so animacao viva conta (playState running ou paused; a infinita pausada segue acusada); a terminada com forwards (brilho de hover de 1 volta) passa. Animacao com alvo no proprio botao passa (halo) so sem pseudo-elemento; animacao em ::before ou ::after do botao em repouso e achado.
 troca: vigia que some e outro que surge no mesmo quadro (ou no seguinte), retangulos cobrindo 50% do menor, e troca no lugar: nao acusa surgiu nem sumiu; acusa troca com salto se a opacidade efetiva pula mais de 0,5. */
 (function () {
   const ORDEM = {
@@ -300,7 +300,8 @@ troca: vigia que some e outro que surge no mesmo quadro (ou no seguinte), retang
     if (!document.querySelector("[data-fase]")) {
       for (const an of document.getAnimations()) {
         const alvo = an.effect && an.effect.target;
-        if (!alvo) continue;
+        // motivo: animacao terminada com fill forwards segue em getAnimations() mas nao se move; so running ou paused e achado
+        if (!alvo || (an.playState !== "running" && an.playState !== "paused")) continue;
         for (const r of g.recs.values()) {
           // motivo: o halo (alvo e o proprio botao, sem pseudo-elemento) e permitido; ::before e ::after do botao nao
           if (r.el.contains(alvo) && (r.el !== alvo || an.effect.pseudoElement)) acha("FALHA", r.quem, "repouso", "animacao " + (an.animationName || an.transitionProperty || an.id || "sem nome") + " aplicada em " + desc(alvo) + (an.effect.pseudoElement || "") + " com a tela em repouso");

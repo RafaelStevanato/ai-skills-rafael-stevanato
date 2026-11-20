@@ -110,11 +110,14 @@ _ABRE = re.compile(r"<(?:button|Button)(?![\w.:-])")
 class _Tag:
     """Abertura de botao: `t` = texto da tag, `limpo` = `t` sem o que esta entre aspas ou chaves."""
 
-    def __init__(self, ini, t, limpo):
-        self.ini, self.t, self.limpo = ini, t, limpo
+    def __init__(self, ini, fim, t, limpo, string):
+        self.ini, self.fim, self.t, self.limpo, self.string = ini, fim, t, limpo, string  # invariante: faz as vezes de re.Match; todo metodo que o scan chama em item de WHOLE existe (start, end, group, string)
 
     def start(self):
         return self.ini
+
+    def end(self):
+        return self.fim
 
     def group(self, _nome=None):
         return self.t
@@ -135,7 +138,7 @@ class _Botoes:
                 elif c == "}":
                     fundo = max(0, fundo - 1)
                 elif c == ">" and not fundo:
-                    yield _Tag(m.start(), texto[m.end():i], "".join(limpo))
+                    yield _Tag(m.start(), i + 1, texto[m.end():i], "".join(limpo), texto)
                     break
                 if not (aspa or fundo or c in "\"'`{}"):
                     limpo.append(c)

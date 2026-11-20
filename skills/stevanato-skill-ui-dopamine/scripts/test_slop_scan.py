@@ -334,6 +334,25 @@ with tempfile.TemporaryDirectory() as repo:
     r = run([str(gate)], cwd=repo)
     check(r.returncode == 1 and "FALHA 2 |" in r.stdout.split("\n")[0], "modo git: linha nova no meio de bloco multilinha", r)
     check(hook(Path(repo, "m.tsx")).returncode == 2 and hook(Path(repo, "m.css")).returncode == 2, "hook: linha nova no meio de bloco multilinha")
+    # invariante: tag de botao em arquivo rastreado passa pelo mapa de linhas do diff (chama end() no item de WHOLE); de 1 linha e de varias
+    Path(repo, "b.tsx").write_text("export const X = 1;\n")
+    git("add", ".")
+    git("commit", "-qm", "botoes")
+    with open(Path(repo, "b.tsx"), "a") as f:
+        f.write("export const D = () => <button disabled>Ver</button>;\nexport const E = () => (\n  <button\n    className=\"p-4\"\n    disabled\n  >Ver</button>\n);\n")
+    r = run([str(gate)], cwd=repo)
+    check(r.returncode == 0 and r.stdout.split("\n")[0] == "slop_scan: 1 arquivos | FALHA 0 | REVISE 2" and not r.stderr, "modo git: tag de botao de 1 e de varias linhas", r)
+    r = hook(Path(repo, "b.tsx"))
+    check(r.returncode == 0 and not r.stderr, "hook: tag de botao de varias linhas", r)
+    Path(repo, "b.tsx").write_text("export const X = 1;\nexport const F = () => (\n  <button\n    className=\"p-4\"\n  >Ver</button>\n);\n")
+    git("add", ".")
+    git("commit", "-qm", "limpa")
+    with open(Path(repo, "b.tsx"), "a") as f:
+        f.write("export const G = () => <Button variant=\"ghost\">Ver</Button>;\n")
+    r = run([str(gate)], cwd=repo)
+    check(r.returncode == 1 and "FALHA 1 |" in r.stdout.split("\n")[0], "modo git: botao apagado em tag de 1 linha", r)
+    r = hook(Path(repo, "b.tsx"))
+    check(r.returncode == 2 and "bot\u00e3o apagado" in r.stderr, "hook: botao apagado em arquivo rastreado", r)
 with tempfile.TemporaryDirectory() as pasta:
     Path(pasta, "a.tsx").write_text('<div className="bg-zinc-100" />\n')
     Path(pasta, "b.py").write_text('x = "bg-zinc-100"\n')
