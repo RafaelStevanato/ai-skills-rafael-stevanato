@@ -24,6 +24,14 @@ Posição de controle, carga e feedback vivem em `references/dopamina.md`. `goal
 - Postel: `type`, `inputMode` e `autoComplete` em todo campo (`inputMode="numeric"` em CEP e CPF, `autoComplete="email"`).
 - Tesler: absorva a complexidade no código: endereço pelo CEP, moeda e formato de data pelo locale, slug pelo título, opção mais comum pré-selecionada, última escolha lembrada. Nunca peça dado que o sistema consegue derivar.
 
+## Alternativas de questões, provas e simulados
+- Dê às alternativas disponíveis contraste de controle clicável já em repouso. Marque a escolha na hora. Combine fundo ou contorno de alto contraste com um indicador que dispense cor.
+- Nas questões de resposta única, mantenha uma só alternativa marcada. Exponha a seleção a leitores de tela e preserve-a ao navegar ou reabrir a questão.
+- Separe seleção de correção. Em prova e simulado, mostre o gabarito só após a entrega. Na prática, mostre após o evento que confirma a resposta.
+- Na correção, marque a resposta certa com verde e visto ou rótulo explícito. Marque a resposta errada escolhida com vermelho e xis ou rótulo explícito. Identifique a escolha do aluno e o gabarito mesmo quando coincidem. Diferencie questão em branco de alternativa errada marcada.
+- Reserve o espaço dos indicadores ou desenhe-os sobre o controle. Preserve tamanho, alinhamento e foco quando o estado mudar. Aplique o mesmo padrão na lista de alternativas, na grade de respostas e na revisão.
+- Pronto quando selecionar, trocar de alternativa, navegar, acertar, errar e deixar em branco distinguem os estados sem cor e passam no contraste definido em `SKILL.md`, nos temas claro e escuro disponíveis.
+
 ## Alvo e foco
 - Fitts: alvo de toque >= 44x44 px (`min-h-11 min-w-11` em ponteiro grosso) e alvo de ponteiro >= 24x24 px (WCAG 2.5.8). Aumente a área de clique com padding ou `before:absolute before:-inset-2`, não o tamanho visual.
 - Fitts: ação primária no fim do caminho de leitura: última no formulário, mais à direita no rodapé do dialog, em barra inferior fixa no mobile.

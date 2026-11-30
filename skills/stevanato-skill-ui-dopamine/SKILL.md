@@ -51,7 +51,7 @@ Filosofia suprema (vence o estímulo em todo conflito): UX profissional e anti-A
 | Arquivo | Leia quando |
 |---|---|
 | `references/visual.md` | cria ou muda aparência: hierarquia, borda, cor, ícone, sombra, assinatura |
-| `references/interacao.md` | a tela tem ação, tabela, formulário, navegação ou fluxo |
+| `references/interacao.md` | a tela tem ação, tabela, formulário, navegação, fluxo ou alternativas de questão, prova ou simulado |
 | `references/copy.md` | escreve texto visível: rótulo, CTA, erro, estado vazio, microcopy |
 | `references/dopamina.md` | desenha carga, feedback, animação ou posição de controle |
 | `references/fases.md` | cria ou altera botão de ação, carga, confirmação, diálogo ou feedback de ação |
