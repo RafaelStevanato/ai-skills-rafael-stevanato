@@ -3,9 +3,11 @@
 import argparse
 import re
 import shutil
+import stat
 import subprocess
 import sys
 from datetime import datetime
+from os.path import lexists
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -107,6 +109,20 @@ def testar(pasta, skill):
     return falhou
 
 
+def skill_instalada(pasta, nome):
+    try:
+        info = pasta.lstat()
+        if not stat.S_ISDIR(info.st_mode) or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            return False
+        arquivo = pasta / "SKILL.md"
+        if arquivo.is_symlink() or not arquivo.is_file():
+            return False
+        dados = frontmatter(arquivo.read_text(encoding="utf-8").splitlines()) or {}
+        return dados.get("name") == nome
+    except (OSError, UnicodeDecodeError):
+        return False
+
+
 def main():
     ap = argparse.ArgumentParser(prog="instalar.py", add_help=False,
                                  description="Instala as skills Stevanato na plataforma de agente escolhida, "
@@ -151,10 +167,18 @@ def main():
 
     for s in skills:
         dest = home / cfg["skills"] / s.name
+        if a.plataforma == "claude" and s.name == "stevanato-improve":
+            alias = dest.with_name("improve")
+            if lexists(alias) and not skill_instalada(alias, s.name):
+                print(f"{pref}aviso: {alias} ocupado, use /{s.name}")
+            else:
+                if skill_instalada(dest, s.name):
+                    guardar(dest)
+                dest = alias
         for antiga in cfg["antigas"]:
             if (home / antiga / s.name).exists():
                 guardar(home / antiga / s.name)  # motivo: o Codex lê as 2 pastas e mostraria a skill 2 vezes
-        feitas.append(s)
+        feitas.append(dest)
         if dest.exists() and arvore(dest, True) == arvore(s, cfg["agents"]):
             print(f"igual: {dest}")
             continue
@@ -184,8 +208,8 @@ def main():
 
     falhou = False
     if not (a.simular or a.sem_testes):
-        for s in feitas:
-            falhou |= testar(home / cfg["skills"] / s.name, s.name)
+        for dest in feitas:
+            falhou |= testar(dest, dest.name)
     return fim(1 if falhou else 0)  # custo: teste falho não desfaz a instalação, só muda o exit
 
 

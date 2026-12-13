@@ -58,6 +58,30 @@ class Caso(unittest.TestCase):
         self.assertIn("teste ok: alfa-skill/test_x.py (ok 1)", r.stdout)
         self.assertIn("exit 0", r.stdout.splitlines()[-1])
 
+    def test_claude_improve_alias_e_conflito(self):
+        nome = "stevanato-improve"
+        self.skill(nome)
+        scripts = self.repo / "skills" / nome / "scripts"
+        scripts.mkdir()
+        (scripts / "test_destino.py").write_text("from pathlib import Path\nprint(Path(__file__).parents[1].name)\n")
+        alias = self.home / ".claude" / "skills" / "improve"
+        canonico = alias.with_name(nome)
+        r = self.rodar("--plataforma", "claude")
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertEqual((alias / "SKILL.md").read_text(), SKILL.format(nome=nome, desc="Faz coisas."))
+        self.assertFalse(canonico.exists())
+        self.assertIn("teste ok: improve/test_destino.py (improve)", r.stdout)
+
+        alheia = SKILL.format(nome="improve", desc="Outra skill.")
+        (alias / "SKILL.md").write_text(alheia)
+        r = self.rodar("--plataforma", "claude")
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertIn(f"aviso: {alias} ocupado, use /{nome}", r.stdout)
+        self.assertEqual((alias / "SKILL.md").read_text(), alheia)
+        self.assertTrue((canonico / "SKILL.md").is_file())
+        self.assertIn(f"teste ok: {nome}/test_destino.py ({nome})", r.stdout)
+        self.assertFalse(self.backups().exists())
+
     def test_codex_com_agents_e_move_copia_antiga(self):
         antiga = self.home / ".codex" / "skills" / "alfa-skill"
         antiga.mkdir(parents=True)
