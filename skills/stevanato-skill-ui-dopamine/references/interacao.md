@@ -12,7 +12,9 @@ Posição de controle, carga e feedback vivem em `references/dopamina.md`. `goal
 - Miller: fatie valor longo: telefone `(11) 98765-4321`, CEP `01310-100`, cartão `4242 4242 4242 4242`, CPF `123.456.789-09`, chave `sk_live_••••4f2a`. Agrupe item de menu e de nav em blocos de 5 a 7 sob rótulo apagado.
 
 ## Navegação
-- Jakob: siga a convenção: nav global em sidebar esquerda (app) ou barra superior (site) | logo no canto superior esquerdo leva à home | troca de workspace ou projeto no topo da sidebar | conta e settings no menu do usuário | busca e comandos em `Ctrl+K`/`⌘K` | breadcrumb acima de 2 níveis de profundidade.
+- Aplique `references/produto.md` em app. Para site, use barra superior. Leve o logo ao início e mantenha conta e ajustes no menu da pessoa.
+- Reserve a parte superior da lateral à troca de projeto. Ofereça busca em `Ctrl+K`/`⌘K` quando houver comandos. Use breadcrumb além de dois níveis.
+- Guarde origem, chave do item, filtros e rolagem antes de abrir o detalhe. Preserve a pilha no retorno do navegador. Ao fechar uma ficha, devolva o foco ao controle de origem.
 - Navegação de rota usa link (`<a>`/`<Link>` com `aria-current="page"`), não `role="tablist"`; cada aba tem URL. Componente de tabs quebra o botão voltar, o deep link e o clique do meio.
 - Nunca tab inset ou em pílula (padrão do shadcn `TabsList`: `bg-muted p-[3px]`) para navegação de página ou de rota.
 - Tab sublinhada para subpáginas de 1 entidade: shadcn `<TabsList variant="line">` ou um `<nav>` de links com sublinhado ativo.
@@ -24,12 +26,21 @@ Posição de controle, carga e feedback vivem em `references/dopamina.md`. `goal
 - Postel: `type`, `inputMode` e `autoComplete` em todo campo (`inputMode="numeric"` em CEP e CPF, `autoComplete="email"`).
 - Tesler: absorva a complexidade no código: endereço pelo CEP, moeda e formato de data pelo locale, slug pelo título, opção mais comum pré-selecionada, última escolha lembrada. Nunca peça dado que o sistema consegue derivar.
 
+## Modo foco e fidelidade ao original
+- Abra a tarefa em uma rota própria. Recolha barra global, resumo lateral, ilustrações e recompensas. Mantenha saída, progresso útil e ferramentas da tarefa em posições previsíveis.
+- Compare a fonte e a versão anterior lado a lado com a nova. Reutilize o renderizador fiel da questão, do documento e da folha de respostas. Adapte os controles ao redor.
+- Preserve ordem, numeração, recuos, agrupamentos, enunciado, textos de apoio, tabelas, imagens, fórmulas, tipografia, letras e disposição das alternativas.
+- Restrinja estilos globais de botões, cards e hover à interface do aplicativo. Isole caderno, bolhas de resposta e impressão para evitar herdar relevo, ícone ou fonte do menu.
+- No celular, ajuste margens, permita zoom e reserve rolagem local a conteúdo largo. Preserve a relação entre figura, legenda, enunciado e opções.
+- Sem original acessível, preserve a versão existente e informe qual comparação ficou pendente. Nunca prometa equivalência sem conferir.
+- Pronto quando a mesma questão é reconhecível na prova, na resposta e na revisão, com texto e ordem intactos nos dois tamanhos.
+
 ## Alternativas de questões, provas e simulados
 - Dê às alternativas disponíveis contraste de controle clicável já em repouso. Marque a escolha na hora. Combine fundo ou contorno de alto contraste com um indicador que dispense cor.
 - Nas questões de resposta única, mantenha uma só alternativa marcada. Exponha a seleção a leitores de tela e preserve-a ao navegar ou reabrir a questão.
 - Separe seleção de correção. Em prova e simulado, mostre o gabarito só após a entrega. Na prática, mostre após o evento que confirma a resposta.
 - Na correção, marque a resposta certa com verde e visto ou rótulo explícito. Marque a resposta errada escolhida com vermelho e xis ou rótulo explícito. Identifique a escolha do aluno e o gabarito mesmo quando coincidem. Diferencie questão em branco de alternativa errada marcada.
-- Reserve o espaço dos indicadores ou desenhe-os sobre o controle. Preserve tamanho, alinhamento e foco quando o estado mudar. Aplique o mesmo padrão na lista de alternativas, na grade de respostas e na revisão.
+- Reserve o espaço dos indicadores ou desenhe-os sobre o controle. Preserve tamanho, alinhamento e foco quando o estado mudar. Mantenha o significado dos estados na lista, na grade e na revisão. Respeite o desenho original de cada suporte.
 - Pronto quando selecionar, trocar de alternativa, navegar, acertar, errar e deixar em branco distinguem os estados sem cor e passam no contraste definido em `SKILL.md`, nos temas claro e escuro disponíveis.
 
 ## Alvo e foco

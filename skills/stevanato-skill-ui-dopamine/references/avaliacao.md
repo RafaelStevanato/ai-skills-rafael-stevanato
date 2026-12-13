@@ -30,7 +30,9 @@ Roteie por tipo de `target` | termine toda rota com o inventário de evidência.
 1. Carregue a página em desktop (1440×900) e mobile (390×844) | espere network idle.
 2. Tire screenshot full-page dos 2 viewports logo após o load, antes de qualquer scroll | seção em `opacity:0` aguardando scroll reveal aparece em branco aqui (evidência de M1).
 3. Role do topo ao fim | tire 2ª captura full-page | compare as 2 mentalmente para achar conteúdo preso a reveal, seams (C11, X13) e fold ownership (L16).
-4. Rode a passada de interação: passe o mouse no CTA primário, em 1 card e em 1 link de nav (M2-M4) | clique em toda tab, accordion, toggle e botão (M8) | navegue por Tab e confirme focus ring visível (X14).
+4. Passe o mouse no CTA e nos demais controles (M2 a M4). Confira foco, teclado e ações reversíveis (M8 e X14). Nunca confirme operação real para testar uma interface.
+   - Em apps, confira o percurso de `references/produto.md`. Com prévia, use entrada de toque de verdade ou emulada e verifique a matriz de `references/trilha.md`.
+   - Confira contraste em cada tema disponível, movimento reduzido e retorno do foco. Em simulados, compare a questão ao original como em `references/interacao.md`.
 5. Tire zoom crops em 2x de: tudo perto de borda cortada (X2) | números e ícones em círculo ou tile (X1) | colunas de pricing lado a lado (X3) | rótulos de botão (X5).
 6. Puxe as fontes renderizadas para os greps de código: nomes de fonte do painel de rede ou de `<link>`/`@font-face` | valores hex computados das stylesheets.
 - Sem automação de navegador: busque HTML/CSS (`curl`) e rode o canal de código nele | peça ao usuário prints full-page de desktop + mobile.

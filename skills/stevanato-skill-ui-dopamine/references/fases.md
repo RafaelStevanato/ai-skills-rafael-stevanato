@@ -1,5 +1,5 @@
 # Fases do botão: estados, cadência, peças, efeito e prova (leia quando criar ou alterar botão de ação, carga, confirmação, diálogo ou feedback de ação)
-Toda ação se conta no próprio botão, em sequência que o olho acompanha. O que é botão de ação, a cor, o ícone e a exclusão: `references/botoes.md` | falha já medida, com causa e conserto: `references/fases-armadilhas.md`.
+Use fases para operações com trabalho, confirmação ou resultado. Consulte `references/botoes.md` para a família e `references/fases-armadilhas.md` para erros de implementação.
 
 ## 1. Contrato de fases (atributo `data-fase` no botão; sem atributo = `parado`)
 | Fase | Entra quando | O botão mostra | Fica no mínimo |
@@ -11,7 +11,7 @@ Toda ação se conta no próprio botão, em sequência que o olho acompanha. O q
 | `assenta` | depois de `feito` ou de `erro` (`data-desfecho`) | a cor recolhe ao ícone, o ícone volta e, depois de `feito`, 1 pulso de contorno sai do botão | 600 ms; termina na cara de repouso |
 | `nega` | clique em ação que não vale agora | tremor do ícone e do rótulo + motivo na faixa de status | 360 ms |
 - Ordem: `carga -> feito -> assenta -> parado`, com `espera` antes só quando a ação abre superfície. No ciclo nenhuma fase some nem fica abaixo do mínimo; ritmo diferente só com `BRIEF:`.
-- Ação instantânea (copiar, navegar, ver) roda a carga curta, nunca zero.
+- Navegação, prévia, seleção, tema e dispensa respondem pelo próprio estado. Preserve a ação seguinte sem simular carga, gravar progresso ou exibir visto.
 - 1 só glifo (o aro) atravessa `espera`, `carga` e `feito`: o último quadro da carga é o 1º do feito. Nunca troque um spinner por um ícone de check.
 - Fonte dos tempos: as constantes do módulo de fases (no molde, `S/assets/fases/fases.js`), entregues ao CSS por variável; o CSS não guarda ms cru.
 - Projeto que já tem módulo de fases: valem os tempos e as peças dele. Estenda; não troque pelo molde.
@@ -31,7 +31,8 @@ Toda ação se conta no próprio botão, em sequência que o olho acompanha. O q
 | seletor de arquivo (anexar) | depois da escolha | botão de origem em `espera` até a escolha; depois `carga` e `feito` nele mesmo; fechar sem escolher volta ao repouso, sem visto |
 | grava (criar, salvar, excluir) | no clique | fantasma do resultado no mesmo quadro; linha, contador e selo reais só junto do visto (segure o dado da tela e solte no `feito`) |
 | lê ou baixa | de modo a acabar no fim da carga | o arquivo ou o dado cai junto do visto |
-| instantânea (copiar, navegar, ver) | no clique | efeito no clique + carga curta; navegação nunca trava o clique seguinte |
+| cópia | no clique | confirme após o retorno da área de transferência, com ritmo curto |
+| prévia de marco | primeiro toque ou foco | balão local imediato. Abra a ficha só por ativação deliberada (`references/trilha.md`) |
 | abre superfície (card, diálogo, menu) | quando o operador confirma | botão de origem em `espera`; carga e visto rodam no botão que executa, dentro da superfície, e ela fecha sozinha depois do visto |
 - Resultado que o sistema não vê (diálogo de impressão do navegador): só `espera`, sem visto e sem rótulo que afirme o feito.
 
@@ -55,7 +56,7 @@ Toda ação se conta no próprio botão, em sequência que o olho acompanha. O q
 - Projeto sem botão de fases: `cp` de `S/assets/fases/fases.css` e `S/assets/fases/fases.js` para a pasta de UI; troque os tokens do cabeçalho do CSS pelos do projeto.
 - Porte o JS ao framework da casa (hook, store ou componente) sem mudar atributo, ordem nem tempo. `S/assets/fases/demo.html` mostra 1 botão de cada tipo de ação.
 - Prova, com navegador: injete `S/scripts/fase_probe.js`. Grave 1 visão por vez (navegar fica fora da gravação), com `__fase.grava('<seletor das superfícies e das linhas>')`.
-- Em cada gravação: 1 ciclo de cada tipo de ação da visão, mais cancelar a superfície, erro, clique em ação que não vale e clique seguido. Depois `__fase.confere()` até o `resumo` dar `FALHA 0`.
+- Em cada gravação: 1 ciclo de cada tipo de ação da visão, mais cancelar a superfície, erro, clique em ação que não vale e clique seguido. Espere o fim da transição de hover após o repouso e rode `__fase.confere()` até o `resumo` dar `FALHA 0`.
 - O probe acusa: ordem | cadência abaixo do mínimo | retângulo que muda na fase | peça ou superfície que surge, some ou salta mais de 0,5 de `opacity` em 1 quadro | troca no lugar com salto.
-- Acusa também: carga sem `aria-busy` | `disabled` nativo | animação aplicada em repouso | clique sem fase (`REVISE`: botão de dispensa passa).
-- Pronto quando todo botão de ação da tela tem linha no campo `phases` do PRE-FLIGHT e o probe deu `FALHA 0` em 1 viewport estreito e 1 largo.
+- Acusa também: carga sem `aria-busy` | `disabled` nativo | animação aplicada em repouso | clique sem fase (`REVISE`: confira se era dispensa ou resposta local visível, como o primeiro toque de uma prévia).
+- Pronto quando o campo `phases` diferencia operações de gestos locais e, para operações, o probe deu `FALHA 0` em 1 viewport estreito e 1 largo.

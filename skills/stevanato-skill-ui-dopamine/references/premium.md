@@ -1,5 +1,10 @@
 # Premium Markers (leia quando pontuar os eixos 7 e 8, checar par slop -> premium ou prescrever correção)
 
+## Aplicativos
+- Para S1, pontue o artefato que orienta a tarefa, como um percurso que comunica posição e permite retomar.
+- Para S2 e S3, considere atmosfera e profundidade por hierarquia tonal, ritmo e relevo funcional. Em OLED, preserve o fundo preto.
+- Em modo foco, avalie a fidelidade ao original e a clareza das ferramentas. Não exija cena, fonte de exibição ou enfeite dentro de uma prova.
+
 ## Axis 7: Signature & Uniqueness
 
 `uniqueness = one signature artifact + atmosphere + layered depth + character display face + one bespoke silhouette + a treated nav + real specificity`
@@ -15,7 +20,7 @@ S7 Real specificity | 0: logos placeholder, nomes falsos, copy quase lorem | 50:
 ## Axis 8: Cohesion
 
 "Cohesion is the whole game." Pontue cada check H1-H4 com 0, 50 ou 100 | calcule a média do eixo.
-H1 One palette, held with discipline | 100: conjunto monocromático ou de cores muito próximas; seções vizinhas compartilham ou passam adiante o tom | 0: "blue AND green AND a warm accent", cada uma boa sozinha, feias juntas
+H1 One palette, held with discipline | 100: paleta coesa por função e tema, com cores de ação e estado consistentes. Em marca, conjunto monocromático ou de cores muito próximas. seções vizinhas compartilham ou passam adiante o tom | 0: "blue AND green AND a warm accent", cada uma boa sozinha, feias juntas
 H2 One type voice | 100: 1 família única em pesos e tamanhos ópticos, ou 1 display + 1 neutra discreta, nunca 2 displays brigando
 H3 One system | 100: nav, botões, setas, raios, bordas e fundo falam 1 língua (reto em tudo, 1 seta reaproveitada, 1 gradiente costurado) | página de componentes bons e desencontrados lê barata
 H4 Composed from the brief | 100: seções desenhadas a partir do que este produto é de fato, não esqueletos conhecidos reempilhados e recoloridos, nem conteúdo de site de referência reproduzido | referência = direção, nunca estêncil

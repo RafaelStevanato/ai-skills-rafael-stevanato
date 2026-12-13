@@ -22,3 +22,4 @@ Cada linha saiu de medida quadro a quadro numa tela real. Chave de busca = o sin
 | o visto some em 1 quadro quando o `feito` vai direto à `carga` | só a regra do `feito` tinha `transition` no traço | `transition` de base no traço do visto (150 ms) |
 | a prova lê opacidade 0 com movimento reduzido | reset global de `transition-duration: 0.01ms`: a 1ª amostra pega o valor de partida, que nunca é pintado | descarte a 1ª amostra da fase |
 | o filme diz "sem salto" e há salto | 1 quadro a cada 90 ms não vê 16 ms | amostre por `requestAnimationFrame` |
+| O verificador acusa `repouso` no SVG após gravar com o mouse sobre o botão | A volta ao estado de hover ainda anima o ícone por 520 ms. No exemplo, a medição aos 3420 ms falhou | Espere o término das transições finitas antes de medir. Aos 4160 ms o mesmo gesto passou. Não ignore animação contínua |

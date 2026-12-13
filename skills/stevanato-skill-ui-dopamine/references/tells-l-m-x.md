@@ -49,7 +49,7 @@ Família "broken, not designed" | X1, X2, X3, X5, X11, M1 e M8 são as regras ab
 | X5 | Unreadable contrast | crit | Texto próximo demais do fundo em valor, pior em botões preenchidos; toda string deve se afastar do fundo por uma diferença real de valor. |
 | X6 | Default all-around shadow | major | Sombra suave simétrica espalhada em todos os lados de tudo por reflexo: a assinatura "float it on a fluffy cloud"; premium pair: apertada, baixo offset, direcional, tingida para a superfície/elemento, ou profundidade por tom sem sombra. |
 | X7 | Fake shadow (second box) | major | Retângulo offset literal/elemento duplicado imitando sombra para driblar uma regra de no-shadow: contornar a regra é pior que a sombra. |
-| X8 | Botched shadow (hard-edged box) | major | Sombra que lê como silhueta sólida de retângulo arredondado atrás do elemento; se dá para traçar a borda da sombra, é uma caixa, não uma sombra. |
+| X8 | Botched shadow (hard-edged box) | major | Silhueta sólida deslocada atrás da caixa. Diferencie a base tátil integrada ao botão, que encurta sob pressão e mantém o alvo estável (`references/visual.md`). |
 | X9 | Bloom = blurred self-copy | major | Glow/sombra que é o próprio contorno do elemento borrado e deslocado: adesivo com halo, acumulando nas laterais, nunca se misturando. |
 | X10 | Off-center strike line | major | Barra de tachado/redação flutuando fora do centro óptico real dos glifos (meça contra o x-height real). |
 | X11 | Clipped at a section overlap | crit | Conteúdo que deveria continuar sob um painel/folha sobreposto, guilhotinado na costura pela borda da camada superior ou por `overflow:hidden`. |

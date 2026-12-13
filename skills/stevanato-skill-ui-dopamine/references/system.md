@@ -49,5 +49,7 @@
 - Mantenha os moldes dos papéis sem alteração; nos papéis 01, 05 e 09 acrescente a saída dos tokens como frontmatter `DESIGN.md` (`references/design-md-tokens.md`) e passe por VALIDATE.
 - Entregue a versão do par premium quando o molde do papel pedir elemento sinalizado.
 - Registre a troca na entrega. Trocas por par premium (elemento -> IDs): testimonial card (K10, W3) | icon bullets (K1, K4) | Liquid Glass (K25) | gradient logo tile (K12) | default hero stack (L1) | three-tier pricing (L3).
-- Toda entrega de UI de um papel cumpre o motor de dopamina do `SKILL.md` (`references/dopamina.md`): hover nunca desloca controle;
-  onde o molde do papel pede toast, modal de informação ou loading de tela inteira, entregue faixa de status, conteúdo no lugar e fantasma; som e háptico só com `BRIEF: <direção>` em comentário na sintaxe do arquivo.
+- Em apps, siga `references/produto.md`. Especifique a mesma tarefa no celular e no desktop. Mostre o caminho de volta e indique o que o modo foco preserva.
+- Para percurso sequencial, entregue a matriz de `references/trilha.md`. Para temas, descreva o papel de cada superfície de `references/tokens.md`.
+- Use ficha ou diálogo quando solicitado pela pessoa. Para notícia automática, use faixa de status. Evite toast, modal automático e loading de tela inteira. Reserve som e háptico a `BRIEF:`.
+- Pronto quando o papel escolhido cobre os estados aplicáveis e cada gesto tem resultado, alternativa acessível e saída.

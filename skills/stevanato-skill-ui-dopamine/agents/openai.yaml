@@ -1,4 +1,4 @@
 interface:
   display_name: "Stevanato UI Dopamine"
-  short_description: "UI anti-slop com fases do botão, carga fantasma e botão de posição fixa"
-  default_prompt: "Use $stevanato-skill-ui-dopamine para construir esta tela com mock-first, fases do botão, carga fantasma e botões de posição fixa."
+  short_description: "UI mobile-first com progresso, toque, foco e tema OLED"
+  default_prompt: "Use $stevanato-skill-ui-dopamine para adaptar a interface ao celular e ao desktop. Destaque o próximo passo, preserve o conteúdo original e confira toque, hover, teclado e contraste."
