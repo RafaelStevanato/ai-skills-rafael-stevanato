@@ -33,14 +33,14 @@ def rodar(*args, codigo=0):
 
 with TemporaryDirectory(prefix="improve teste ") as pasta:
     repo = Path(pasta)
-    rodar(git, "init", "-q", "--template=")
+    rodar(git, "init", "-q", "-b", "main", "--template=")
     commit = (git, "-c", "user.name=Teste", "-c", "user.email=teste@example.org", "commit", "-qm")
     py = (sys.executable, "-B")
     gate = (bash, SCRIPTS / "verify_gate.sh")
     doc = repo / "AGENTS.md"
-    for n in (60, 61, 99, 100):
-        doc.write_bytes(b"linha\r\n" * (n - 1) + b"fim")
-        rodar(*py, SCRIPTS / "check_doc_budget.py", codigo=int(n in (60, 100)))
+    for n in (0, 1, 60, 61, 99, 100):
+        doc.write_bytes(b"linha\r\n" * (n - 1) + b"fim" if n else b"")
+        rodar(*py, SCRIPTS / "check_doc_budget.py", codigo=int(n in (0, 100)))
     doc.write_bytes(b"linha\n" * 61)
     (repo / ".gitignore").write_bytes(b"dist/\n")
     (repo / "app.py").write_bytes(b"if __name__ == '__main__':\n    print(42)\n")
@@ -57,6 +57,19 @@ with TemporaryDirectory(prefix="improve teste ") as pasta:
     dados = json.loads(rodar(*py, SCRIPTS / "baseline_metrics.py", "--bundle", "dist"))
     assert dados["docs_de_instrucao"] == {"AGENTS.md": 61}
     assert dados["loc_total"] == 2 and dados["bundle_bytes"] == 2
+    rodar(git, "switch", "--detach", "-q")
+    assert "main" in rodar(*gate, "--scan", codigo=2)
+    rodar(git, "switch", "-q", "main")
+    modelo = repo / ".env.example"
+    modelo.write_bytes(b"# API_KEY=\nPORT=8787\n")
+    rodar(git, "add", modelo)
+    rodar(*gate, "--scan")
+    rodar(*commit, "modelo vazio")
+    rodar(*gate, "--scan", "--base", base)
+    modelo.write_bytes(b"# API_KEY=abc\n")
+    rodar(git, "add", modelo)
+    assert "credencial" in rodar(*gate, "--scan", codigo=1)
+    rodar(git, "restore", "--staged", "--worktree", modelo)
     (repo / ".env").write_bytes(b"local\n")
     rodar(git, "add", ".env")
     assert ".env" in rodar(*gate, "--scan", codigo=1)

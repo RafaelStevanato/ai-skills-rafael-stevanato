@@ -4,13 +4,15 @@ Trate o SHA aprovado, a árvore Git e o identificador do deploy como provas dist
 ## Pré-voo
 1. Registre `git status --porcelain=v1 -uall`, branch, `git rev-parse HEAD`, upstream e estado do índice. Inspecione os dois diffs sem copiar conteúdo sensível.
    - Confira remoto, branch de produção, proteção, automações por push e comandos da CI. Identifique versão ativa, URL, conta, projeto e mecanismo de rollback.
-   - Se faltar Git, HEAD ou isolamento seguro, limite-se à auditoria. Sem destino confiável, prossiga localmente e bloqueie a operação externa.
+   - Confirme o destino do push e do deploy. Se o projeto roda localmente, identifique o comando de inicialização e a URL do serviço.
    - Pronto quando o estado original e os limites de publicação estiverem identificados.
-2. Defina `BASE` como o SHA inicial e `ID` como timestamp UTC único. Crie `git tag "pre-improve/$ID" "$BASE"` e confira o SHA da tag.
-   - Em árvore suja, crie `git worktree add -b "improve/$ID" "$TEMPORARIO" "$BASE"` em caminho novo fora do projeto. Redefina `R` e trabalhe ali.
-   - Preserve índice, arquivos novos e edições originais. Se a correção depender de trabalho não commitado, registre o conflito e isole as ondas independentes.
-   - Em árvore limpa, use uma branch local de trabalho a partir de `BASE`. Não misture commits anteriores ainda não publicados com a rodada.
-   - Pronto quando o snapshot resolver para `BASE` e o alvo de escrita estiver limpo e isolado do trabalho anterior.
+2. Use a `main` existente. Em `--dry-run`, apenas leia o estado atual.
+   - Se outro checkout já estiver na `main`, localize-o com `git worktree list` e use a raiz dele. Caso contrário, use `git switch main` só se preservar o trabalho local.
+   - Registre `BASE` com `git rev-parse HEAD` antes de editar. Use esse SHA para comparação e recuperação, sem criar referências auxiliares.
+   - Com edições locais, trabalhe no mesmo diretório. Preserve o índice e inclua só os arquivos e trechos autorizados. Nunca descarte mudanças para limpar a árvore.
+   - Se houver edições alheias, valide só o commit da `main` em pasta temporária. Em subshell, exporte `GIT_DIR` absoluto do projeto, `GIT_WORK_TREE` para a pasta vazia e `GIT_INDEX_FILE` para um arquivo novo fora dela.
+   - Nesse caso, entre na pasta, execute `git read-tree HEAD` e `git checkout-index -a` e rode ali o gate com as dependências do projeto. Faça o push na raiz original após conferir o SHA.
+   - Pronto quando `git branch --show-current` devolver `main` e as mudanças anteriores estiverem identificadas.
 
 ### Descoberta de comandos
 | Evidência | Como decidir |
@@ -24,10 +26,10 @@ Trate o SHA aprovado, a árvore Git e o identificador do deploy como provas dist
 1. Prepare apenas os caminhos da alteração com `git add --`. Confira `git diff --cached --check`, nomes, conteúdo e arquivos binários.
    - Rode `bash "$S/scripts/verify_gate.sh" --scan` antes de cada commit. Use-o também como verificação local de pré-commit sob demanda, sem instalar hooks permanentes.
    - O scan procura padrões de credenciais, chaves privadas e arquivos sensíveis no índice. Execute também o scanner de segredos da CI quando configurado.
-   - Pronto quando só o patch revisado estiver no índice e todos os scanners passarem.
+   - Com mudanças alheias já no índice, use um índice temporário iniciado em `HEAD` para preparar e verificar só os trechos da rodada. Preserve o índice original e sincronize nele apenas os trechos publicados.
 2. Faça um commit por mudança, com Conventional Commits ou padrão do projeto. Registre o SHA, a prova e a relação com a onda.
    - Se uma correção falhar antes do commit, retire só seus hunks do índice e desfaça apenas esses hunks.
-   - Após commit, use `git revert --no-edit` no SHA isolado. Se houver segredo no histórico, não envie nem o revert. Reconstrua a série limpa em branch nova desde `BASE`.
+   - Após commit, use `git revert --no-edit` só no SHA da alteração responsável. Nunca envie um histórico que contenha segredos, mesmo após revertê-los.
    - Pronto quando a série contiver apenas mudanças comprovadas, sem arquivos alheios ou segredos em qualquer revisão.
 
 ## Gate do lote
@@ -56,14 +58,15 @@ Trate o SHA aprovado, a árvore Git e o identificador do deploy como provas dist
 
 ## Publicação
 1. Confirme a ponta remota com `git ls-remote`. Exija a mesma base aprovada, autenticação válida, destino autorizado e avanço direto.
-   - Em `--no-deploy`, use uma branch sem gatilho de produção. Se nenhuma for comprovadamente segura, encerre no commit local.
-   - Com proteção, siga o fluxo autorizado de branch e PR. Respeite revisões, checks e aprovações externas. Registre o estado pendente se não puder avançar.
-   - Antes de qualquer gatilho de produção, exija versão anterior saudável identificada e caminho de recuperação autorizado.
-   - Use `git push "$REMOTO" "$SHA:refs/heads/$BRANCH"` sem força e sem enviar tags de backup. Confira o SHA remoto.
+   - Em `--no-deploy`, faça push apenas quando a `main` não acionar produção. Se o push publicar, mantenha o commit local.
+   - Respeite as proteções do remoto. Se a ponta avançar, integre as mudanças sem perder trabalho e valide o novo SHA antes de repetir o push.
+   - Registre a versão anterior quando disponível. Se o serviço estiver parado, preserve os artefatos e os dados necessários para restaurar o estado inicial.
+   - Execute `git push "$REMOTO" "${SHA}:refs/heads/main"` sem força. Confira o SHA com `git ls-remote "$REMOTO" refs/heads/main`.
    - Pronto quando a referência remota tiver o SHA verificado ou o relatório registrar o bloqueio.
 2. Acompanhe o pipeline do SHA até o estado terminal. Se o push já disparou entrega, não dispare outra.
    - Localize o provedor por workflows, arquivos de projeto e scripts. Identifique Vercel, Cloudflare, Fly.io, Railway, Netlify, GitHub Actions, Docker ou pipeline próprio.
    - Em deploy manual, use o mecanismo configurado, como `vercel --prod`, `wrangler deploy`, `fly deploy`, `gh workflow run` ou script `deploy`, só após confirmar ambiente e versão.
+   - Para serviço local, use o comando do projeto e confira a API e os hashes dos artefatos servidos. Preserve os agendamentos e não publique conteúdo de usuários durante o teste.
    - Em biblioteca sem produção configurada, encerre no push verificado. Se a publicação falhar, passe direto à recuperação.
    - Pronto quando a plataforma confirmar que a versão ativa corresponde ao SHA esperado.
 3. Meça status e tempo da URL final com `curl -fsSL --max-time 20 -o /dev/null -w '%{http_code} %{time_total}' "$URL"`.
@@ -73,7 +76,7 @@ Trate o SHA aprovado, a árvore Git e o identificador do deploy como provas dist
 ## Recuperação
 1. Confira a versão ativa. Se a anterior continuar saudável, preserve-a. Se outra publicação tiver assumido, não a sobrescreva.
    - Se a versão defeituosa desta rodada estiver ativa, restaure o deploy saudável anterior pelo mecanismo do provedor.
-   - Na falta dele, só republique o snapshot `pre-improve/<timestamp>` se coincidir com a produção saudável registrada. Em fluxo Git, reverta apenas commits da rodada em ordem inversa e valide antes do push corretivo.
+   - Sem recuperação pelo provedor, restaure os artefatos anteriores ou republique `BASE` se coincidir com a versão saudável registrada. Em fluxo Git, reverta só commits da rodada em ordem inversa e valide antes do push corretivo.
    - Pronto quando a versão saudável estiver ativa ou houver bloqueio explícito com identificador e causa.
 2. Repita o smoke test na versão restaurada. Preserve evidências e referência de recuperação. Não use push forçado, reset destrutivo ou reversão de dados.
    - Pronto quando houver prova de recuperação ou alerta de incidente ainda aberto, com causa confirmada ou hipótese identificada.

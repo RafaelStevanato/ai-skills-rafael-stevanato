@@ -21,8 +21,8 @@ Aplique só as linhas do eixo selecionado. Use uma tarefa real do módulo para m
    - Aponte para `docs/` com condição de leitura quando o detalhe servir a uma só tarefa. Confira o caminho relativo e a regra de precedência do agente.
    - Centralize cada regra em uma fonte. Substitua duplicatas por ponteiros e mantenha no arquivo consumidor só as instruções específicas dele.
    - Pronto quando cada regra original tiver destino e cada comando levar ao alvo correto sem reproduzir diretrizes globais.
-3. Exija 61 a 99 linhas físicas por documento aplicável, incluindo cabeçalho e última linha sem quebra final.
-   - Não use texto genérico, duplicação ou linhas vazias para cumprir o mínimo. Registre conflito com regra superior ou falta de conteúdo útil como bloqueio.
+3. Mantenha cada instrução em até 99 linhas físicas, incluindo cabeçalho e última linha sem quebra final.
+   - Preserve documentos curtos. Não acrescente texto só para atingir uma contagem. Corrija documentos vazios e distribua guias longos em referências sob demanda.
    - Pronto quando o script retornar 0 em todos os alvos. Saída 1 indica contagem inválida e 2 indica erro de leitura ou uso.
 
 ## Limite da descoberta

@@ -1,9 +1,9 @@
 ---
 name: stevanato-improve
-description: Execute /improve somente por comando explícito do usuário. Audite e melhore o repositório ou um escopo, com verificação, commit, push e publicação. Aceite --dry-run e --no-deploy. Ignore citações, pedidos de explicação e revisões comuns.
+description: Execute /improve somente por comando explícito do usuário. Audite e melhore o repositório ou um escopo direto na main, com verificação, commit, push e publicação. Aceite --dry-run e --no-deploy. Ignore citações, pedidos de explicação e revisões comuns.
 ---
 # /improve
-Exija evidência de ganho por mudança e vincule cada publicação ao commit verificado.
+Trabalhe na `main` do próprio projeto, sem criar branch, worktree, tag ou PR. Publique o commit verificado.
 Use `S` para a pasta absoluta deste `SKILL.md` e `R` para a raiz Git do projeto alvo.
 Execute os comandos a partir de `R`, com caminhos entre aspas, Python 3.9+ (`python` no Windows), Git e Bash.
 
@@ -62,8 +62,8 @@ Execute os comandos a partir de `R`, com caminhos entre aspas, Python 3.9+ (`pyt
 - Inclua o teste do contrato no mesmo lote. Rode a prova focal, confira o diff e prepare o commit pelo protocolo de entrega.
 - Verifique a onda inteira antes de avançar. Aplique o mesmo limite de reparo às fases 3, 4 e 5.
 - Diante de falha, compare com a base, diagnostique a causa e faça até 3 tentativas de correção com a mesma prova.
-- Se persistir, desfaça só a alteração responsável no ambiente isolado, revalide e continue com as independentes.
-- Se a falha for anterior, indeterminada ou persistir após o recuo, bloqueie a publicação. Nunca afrouxe a prova.
+- Se persistir, desfaça só a alteração responsável, revalide e continue com as independentes.
+- Corrija a causa de falhas do projeto no escopo. Trate avisos de estilo e de tamanho recomendado como diagnóstico e mantenha as provas funcionais.
 - Pronto quando cada mudança retida tiver ganho, diff e prova, e cada recuo tiver causa e resultado.
 
 ## 4. Verifique a interface
@@ -72,7 +72,7 @@ Execute os comandos a partir de `R`, com caminhos entre aspas, Python 3.9+ (`pyt
 
 ## 5. Valide o lote
 - Execute o gate de `references/deploy-and-rollback.md` com `scripts/verify_gate.sh`. Repita as métricas no mesmo alvo e nas mesmas condições do baseline.
-- Pronto quando cada etapa aplicável passar no mesmo SHA e o delta estiver explicado. Qualquer falha restante impede o push.
+- Pronto quando os testes obrigatórios, a verificação de segredos e o build aplicável passarem no mesmo SHA. Explique o delta.
 
 ## 6. Entregue
 - Siga a seção de publicação de `references/deploy-and-rollback.md` só se restar diff útil verificado.

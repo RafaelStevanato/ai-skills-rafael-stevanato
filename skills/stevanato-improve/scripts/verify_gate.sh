@@ -36,6 +36,7 @@ else
 fi
 prefixo=$(git rev-parse --show-prefix)
 [[ -z $prefixo ]] || erro 'rode na raiz do repositório'
+[[ $(git branch --show-current) == main ]] || erro 'execute na main do projeto'
 inicio=$(git rev-parse --verify --end-of-options "$base^{commit}")
 git merge-base --is-ancestor "$inicio" HEAD || erro 'base fora do histórico de HEAD'
 head=$(git rev-parse HEAD)
@@ -68,7 +69,11 @@ def scan(label, *revs):
     diff = ("diff", "--no-ext-diff", "--no-textconv", "--no-renames", "--diff-filter=AMT", *revs)
     for raw in git(*diff, "--name-only", "-z", "--").split(b"\0"):
         name = Path(os.fsdecode(raw)).name.lower()
-        if name == ".env" or name.startswith(".env.") or name.endswith((".p12", ".pfx", ".key")):
+        if name == ".env.example":
+            template = git("show", ("" if revs[0] == "--cached" else revs[-1]) + ":" + os.fsdecode(raw))
+            if pattern.search(template) or re.search(rb"(?im)^[ \t#]*[\w.-]*(?:token|secret|password|passwd|key|credential)[\w.-]*[ \t]*=[ \t]*\S", template):
+                sys.exit(f"gate: modelo com possível credencial em {label}")
+        elif name == ".env" or name.startswith(".env.") or name.endswith((".p12", ".pfx", ".key")):
             sys.exit(f"gate: arquivo sensível em {label}: {name!r}")
     patch = git(*diff, "--no-color", "--text", "--output-indicator-new=+", "-U0", "--")
     if any(pattern.search(line[1:]) for line in patch.split(b"\n") if line.startswith(b"+")):
@@ -85,7 +90,7 @@ PY
 (( scan == 0 )) || exit 0
 
 conferir() {
-    [[ $(git rev-parse HEAD) == "$head" && $(git write-tree) == "$indice" ]] || erro 'HEAD ou índice mudou'
+    [[ $(git branch --show-current) == main && $(git rev-parse HEAD) == "$head" && $(git write-tree) == "$indice" ]] || erro 'main, HEAD ou índice mudou'
     git diff --cached --quiet -- || erro 'há alterações sem commit no índice'
     git diff --quiet -- || erro 'há alterações fora do índice'
     local novos

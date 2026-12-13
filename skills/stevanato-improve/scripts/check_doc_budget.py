@@ -114,7 +114,7 @@ def main() -> int:
     if os.name == "nt":
         sys.stdout.reconfigure(encoding="utf-8")
         sys.stderr.reconfigure(encoding="utf-8")
-    parser = argparse.ArgumentParser(description="Verifique documentos de instrução entre 61 e 99 linhas.")
+    parser = argparse.ArgumentParser(description="Verifique se os documentos de instrução têm conteúdo e até 99 linhas.")
     parser.add_argument("caminho", nargs="?", type=Path, default=Path("."))
     alvo = Path(os.path.abspath(parser.parse_args().caminho))
     docs = linhas = 0
@@ -129,9 +129,9 @@ def main() -> int:
                 exibicao = os.path.relpath(path)
             except ValueError:
                 exibicao = path
-            valido = 61 <= contagem <= 99
+            valido = 0 < contagem <= 99
             unidade = "linha" if contagem == 1 else "linhas"
-            aviso = "" if valido else " (fora de 61 a 99)"
+            aviso = "" if valido else " (documento vazio)" if not contagem else " (acima de 99)"
             print(f"{exibicao}: {contagem} {unidade}{aviso}")
             docs += 1
             linhas += contagem
