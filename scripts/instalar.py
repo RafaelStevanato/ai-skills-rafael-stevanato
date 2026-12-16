@@ -6,6 +6,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import tempfile
 from datetime import datetime
 from os.path import lexists
 from pathlib import Path
@@ -137,18 +138,26 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")  # motivo: console do Windows pode vir em cp1252
 
     home, cfg = Path.home(), PLAT[a.plataforma]
-    backup = home / ".stevanato-backup" / datetime.now().strftime("%Y%m%d-%H%M%S")
-    pref, usou, feitas = ("simular: " if a.simular else ""), [], []
+    backup = None
+    pref, feitas = ("simular: " if a.simular else ""), []
 
     def fim(codigo):
         print(f"instalar: {len(feitas)} skills | plataforma {a.plataforma} | kernel {'sim' if a.kernel else 'não'}"
-              f" | backup {backup if usou else 'nenhum'} | exit {codigo}")
+              f" | backup {backup or 'nenhum'} | exit {codigo}")
         return codigo
 
     def guardar(p):
+        nonlocal backup
+        if backup is None:
+            raiz = home / ".stevanato-backup"
+            data = datetime.now().strftime("%Y%m%d-%H%M%S")
+            if a.simular:
+                backup = raiz / data
+            else:
+                raiz.mkdir(exist_ok=True)
+                backup = Path(tempfile.mkdtemp(prefix=f"{data}-", dir=raiz))
         destino = backup / p.relative_to(home)
         print(f"{pref}backup: {p} -> {destino}")
-        usou.append(p)
         if not a.simular:
             destino.parent.mkdir(parents=True, exist_ok=True)
             shutil.move(str(p), str(destino))
@@ -182,7 +191,7 @@ def main():
         if dest.exists() and arvore(dest, True) == arvore(s, cfg["agents"]):
             print(f"igual: {dest}")
             continue
-        if dest.exists():
+        if lexists(dest):
             guardar(dest)
         print(f"{pref}instalada: {dest}")
         if not a.simular:
@@ -199,7 +208,7 @@ def main():
         if dest.is_file() and dest.read_bytes() == fonte.read_bytes():
             print(f"igual: {dest}")
         else:
-            if dest.exists():
+            if lexists(dest):
                 guardar(dest)
             print(f"{pref}kernel: {dest}")
             if not a.simular:

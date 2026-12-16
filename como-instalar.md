@@ -16,10 +16,12 @@ Guia para agente de IA (Claude Code, Codex ou Gemini no Google Antigravity). Sig
 - Pronto quando: `--plataforma` escolhida.
 
 ## 2. Simule
-`python3 REPO/scripts/instalar.py --plataforma <p> --kernel --simular`
-- O instalador valida as 6 skills (frontmatter, `name` igual à pasta de origem, `description` sem `<` nem `>`, `SKILL.md` com menos de 100 linhas) e lista cada ação com o prefixo `simular: `, sem gravar nada.
+`python3 "REPO/scripts/instalar.py" --plataforma <p> --kernel --simular`
+- Substitua `<p>` pela plataforma do passo 1 e mantenha as aspas se o caminho tiver espaços.
+- Confira a validação das 6 skills (frontmatter, `name` igual à pasta de origem, `description` sem `<` nem `>`, `SKILL.md` com menos de 100 linhas).
+- Leia as ações previstas em `simular:` e os destinos sem mudança em `igual:`. A simulação não grava arquivos.
 - `exit 1` ou linha `erro:` = pare e mostre a linha ao usuário. `exit 2` = comando errado: confira o caminho e a plataforma.
-- Pronto quando: a última linha termina em `exit 0`. A pasta de backup que a simulação mostra é só prévia: a instalação real cria outra, com outra data-hora.
+- Prossiga quando a última linha terminar em `exit 0`. O caminho do backup é uma prévia sem o sufixo da instalação real.
 
 ## 3. Pergunte 1 vez sobre o kernel
 - O kernel troca o arquivo de instrução global do usuário (coluna "Kernel vai para") após mover a versão atual para o backup.
@@ -28,14 +30,16 @@ Guia para agente de IA (Claude Code, Codex ou Gemini no Google Antigravity). Sig
 - Pronto quando: você sabe se vai com `--kernel`.
 
 ## 4. Instale
-`python3 REPO/scripts/instalar.py --plataforma <p> [--kernel]`
+`python3 "REPO/scripts/instalar.py" --plataforma <p> [--kernel]`
 - O instalador copia cada skill e deixa intacto o destino igual (`igual:`). O diretório `agents/` só é copiado no Codex.
 - No Claude Code, `stevanato-improve` vai para `~/.claude/skills/improve/` para habilitar `/improve`. Se a pasta estiver ocupada por outro conteúdo ou por um link, o instalador avisa e usa `~/.claude/skills/stevanato-improve/`. Codex e Gemini usam `stevanato-improve/`.
 - Se o conflito no Claude Code deixar de existir, a próxima instalação usa `improve/` e guarda a cópia anterior de `stevanato-improve/` no backup.
-- Destino diferente: o instalador o move para `~/.stevanato-backup/<data-hora>/` antes de copiar (`backup:`) | ao fim, roda o teste de cada skill (`teste ok:` ou `teste FALHOU:`).
+- Confira em `backup:` os destinos que o instalador moveu antes de copiar, inclusive links quebrados.
+- Use a pasta `~/.stevanato-backup/<data-hora>-<sufixo>/` indicada no resumo. O sufixo separa instalações feitas no mesmo segundo.
 - Codex: o instalador move a cópia antiga de `~/.codex/skills/<nome>` para o backup, porque o Codex lê `~/.codex/skills` e `~/.agents/skills` e mostraria a skill 2 vezes.
 - Gemini com `--kernel`: o instalador grava `~/.gemini/GEMINI.md` e move `~/.gemini/config/GEMINI.md` para o backup, porque o Antigravity soma os 2 arquivos e as regras entrariam 2 vezes.
-- `teste FALHOU:` indica que a skill ficou instalada. Mostre a linha ao usuário. O teste de vídeo pode pedir `node` 20+ e `ffmpeg`. A falta dessas ferramentas não bloqueia as outras skills.
+- Mostre ao usuário cada linha `teste FALHOU:`. O instalador mantém as cópias, conclui os demais testes e retorna `exit 1`.
+- Confira `node` 20+ e `ffmpeg` se o teste de vídeo falhar.
 - Pronto quando as 6 skills aparecem como `instalada:` ou `igual:` (com `--kernel`, o kernel aparece como `kernel:` ou `igual:`), sem linhas `erro:`, e a última linha termina em `exit 0`.
 
 ## 5. Confira a carga
@@ -47,7 +51,7 @@ Guia para agente de IA (Claude Code, Codex ou Gemini no Google Antigravity). Sig
 ## 6. Relate ao usuário
 - 1 linha por skill (`instalada` ou `igual`) | kernel (sim ou não) | pasta de backup | testes que falharam.
 - Para desfazer, confirme os destinos em `instalada:` e `kernel:` no relato e mova apenas as cópias que o instalador gravou para fora dos diretórios do agente. Preserve uma pasta `improve/` alheia ou um link que o instalador pulou.
-- Se houver backup, restaure com `cp -a ~/.stevanato-backup/<data-hora>/. ~/`. Use a `<data-hora>` da última linha da instalação (`backup ...`).
+- Se houver backup, substitua `PASTA` pelo caminho completo da última linha da instalação (`backup ...`) e restaure com `cp -a "PASTA/." ~/` no Bash.
 - Skills antigas movidas no passo 7 voltam com `cp -a ~/.stevanato-backup/legadas/. ~/`.
 
 ## 7. Opcional: só com "sim" do usuário para cada item

@@ -108,6 +108,16 @@ class Caso(unittest.TestCase):
         self.assertEqual(len(list(self.backups().glob("*/.gemini/config/GEMINI.md"))), 1)
         self.assertFalse((cfg / "skills" / "alfa-skill" / "agents").exists())
 
+    def test_reinstalacoes_preservam_cada_backup(self):
+        kernel = self.home / ".codex" / "AGENTS.md"
+        kernel.parent.mkdir()
+        versoes = ["primeira", "segunda"]
+        for texto in versoes:
+            kernel.write_text(texto)
+            r = self.rodar("--plataforma", "codex", "--kernel", "--sem-testes")
+            self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertCountEqual([p.read_text() for p in self.backups().glob("*/.codex/AGENTS.md")], versoes)
+
     def test_segunda_execucao_igual_sem_backup(self):
         self.rodar("--plataforma", "claude", "--kernel")
         r = self.rodar("--plataforma", "claude", "--kernel")
