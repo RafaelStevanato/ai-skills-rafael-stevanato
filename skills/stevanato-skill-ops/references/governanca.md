@@ -6,16 +6,17 @@
   - Contrato de cada checagem (contagem do teto, `--kernel`, arquivos de licença, casamento do invariante) e dos modos `--literais` e `--hook` (`references/hooks.md`): docstring de `scripts/doc_gate.py`.
   - Leia a docstring (o comando sem `ALVO` a imprime) quando um achado ou uma contagem não bate com o esperado.
   - Teste dos scripts desta skill (`doc_gate.py` e `score.py`), depois de mexer em `scripts/`: `python3 -B "S/scripts/test_doc_gate.py"` imprime `ok N`.
-- **Espelho:** fonte `<raiz>/Claude/<skill>/` -> `cp -a` -> espelhos `<raiz>/Codex/<skill>/` e `<raiz>/Gemini/<skill>/` -> instalação `~/.claude/skills/<skill>/` (da fonte) e, no Codex, `~/.agents/skills/<skill>/` (padrão) ou `~/.codex/skills/<skill>/` (do espelho Codex; nunca as 2).
-  - `<raiz>` = pasta `Stevanato AI Agents Skills` do usuário: `find ~ -maxdepth 6 -type d -name "Stevanato AI Agents Skills"`.
-  - Gemini: sem instalação, salvo pedido do usuário.
-  - Leitura do Claude Code (conferida em 2026-11-15, como as 2 seguintes): `~/.claude/skills/<nome>/SKILL.md`; nunca instale em `~/.claude/skills/synced` (espelho do claude.ai).
-  - Leitura do Codex CLI 0.167: `~/.agents/skills` (padrão, o que a doc oficial cita) e `~/.codex/skills`; mesmo nome nas 2 pastas vira 2 entradas: a mesma skill nunca fica nas 2 pastas.
-  - Leitura do Antigravity (`agy`): `~/.gemini/config/skills/<nome>/` e, no projeto, `.agents/skills/<nome>/`; `/skills reload` recarrega.
-  - Cópia idêntica e nunca editada à mão: mude a fonte e regenere. Diferença de plataforma vive em tabela dentro da fonte.
-  - Exceção: `agents/openai.yaml`, único arquivo do espelho fora da fonte, só no Codex (chave `interface` com `display_name`, `short_description` e `default_prompt` que cita `$<skill>`; molde: `<raiz>/Codex/stevanato-skill-code/agents/openai.yaml`).
-  - Prova: `diff -rq <fonte> <cópia>` sem saída; nas 2 cópias Codex, só a linha de `agents`.
-- **Lição nova ou nota de site** que um passo manda gravar na fonte: edite o arquivo em `<raiz>/Claude/<skill>/`, rode o gate e regenere as cópias. `S` dentro de `~/.claude/skills`, `~/.agents/skills` ou `~/.codex/skills` é instalação, não fonte.
+- **Fonte e cópias**. Identifique a estrutura na raiz do projeto indicado pelo usuário antes de gravar uma regra, lição ou nota de site.
+  - No repositório com `scripts/instalar.py` e `como-instalar.md`, edite `skills/<skill>/`. Mantenha os modelos de instruções globais em `kernel/`.
+  - Mantenha `agents/openai.yaml` na fonte conforme `skills/stevanato-skill-code/agents/openai.yaml`.
+  - Em `interface`, defina `display_name`, `short_description` e `default_prompt`. Cite `$<skill>` no prompt.
+  - Rode o gate na fonte. Para conferir a distribuição sem gravar, siga o passo 2 de `como-instalar.md`.
+  - Instale só a pedido. Siga `como-instalar.md` para escolher a plataforma, conferir o kernel e validar a carga.
+  - Preserve as instalações em `~/.claude/skills`, `~/.agents/skills`, `~/.codex/skills` e `~/.gemini/config/skills`. Se faltar a fonte, prepare uma cópia de trabalho.
+  - Nunca instale em `~/.claude/skills/synced/` nem duplique a mesma skill nos dois diretórios do Codex.
+  - Use o fluxo de espelhos apenas se o usuário indicar a estrutura legada com `Claude/`, `Codex/` e `Gemini/`.
+  - Nessa estrutura, edite `Claude/<skill>/` e regenere os espelhos com `cp -a`. Preserve `agents/openai.yaml` exclusivo de `Codex/<skill>/`.
+  - Confira cada espelho com `diff -rq "<fonte>" "<cópia>"`. Aceite apenas a diferença de `agents/` no Codex.
 - **Limites (parada):** kernel global, `settings.json`, `hooks.json` e skill de terceiro só mudam com aprovação do usuário: sem aprovação -> cópia de trabalho + caminho entregue | com aprovação -> edite o alvo.
 - **Ponteiro:** conteúdo de arquivo de instrução de repositório -> `stevanato-skill-code`.
 

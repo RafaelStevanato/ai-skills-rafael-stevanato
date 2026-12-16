@@ -27,5 +27,5 @@ Tese: opere pelo caminho de menor **custo** que dá **prova** do resultado e par
 ## Mapa de referências (fora do arquivo do modo; leia só quando a condição vale)
 | Arquivo | Leia quando |
 |---|---|
-| `references/governanca.md` | antes de gravar em pasta de skill, kernel, espelho ou instalação, fora de CRIAR e COMPRIMIR (ex.: regenerar cópias), ou antes de mexer em `scripts/` desta skill (teste na linha Gate) |
+| `references/governanca.md` | antes de editar a fonte, kernel, espelho ou instalação e antes de mexer em `scripts/` desta skill (teste na linha Gate) |
 | `references/hooks.md` | o usuário aprova instalar o hook do `doc_gate.py` |

@@ -15,7 +15,7 @@ Leia `references/governanca.md` antes do passo 1: Limites diz se você edita o a
    - caractere proibido -> troque pelo que o kernel manda.
    - invariante ausente -> devolva o literal idêntico; saiu de propósito: tire a linha do inventário e anote o motivo no relato, nunca no doc.
    - Pronto quando o gate sai 0 e cada literal tirado do inventário tem motivo anotado.
-- **Fecho:** relate a 1ª linha do gate, literal, e as linhas antes -> depois de cada arquivo (`wc -l`) | fonte de skill: regenere as cópias e rode a prova do espelho de `references/governanca.md`.
-  - Pronto quando o relato traz `doc_gate: N arquivos | FALHA 0`, o `wc -l` antes -> depois de cada arquivo tocado e, em fonte de skill, a prova do espelho sem saída.
+- **Fecho**. Ao editar a fonte de uma skill, confira a distribuição conforme Fonte e cópias em `references/governanca.md`.
+  - Pronto quando o relato traz `doc_gate: N arquivos | FALHA 0`, as linhas de cada arquivo antes e depois (`wc -l`) e o resultado da conferência aplicável.
 - **Armadilha, largura:** pipe demais troca teto de linhas por linha longa, e o gate não mede largura. Linhas de até 475 caracteres custaram nota de concisão (78) a uma skill da casa que cumpria o teto: por isso o limiar do passo 3 é 300.
 - **Armadilha, literal com caractere proibido** (ensaio: 8 de 93 literais de um molde de origem): depois da troca no destino, o gate acusa `invariante ausente` na linha velha. Faça a mesma troca na linha do inventário e anote.

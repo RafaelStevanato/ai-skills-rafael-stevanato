@@ -1,5 +1,6 @@
 # CRIAR: skill nova ou reescrita, da origem à instalação (leia antes de criar ou reescrever skill)
-Edite só a fonte da skill (`<fonte>`: linha Espelho de `references/governanca.md`); inventário e rascunho ficam fora dela. Leia `references/governanca.md` antes de gravar o 1º arquivo: Camadas diz onde moram regra e dado bruto; Limites diz o que exige aprovação do usuário.
+Leia Fonte e cópias, Camadas e Limites em `references/governanca.md` antes de gravar o primeiro arquivo.
+Edite só a fonte da skill (`<fonte>`). Guarde o inventário e o rascunho fora dela.
 Ramos: skill nova ou reescrita -> passos 1 a 8 | correção vinda de scorecard (Prioritized Actions) -> só o passo que a ação toca, depois os passos 7 e 8.
 1. **Origem e alcance.** Leia por inteiro cada origem (`SKILL.md`, scripts, referências) e tire o inventário de literais delas (passo 1 de `references/comprimir.md`).
    - Dê 1 destino a cada regra: arquivo da skill nova | ponteiro para a skill dona, pelo nome | corte com motivo. Conflito entre origens: funda em 1 regra única e registre a escolha no `NOTICE`.
@@ -26,8 +27,8 @@ Ramos: skill nova ou reescrita -> passos 1 a 8 | correção vinda de scorecard (
 8. **Fecho.** Nesta ordem: gate -> nota -> cópias.
    - Gate: `python3 "S/scripts/doc_gate.py" [--invariantes inventario.txt] <fonte>` até exit 0 (cada `FALHA`: passo 4 de `references/comprimir.md`).
    - Nota: AVALIAR (`references/avaliar.md`), com `--fail-below 80` no `score.py` do passo 8 dele; corrija as Prioritized Actions e reavalie até sair 0.
-   - Cópias: espelho e instalação por `references/governanca.md`.
-   - Pronto quando o relato traz, literais, a 1ª linha do gate com `FALHA 0` e a linha `overall` do `score.py` com 80 ou mais, e a prova do espelho conferiu.
+   - Confira a distribuição conforme Fonte e cópias em `references/governanca.md`.
+   - Pronto quando o relato traz a 1ª linha do gate com `FALHA 0`, a linha `overall` do `score.py` com 80 ou mais e o resultado da conferência aplicável.
 ## Armadilhas
 - `SKILL.md` que resume regra de referência, ou checklist final que repete os passos, é `Duplication`: valeu nota 62 no critério 13 a uma skill da casa.
 - Gatilho que depende de memória que a sessão não guarda ("No 1º uso em cada projeto") é `Weak steering`: o agente não sabe se já rodou (conserto aceito: "antes da 1ª edição de UI da sessão, em cada raiz de projeto").

@@ -1,7 +1,8 @@
 # AVALIAR: scorecard de 1 skill com nota por script (leia antes de avaliar, auditar, dar nota, comparar ou travar skill em CI)
 ## Parâmetros
 - `target`: pasta da skill ou `SKILL.md` a avaliar | padrão: pergunte ao usuário.
-- `output`: caminho do scorecard | padrão: `<nome-da-skill>.EVALUATION.md` na pasta `avaliacoes/` irmã de `<raiz>` (`references/governanca.md`, Espelho) quando ela existe, senão ao lado da pasta da skill.
+- Use `output` como caminho do scorecard. Se o usuário omitir o caminho, grave `<nome-da-skill>.EVALUATION.md` em `docs/avaliacoes/` deste repositório.
+  - Em outros projetos, prefira a pasta `avaliacoes/` irmã da raiz das skills. Se faltar, grave o arquivo ao lado da pasta da skill.
   - Nunca dentro da pasta da skill (motivo: dentro, o scorecard vira doc de instrução acima do teto e segue para espelho e instalação).
 - `compare`: 2ª skill, para comparação lado a lado | padrão: nenhum.
 - **CI (sem supervisão):** aponte `target` para as skills alteradas no PR | trave com `python3 "S/scripts/score.py" --fail-below 60 ...` (`60` = limiar da origem para CI; skill da casa: 80, fecho de `references/criar.md`): exit diferente de 0 reprova o check.
