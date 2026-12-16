@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Self-check do slop_scan. Uso: python3 test_slop_scan.py"""
+import json
 import os
 import subprocess
 import sys
@@ -308,6 +309,12 @@ check([n for _, n, _, _ in scan("a.css", list(enumerate([".btn:hover {", "  tran
 check(eh_ui("src/button-variants.ts") and eh_ui("a.php") and eh_ui("a.mdx") and not eh_ui("logica.ts"), "extensoes e .ts de estilo")
 check(parse("diff --git a/x.tsx b/x.tsx\n--- a/x.tsx\n+++ b/x.tsx\n@@ -3,0 +4,2 @@\n+a\n+++ b\n") == {"x.tsx": [(4, "a"), (5, "++ b")]}, "parse")
 gate = Path(__file__).with_name("slop_scan.py")
+
+
+def hook(p):
+    return run([str(gate), "--hook"], stdin=json.dumps({"tool_input": {"file_path": str(p)}}))
+
+
 with tempfile.TemporaryDirectory() as repo:
     git = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=repo, check=True, capture_output=True)
     git("init", "-q")
@@ -318,7 +325,6 @@ with tempfile.TemporaryDirectory() as repo:
         f.write('export const B = () => <div className="hover:-translate-y-1" />;\n')
     r = run([str(gate)], cwd=repo)
     check(r.returncode == 1 and r.stdout.split("\n")[0] == "slop_scan: 1 arquivos | FALHA 1 | REVISE 0", "modo git", r)
-    hook = lambda p: run([str(gate), "--hook"], stdin='{"tool_input":{"file_path":"%s"}}' % p)
     r = hook(Path(repo, "a.tsx"))
     check(r.returncode == 2 and "controle se move" in r.stderr and not r.stdout, "hook: arquivo rastreado, linha nova ruim", r)
     git("commit", "-qam", "aceita")
@@ -360,12 +366,21 @@ with tempfile.TemporaryDirectory() as pasta:
     for skip in ("coverage", "storybook-static"):
         Path(pasta, skip).mkdir()
         Path(pasta, skip, "i.html").write_text("<style>a{transition:all .2s}</style>\n")
-    Path(pasta, "quebrado.tsx").symlink_to("/nonexistent")
+    link = Path(pasta, "quebrado.tsx")
+    try:
+        link.symlink_to("inexistente")
+    except OSError as erro:
+        if getattr(erro, "winerror", None) != 1314:
+            raise
+        import _winapi
+        with tempfile.TemporaryDirectory(dir=pasta) as alvo:
+            _winapi.CreateJunction(alvo, str(link))
+    check(os.path.lexists(link) and not link.exists(), "link quebrado na pasta de UI")
     r = run([str(gate), pasta])
     check(r.returncode == 1 and r.stdout.split("\n")[0] == "slop_scan: 1 arquivos | FALHA 1 | REVISE 0", "pasta: so UI, sem skip, sem link quebrado", r)
     r = run([str(gate), str(Path(pasta, "c.js"))])
     check(r.returncode == 1, "arquivo .js passado como argumento e lido", r)
-    Path(pasta, "u.tsx").write_text("<p>\u2014 x</p>\n")
+    Path(pasta, "u.tsx").write_text("<p>\u2014 x</p>\n", encoding="utf-8")
     r = run([str(gate), str(Path(pasta, "u.tsx"))], env={"PYTHONUTF8": "0", "LC_ALL": "C", "PYTHONCOERCECLOCALE": "0"})
     check(r.returncode == 1, "leitura em utf-8 sob locale C", r)
 with tempfile.TemporaryDirectory() as vazia:
@@ -375,15 +390,15 @@ with tempfile.TemporaryDirectory() as tmp:
     ruim, bom = Path(tmp, "ruim.tsx"), Path(tmp, "bom.tsx")
     ruim.write_text('<button className="hover:-translate-y-1" />\n')
     bom.write_text('<button className="p-4" />\n')
-    check(run([str(gate), "--hook"], stdin='{"tool_input":{"file_path":"/nao/existe.tsx"}}').returncode == 0, "hook: arquivo inexistente")
+    check(hook(Path(tmp, "ausente.tsx")).returncode == 0, "hook: arquivo inexistente")
     check(run([str(gate), "--hook"], stdin="nao e json").returncode == 0, "hook: json invalido")
-    check(run([str(gate), "--hook"], stdin='{"tool_input":{"file_path":"%s"}}' % Path(tmp, "x.py")).returncode == 0, "hook: nao e UI")
-    check(run([str(gate), "--hook"], stdin='{"tool_input":{"file_path":"%s"}}' % bom).returncode == 0, "hook: arquivo limpo")
-    r = run([str(gate), "--hook"], stdin='{"tool_input":{"file_path":"%s"}}' % ruim)
+    check(hook(Path(tmp, "x.py")).returncode == 0, "hook: nao e UI")
+    check(hook(bom).returncode == 0, "hook: arquivo limpo")
+    r = hook(ruim)
     check(r.returncode == 2 and "FALHA" in r.stderr and not r.stdout, "hook: arquivo fora do git com FALHA", r)
     cva = Path(tmp, "button-variants.ts")
     cva.write_text('export const v = cva("transition-all hover:-translate-y-1");\n')
-    check(run([str(gate), "--hook"], stdin='{"tool_input":{"file_path":"%s"}}' % cva).returncode == 2, "hook: .ts de estilo")
+    check(hook(cva).returncode == 2, "hook: .ts de estilo")
 with tempfile.TemporaryDirectory() as tmp:
     Path(tmp, "p.tsx").write_text("".join("transition: x " + "abc " * 20 + "\n" for _ in range(5000)))
     t0 = time.time()

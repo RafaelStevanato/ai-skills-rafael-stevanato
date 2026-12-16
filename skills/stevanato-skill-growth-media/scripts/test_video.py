@@ -89,7 +89,8 @@ check("'.avif'" in texto["scripts/contact-sheet.py"], "contact-sheet.py ignora .
 if node:  # invariante: pasta com "#" ou "?" vira URL file:// escapada, não fragmento nem query
     r = subprocess.run([node, "-e", "console.log(require('url').pathToFileURL('/a #1 ?q/index.html').href + '?render')"],
                        capture_output=True, text=True, stdin=subprocess.DEVNULL)
-    check(r.stdout.strip() == "file:///a%20%231%20%3Fq/index.html?render", "pathToFileURL escapa # e ?", r.stdout, r.stderr)
+    esperado = Path("/a #1 ?q/index.html").absolute().as_uri() + "?render"
+    check(r.returncode == 0 and r.stdout.strip() == esperado, "pathToFileURL escapa # e ?", r.stdout, r.stderr)
 with tempfile.TemporaryDirectory() as tmp:  # invariante: .avif ilegível vira tile "unreadable" e entra na contagem
     (Path(tmp) / "a").mkdir()
     (Path(tmp) / "a/00.avif").write_bytes(b"nao e imagem")
