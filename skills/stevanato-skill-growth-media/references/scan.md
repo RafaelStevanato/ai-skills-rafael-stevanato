@@ -1,14 +1,18 @@
 # SCAN: auditar domínio no scanner e entregar o relatório (leia no modo SCAN, antes de agir, e para interpretar o status ou o nível de um scan)
 
 ## 1. Domínio
-- O scan envia a URL ao scanner (isitagentready.com), um terceiro: use só domínio que o usuário deu.
-- Pronto quando cada alvo é um domínio que o usuário deu.
+- Envie ao scanner externo `isitagentready.com` apenas URLs públicas dos domínios fornecidos pelo usuário.
+- Remova dados privados do caminho, da consulta e do fragmento antes do envio.
+- Corrija os alvos indicados pela posição se o script recusar o lote com `exit 2` por credenciais, domínio ou porta inválida.
 
 ## 2. Scan
-- Rode `python3 S/scripts/scan.py https://DOMINIO/ --dir PASTA`: o script grava `PASTA/<host>.json` (resposta crua) e `PASTA/<host>.md` (relatório) e imprime `<host>: Level <n> - <levelName> | <caminho do .md>`. Sem `--dir`, o relatório sai no stdout e a resposta crua não fica guardada.
+- Rode `python3 "S/scripts/scan.py" https://DOMINIO/ --dir "PASTA"` para salvar a resposta em `PASTA/<host>.json` e o relatório em `PASTA/<host>.md`.
+- Confira a linha `<host>: Level <n> - <levelName> | <caminho do .md>`. Omita `--dir` para imprimir o relatório sem salvar arquivos.
 - Vários domínios: passe todas as URLs no mesmo comando. O script espera 2 s entre requisições, usa `timeout=90` em cada uma e grava cada resposta ao chegar: nada se perde se o lote parar no meio.
 - Entrega padrão: o relatório do passo 3 | `--agent` (Contrato) só quando o usuário quer o markdown da própria API para passar direto a um LLM.
-- Sessão com o servidor MCP `https://isitagentready.com/mcp` conectado (transporte Streamable HTTP): chame a ferramenta `scan_site` com `{"url": "https://DOMINIO"}`, salve em arquivo só o objeto JSON da resposta do scanner (o que tem `checks` na raiz, fora do envelope `{"content": [...]}` da ferramenta) e rode `python3 S/scripts/scan.py --json ARQUIVO --dir PASTA` (mesmo relatório, sem rede).
+- Se a sessão usar o servidor MCP `https://isitagentready.com/mcp` (Streamable HTTP), chame `scan_site` com `{"url": "https://DOMINIO"}`.
+- Salve só o objeto JSON com `checks` na raiz, fora do envelope `{"content": [...]}` da ferramenta.
+- Rode `python3 "S/scripts/scan.py" --json "ARQUIVO" --dir "PASTA"` para gerar o mesmo relatório sem rede.
 - Armadilha (vista em ensaio): arquivo com o envelope da ferramenta ou com markdown sai com exit 1.
 - Pronto quando o script saiu com exit 0 e existe 1 relatório por alvo (exit 1 apaga o par antigo do alvo que falhou: repita só ele).
 

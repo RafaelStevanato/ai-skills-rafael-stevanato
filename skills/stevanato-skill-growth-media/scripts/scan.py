@@ -116,6 +116,8 @@ def host_de(url):
     """Hostname em minúsculas de uma URL http ou https; None se a URL não serve ou o host não é nome DNS válido."""
     try:
         p = urlsplit(url)
+        if p.username is not None or p.port == 0:
+            return None
         h = p.hostname or ""
         rotulos = h.encode("idna").decode("ascii").split(".")
     except (ValueError, UnicodeError):
@@ -209,8 +211,8 @@ def main(argv):
         habilitadas = [k for k in habilitadas if k in pedidas]
     urls = [u if "://" in u else "https://" + u for u in a.alvos]
     hosts = [host_de(u) for u in urls]
-    if ruins := [u for u, h in zip(a.alvos, hosts) if not h]:
-        p.error("URL inválida (só http ou https, com host DNS válido): " + ", ".join(ruins))
+    if ruins := [str(i) for i, h in enumerate(hosts, 1) if not h]:
+        p.error("Use HTTP ou HTTPS com domínio e porta válidos, sem credenciais. Revise os alvos " + ", ".join(ruins))
     if pasta and len(set(hosts)) < len(hosts):
         p.error("--dir: 2 URLs do mesmo host gravariam o mesmo arquivo")
     for i, (url, host) in enumerate(zip(urls, hosts)):
@@ -242,4 +244,5 @@ def main(argv):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")  # motivo: o relatório leva ícones; locale sem UTF-8 quebraria a escrita
+    sys.stderr.reconfigure(encoding="utf-8", errors="backslashreplace")
     sys.exit(main(sys.argv[1:]))

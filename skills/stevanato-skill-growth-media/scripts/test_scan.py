@@ -169,6 +169,9 @@ with tempfile.TemporaryDirectory() as tmp:
 
     check([chama([u], [])[0] for u in ("https://exa mple.com", "a..b", "-x-.example", "https://x_y.example")] == [2, 2, 2, 2],
           "host que não é nome DNS válido: exit 2 antes da rede")
+    r = roda("scan.py", "a..b", "https://visitante@example.com", "https://example.com:99999")
+    check(r.returncode == 2 and "1, 2, 3" in r.stderr and "visitante" not in r.stderr,
+          "recusa o lote e identifica as URLs inválidas só pela posição")
     rc, out, err, _, _ = chama(["example.com"], [b"<html>Just a moment...</html>"], tmp / "html")
     check(rc == 1 and not any((tmp / "html").glob("*")), "resposta que não é JSON do scanner: exit 1 e nenhum arquivo gravado", err)
     (tmp / "arquivo").write_text("x", encoding="utf-8")
