@@ -14,11 +14,12 @@
 7. **Explicite o sujeito oculto ou o pronome ambíguo** quando há dúvida sobre quem age; sujeito oculto claro fica: explicitar seria redundante.
 
 ## Trocas lexicais (troque só se o substituto não altera a precisão do texto-fonte; "viabilizar", "otimizar", "no âmbito de" e "holístico": troca na tabela de `references/palavras-banidas.md`)
-- **Burocrático -> direto (13 pares):** "implementar" -> fazer / criar / colocar em prática | "operacionalizar" -> fazer funcionar / executar | "priorizar" -> dar prioridade a / fazer primeiro | "protocolar" -> registrar / entregar | "subsidiar" -> dar informações para / apoiar | "deliberar" -> decidir
+- **Burocrático -> direto (13 pares):** "implementar" -> fazer / criar / colocar em prática | "operacionalizar" -> fazer funcionar / executar | "priorizar" -> dar prioridade a / fazer primeiro | "protocolar" -> registrar / entregar | "subsidiar" -> dar informações para / apoiar
+  - "deliberar" -> decidir
   - "aferir" -> medir / verificar | "pleitear" -> pedir | "ensejar" -> causar / dar origem a | "auferir" -> receber / obter | "prospectar" -> buscar / procurar | "dirimir" -> resolver / esclarecer | "perfectibilizar" -> melhorar
 - **Locução -> forma direta (13 pares):** "no que diz respeito a" -> sobre | "no tocante a" -> sobre | "com vistas a" -> para | "a fim de que" -> para que | "em virtude de" -> por causa de / porque | "por intermédio de" -> por meio de / com
   - "com o fito de" -> para | "a nível de" -> em (ou corte) | "via de regra" -> geralmente | "de forma que" -> então / por isso | "tendo em vista que" -> porque / já que | "em consonância com" -> de acordo com | "face ao exposto" -> por isso
-- **Adjetivo inflado -> preciso (7 pares):** "exponencial" (figurativo) -> grande / rápido / [número real] | "robusto" (figurativo) -> completo / forte / confiável | "disruptivo" -> novo / que muda tudo
+- **Adjetivo inflado -> preciso (7 pares):** "exponencial" (figurativo) -> grande / rápido / [número real] | "robusto" (figurativo) -> completo / forte / confiável | "disruptivo" -> descreva a mudança informada
   - "inovador" (vazio) -> [descrever a novidade] | "paradigmático" -> que muda o padrão / importante | "multifacetado" -> com vários aspectos | "emblemático" -> representativo / simbólico
 - **Não troque (4):** termo técnico do domínio do leitor ("API", "endpoint", "deploy", "churn": fica em texto para desenvolvedores) | termo jurídico em peça jurídica ("litisconsórcio", "agravo": fica no perfil Jurídico) | termo médico em texto para profissional de saúde ("dispneia", "hemodinâmica")
   - nome próprio e sigla estabelecida ("INSS", "FGTS", "SUS"): mantenha e, para público leigo, explique na 1ª ocorrência.
@@ -27,9 +28,10 @@
 - **Conferência:** `python3 "S/scripts/cadencia.py" --max 25 ARQUIVO` imprime o ASL e lista cada frase acima de 25 palavras (R5); TTR e os 6 indicadores ficam sem número quando não há ferramenta (`## Indicadores` de `references/entrega.md`).
 - **ASL** (palavras por frase) por nível de simplificação: Original ~20 (letramento pleno) | Natural ~16 (letramento básico) | Strong ~13 (letramento rudimentar).
 - **Meta do perfil:** ASL de 13 a 18 palavras, conforme o domínio: governo ou saúde para público geral <= 15 | documentação técnica para não-especialista <= 18 | FAQ ou onboarding <= 13.
-- **Comprimento da frase:** curta: até 11 palavras | média: 11 a 12 | longa: 12 a 15 | muito longa: acima de 15. Meta: maioria das frases entre curtas e longas; minimize as muito longas (> 15 palavras); divida a que passa de 25.
+- Revise primeiro as frases acima de 15 palavras. Divida as que passam de 25 sem separar condição, ressalva ou referência de seu termo.
 - **TTR** (diversidade lexical): Original 0.19 | Natural 0.17 | Strong 0.16. TTR mais baixo = mais repetição de palavras, desejável na simplificação: não force sinônimo para a mesma coisa.
-- **6 indicadores de complexidade** (texto complexo x texto simples): orações por sentença > 2.3 x <= 1.5 | palavras antes do verbo principal > 1.5 x <= 1.0 | proporção de orações não-SVO > 0.33 x <= 0.15 | de orações relativas > 0.13 x <= 0.05 | de orações subordinadas > 0.44 x <= 0.20 | de voz passiva: alta x baixa.
+- **6 indicadores de complexidade** (texto complexo x texto simples): orações por sentença > 2.3 x <= 1.5 | palavras antes do verbo principal > 1.5 x <= 1.0 | proporção de orações não-SVO > 0.33 x <= 0.15 | de orações relativas > 0.13 x <= 0.05 | de orações subordinadas > 0.44 x <= 0.20
+  - de voz passiva: alta x baixa.
 
 ## Regras R1 a R15 (prioridade 1: sempre | 2: quando possível | 3: conforme o gênero)
 | ID | Prioridade | Regra |
@@ -46,10 +48,9 @@
 | R10 | 2 | lista para 3 ou mais itens: frase que enumera 3 ou mais elementos vira lista com marcadores |
 | R11 | 2 | sujeito explícito quando o sujeito oculto pode causar ambiguidade (operação 7) |
 | R12 | 2 | sem oração intercalada longa: aposto com mais de 5 palavras vira frase nova (operação 5) |
-| R13 | 3 | sem estrangeirismo fora do domínio: mantenha o termo consagrado no domínio do leitor; remova o que o público-alvo não conhece |
+| R13 | 3 | retire anglicismos supérfluos e explique o termo de domínio ao leitor leigo no primeiro uso |
 | R14 | 3 | repetição deliberada: repita o substantivo, não o pronome, quando o referente está distante (> 2 frases) |
 | R15 | 3 | estrutura visual: subtítulo, tabela e destaque organizam informação densa; nunca converta toda prosa em bullets |
-- R13: o público define o estrangeirismo desconhecido; para leigo, o termo consagrado fica, explicado na 1ª ocorrência (PT11 em `references/padroes-ptbr.md`).
 - **Nunca** (além de **sem infantilização**, na `## Trava factual` do `SKILL.md`): remova terminologia de domínio (explique, não substitua) | acrescente exemplo fictício para "ajudar" (use só os do texto-fonte).
 - **Armadilha:** explicar para leigo puxa exemplo e instrução que o texto-fonte não traz ("documento de identificação com foto" virou "RG ou CNH"; "anti-inflamatórios não esteroidais" ganhou "como ibuprofeno" e "Tome com alimento"). Explique o termo; nunca o complete.
 
@@ -78,4 +79,5 @@ Mantida forma complexa para preservar [precisão / modalidade / causalidade / ex
 | exemplos | só os do texto-fonte | incentivados, nunca inventados | não cabem |
 | repetição | R14 | permitida em reforço | evitada (concisão) |
 | estrutura visual | R15 | pergunta -> explicação -> exemplo | lide + pirâmide invertida |
-- Pronto quando, na candidata: cada regra de R1 a R15 que cabe no texto está aplicada | nenhuma informação foi removida nem acrescentada | modalidade igual ("pode" não virou "vai", "talvez" não sumiu) | citação direta intacta | dado numérico completo e no contexto correto | todo conflito tem o molde no relatório.
+- Pronto quando, na candidata: cada regra de R1 a R15 que cabe no texto está aplicada | nenhuma informação foi removida nem acrescentada | modalidade igual ("pode" não virou "vai", "talvez" não sumiu) | citação direta intacta | dado numérico completo e no contexto correto
+- todo conflito tem o molde no relatório.

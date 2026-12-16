@@ -1,15 +1,17 @@
-# Diagnóstico: 26 sinais com peso e ação, guarda de falso positivo e marcas humanas (leia nos passos 4 e 8 da REESCRITA; em criação, quando o rascunho ainda acusa sinal depois da revisão)
+# Diagnóstico (leia nos passos 4 e 8 da REESCRITA ou se ainda houver sinal na criação)
 ## Sinais
-Percorra as 26 linhas contra o texto e marque ✓ (achado) ou ✗ (ausente). Cada linha achada conta 1 sinal, seja qual for o número de repetições. Material: `## Trava factual` do `SKILL.md`.
+Marque ✓ em cada sinal encontrado e ✗ nos ausentes. Conte cada linha uma vez, mesmo se o sinal se repetir. Em texto curto, registre só os achados. Avalie a função antes de mexer na frase.
 | Categoria | Sinal | Peso (1 a 3) | Ação |
 |---|---|---|---|
+| Isca | Ordem de lembrar, anúncio de retorno ou revelação adiada, inclusive entre cortes | 2 | Apresente a pista em uso e retome pelo que muda |
+| Isca | Suposição sobre atenção, conhecimento ou reação do público, apelo à exclusividade ou ao engajamento | 2 | Retire o apelo. Proteja a afirmação que tem valor próprio |
 | Conteúdo | Atribuição vaga ("estudos mostram", "especialistas dizem") | 3 | Preserve a atribuição; especifique só se a fonte citada já está no material; senão, nomeie a lacuna no relatório |
 | Conteúdo | Ênfase inflada sem base ("revolucionário", "sem precedentes") | 3 | Preserve a força e a autoria da avaliação; sugira a redução no relatório e só altere com autorização |
 | Conteúdo | Dado possivelmente fabricado ou impreciso | 3 | Preserve no texto e marque para verificação; corrija só com fonte fornecida ou autorização do usuário |
 | Conteúdo | Fonte específica cuja existência não se confirma (autor, ano, DOI, link, número de página) | 3 | Não corrija nem troque a referência: marque para verificação e avise que a afirmação que depende só dela sai se a fonte citada não se confirmar |
 | Linguagem | Vocabulário genérico ("impacto", "contexto", "cenário") | 3 | Troque por termo preciso que o material já sustenta |
 | Linguagem | Perífrase rebuscada para evitar "ser", "ter" ou "estar" | 2 | Restaure o verbo simples quando natural ao registro |
-| Linguagem | Paralelismo perfeito em 3 ou mais itens | 2 | Quebre a simetria |
+| Linguagem | Paralelismo mecânico em 3 ou mais itens | 2 | Desfaça a simetria que acrescenta enchimento. Preserve itens reais e comparáveis |
 | Tom | Ressalva excessiva ("pode ser que talvez", "parece que") | 2 | Corte a redundância sem aumentar a certeza |
 | Tom | Autorreferência de IA ("como modelo de linguagem...") | 3 | Remova o aviso padrão sem criar opinião |
 | Tom | Inflação de gravidade ("questão crucial para a humanidade") | 2 | Reduza a escala sem criar comparação nova |
@@ -26,18 +28,20 @@ Percorra as 26 linhas contra o texto e marque ✓ (achado) ou ✗ (ausente). Cad
 | Estilo | Markdown não solicitado (títulos e listas automáticas em prosa) | 2 | Remova quando não serve ao gênero |
 | PT-BR | Oficialês ("cumpre salientar", "no âmbito de") | 2 | Troque por construção direta |
 | PT-BR | Gerundismo ("vamos estar analisando") | 2 | Converta para forma verbal direta |
-| PT-BR | ENEM-ismo (frase de efeito genérica no final) | 2 | Troque por reflexão específica |
+| PT-BR | ENEM-ismo (introdução ampla ou moral genérica) | 2 | Comece ou termine pelo argumento que a fonte sustenta |
 | Estrangeirismos | Tradução forçada de termo de tecnologia | 2 | Restaure o termo consagrado no domínio |
 | Estrangeirismos | Anglicismo artificial fora de contexto técnico | 1 | Remova |
-- Catálogo de cada categoria com ✓: Conteúdo -> `references/padroes-conteudo.md` | Tom -> `references/padroes-tom.md` | Linguagem -> `references/padroes-linguagem.md` | PT-BR e Estrangeirismos -> `references/padroes-ptbr.md` | Composição -> `references/padroes-composicao.md` | Estilo -> `references/padroes-estilo.md`.
+- Para cada ✓, consulte a referência em `references/` pelo nome da categoria.
+  - Isca -> `references/cliches.md` | Conteúdo -> `references/padroes-conteudo.md` | Tom -> `references/padroes-tom.md` | Linguagem -> `references/padroes-linguagem.md`
+  - PT-BR e Estrangeirismos -> `references/padroes-ptbr.md` | Composição -> `references/padroes-composicao.md` | Estilo -> `references/padroes-estilo.md`
 - Antes de marcar as 2 linhas de Estrangeirismos, confira o termo em `## Estrangeirismos preservados` de `references/escrita-limpa.md`.
 - Perfil Jurídico: o oficialês pode ser deliberado. Marque repetição mecânica e falta de função, nunca a mera presença da expressão.
 - Em criação o texto diagnosticado é o seu rascunho: corrija nele o que a linha acusa; "preserve" protege só o que veio do material.
 - Métricas (TTR, entropia, `-mente`, `-ando/-endo/-indo`): condição e método em `## Indicadores` de `references/entrega.md`.
 ## Guarda de falso positivo
-- Rode antes da verificação final: percorra os sinais com ✓, desmarque os que esta seção explica e registre cada decisão no relatório.
-- Padrão isolado nunca prova origem artificial: o sinal está no acúmulo.
-- Na dúvida, procure vários padrões no mesmo parágrafo: 1 travessão sozinho não é nada.
+- Desmarque o que tiver função comprovada no trecho. Justifique a decisão no relatório quando houver.
+- Use o acúmulo para priorizar a revisão. Uma isca vazia já pede corte sozinha. Nenhuma contagem identifica quem escreveu.
+- Antes de cortar uma isca, consulte `## Quando preservar` de `references/cliches.md`. Proteja o conteúdo, mesmo quando a forma precise mudar.
 
 | Não é sinal | Por quê |
 |---|---|
@@ -57,9 +61,8 @@ Percorra as 26 linhas contra o texto e marque ✓ (achado) ou ✗ (ausente). Cad
 | Ausência de citação | boa parte do texto publicado não cita fonte: falta de citação não prova nada |
 | Formatação complexa e correta | editor visual e template produzem saída limpa sem IA nenhuma |
 | Expressão de alerta em segunda mão | não reescreva expressão dentro de citação, título, nome próprio ou exemplo em que ela é discutida, não usada |
-| Texto anterior a 30/11/2022 | lançamento público do ChatGPT: o que é mais antigo quase nunca é de IA |
-- Perfil Assertivo, Enxuto ou Resumo ativo: antes de marcar sinal de forma (negrito, seta, frase curta, emoji, lista longa), leia `## Limites por perfil` de `references/escrita-limpa.md`: a notação do perfil não é sinal. Parágrafo de 1 linha no Assertivo: linha Preserve de `## Assertivo` em `references/perfis-consumo.md`.
-- **Detectores automáticos:** nunca use o resultado de ferramenta de detecção como prova nem como critério do que reescrever: elas erram muito e erram torto, e penalizam mais quem é neurodivergente e quem não é falante nativo.
+- Confira a notação de Assertivo, Enxuto e Resumo em `## Limites por perfil` de `references/escrita-limpa.md`. Preserve o parágrafo funcional de 1 linha no Assertivo conforme `references/perfis-consumo.md`.
+- **Detectores automáticos**. Não use a classificação como prova de autoria nem como critério de edição.
 ## Marcas humanas
 Preserve estas marcas de voz e nunca as "conserte" por padronização. Exceção: a marca atrapalha o sentido.
 | Marca | Como reconhecer |
@@ -70,8 +73,7 @@ Preserve estas marcas de voz e nunca as "conserte" por padronização. Exceção
 | Sentimento misto e tensão sem resolução | "No geral é bom, mas me incomoda, e não sei explicar direito por quê" |
 | Gíria e referência datada | meme e piada interna presos a um ano e a um grupo |
 | Aparte, parêntese e autocorreção | "(Fico querendo escrever 'quase' aqui, mas foi certeza mesmo.)" |
-| Variação no tamanho das frases | alternância entre curto e longo; texto de IA tende a um comprimento médio constante |
+| Variação no tamanho das frases | mudança de ritmo ligada a urgência, pausa ou reflexão |
 | Escolha consciente em 1ª pessoa | o corte ou a palavra que o autor sabe justificar |
-- **O próprio texto como amostra:** texto que já traz marca forte de autoria (regionalismo, opinião assumida, 1ª pessoa, humor, autocorreção, detalhe concreto que só quem viveu conhece) é escrita de alguém que pede revisão, nunca saída de chatbot: use-o como a amostra do autor.
-- Nesse caso o sinal de travessão e o de abertura teatral deixam de valer como regra: aponte no relatório o que achar e deixe a escolha com o autor.
-- Pronto quando cada linha de `## Sinais` tem ✓ ou ✗ e cada sinal desmarcado pela guarda tem motivo no relatório.
+- Use o texto como amostra quando regionalismo, opinião, humor ou detalhe pessoal orientarem a voz. Uma abertura teatral deliberada e o travessão autoral entram no relatório para decisão de quem assina.
+- Pronto quando cada sinal aplicável tem decisão e cada marca de voz retirada prejudicava o sentido ou tinha corte pedido.

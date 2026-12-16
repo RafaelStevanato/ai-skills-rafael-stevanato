@@ -18,7 +18,8 @@
 
 ## Enxuto
 - **Quando:** o leitor está no meio de uma tarefa e precisa da resposta sem atrito: coding/debugging | instrução de terminal, comando e troubleshooting | pedido de "curto", "só o necessário" ou resposta com monossílabos.
-- **Traços:** informação máxima, zero conforto: fato, não conversa | resposta completa na linha 1, em 1 sentença | sem calor, ressalva nem transição | imperativo quando cabe: "Use", "Rode", "Corte" | 1 ponto por linha quando 1 linha basta | número exato, nunca arredondado | risco ou incerteza em linha própria, direta.
+- **Traços:** informação máxima, zero conforto: fato, não conversa | resposta completa na linha 1, em 1 sentença | sem calor, ressalva nem transição | imperativo quando cabe: "Use", "Rode", "Corte" | 1 ponto por linha quando 1 linha basta | número exato, nunca arredondado
+  - risco ou incerteza em linha própria, direta.
 - **Trava no perfil:** curto não elimina aviso.
 - **Sinal de IA:** explicação não pedida ("Isso funciona porque...") | parágrafo onde cabe 1 linha | narração da própria ação, despedida, ressalva genérica sem risco concreto, dramatização de erro e idiomatismo (tabela Corte sempre).
 - **Preserve (não é sinal):** imperativo seco: é o registro, não grosseria | ausência de "por favor" e "obrigado" em contexto técnico | comando sem explicação, quando ela não foi pedida.
@@ -26,23 +27,26 @@
 ## Resumo
 - **Quando:** standup, status update e notas de reunião | relatório de progresso e sprint review | o leitor pergunta "como está X?" | pedido de "resumo de status", "update rápido" ou "onde estamos".
 - Escreva quadro de status para escanear, não parágrafo para ler: o que mudou, o que está travado, o que precisa de decisão. Otimize a legibilidade, não a brevidade.
-- **Molde:** ao redigir, copie a estrutura de `assets/perfil-resumo.md`. 4 regras: o TL;DR, em 1 linha com resultado e bloqueio principal, se sustenta sozinho | 1 item por linha, com o assunto em negrito e 1 emoji de estado | o bloqueio vai sempre em linha própria, com 🔴 | "Sua vez" traz opções numeradas, para o leitor escolher pelo número.
-- **Traços:** linhas curtas, 1 ideia cada; nunca parede de texto | feche com ação clara ou escolha única | prazo em unidade concreta quando o material traz: "3 dias úteis", "até 4ª", "~2 semanas".
-- **Trava no perfil:** nunca invente status: quadro inventado é pior que quadro incompleto | estado desconhecido -> marque ❔ e diga o que resolveria | prazo ausente nunca vira estimativa (prazo inventado é status inventado): sem prazo no material, marque o item ❔.
+- Use `assets/perfil-resumo.md`. Escreva 1 linha de TL;DR com resultado e bloqueio principal, se houver. Dê 1 linha e 1 emoji de estado a cada item.
+- Se houver bloqueio, use linha própria com 🔴. Inclua "Sua vez" só com decisão para o leitor. Numere as opções reais.
+- **Traços:** linhas curtas, 1 ideia cada; nunca parede de texto | feche com ação clara ou escolha única quando couber | prazo em unidade concreta quando o material traz: "3 dias úteis", "até 4ª", "~2 semanas".
+- **Trava no perfil:** nunca invente status: quadro inventado é pior que quadro incompleto | estado desconhecido -> marque ❔ e diga o que resolveria | prazo ausente nunca vira estimativa. Se o status é conhecido e falta prazo, preserve o status e omita a data.
 - **Sinal de IA:** item de status que não estava no material | parágrafo corrido onde cabia o quadro | emoji decorativo (🚀💡🎯) sem função de estado | "Conforme alinhado" ou "dando seguimento" como enchimento.
 - **Preserve (não é sinal):** repetição em "Sua vez" de item que já apareceu no status: a redundância é de propósito (ver -> decidir) | estrutura de quadro mesmo quando o canal de origem era texto corrido.
 
 ## Regras comuns (valem para os 3 perfis; nunca para perfil autoral)
-- **4 restrições do leitor:** o que não está na tela foi esquecido: nunca escreva "tendo em vista o que foi dito acima" | entender não é executar: texto que explica bem e não diz o que fazer falhou | começar é o passo caro: faça da 1ª ação algo pequeno e óbvio | prazo vago não registra: "em breve" e "algumas semanas" chegam iguais.
+- Nomeie o referente no lugar de "tendo em vista o que foi dito acima". Se houver ação, abra pelo passo que o leitor pode executar. Preserve prazos vagos como "em breve" e "algumas semanas" sem inventar datas.
 - Dúvida sobre uma escolha de forma -> decida pelo que reduz o custo de agir.
 - **Escape:** o usuário pede profundidade ("explica de verdade", "por quê", "detalha") -> desligue a compressão e entregue o contexto inteiro, sem preâmbulo nem fecho cortês, com o corpo do tamanho que o assunto exige.
-- Seguem valendo (leia o padrão quando o sinal aparece): CP5 Conclusão sinalizada e CP2 Metáfora morta, em `references/padroes-composicao.md` | TO2, autorreferência ("Como assistente de IA..."), em `references/padroes-tom.md` | LI1, vocabulário genérico ("impacto", "contexto", "solução" sem especificidade), em `references/padroes-linguagem.md`.
+- Seguem valendo (leia o padrão quando o sinal aparece): CP5 Conclusão sinalizada e CP2 Metáfora morta, em `references/padroes-composicao.md` | TO2, autorreferência ("Como assistente de IA..."), em `references/padroes-tom.md`
+- LI1, vocabulário genérico ("impacto", "contexto", "solução" sem especificidade), em `references/padroes-linguagem.md`.
 - Ressalva vazia ("É importante considerar" sem dizer o quê) também segue valendo: TO4 em `references/padroes-tom.md` e PT5 em `references/padroes-ptbr.md`.
 
 ## Corte e reposição
 - **Regra mestre:** se omitir o trecho faz o leitor agir errado, mantenha o trecho, mesmo que quebre a brevidade | trecho protegido pela trava factual x brevidade -> a brevidade cede.
-- **Compressão:** comprima a forma, nunca o conteúdo: N proposições no texto-fonte -> as mesmas N na candidata, em menos palavras (menos proposições = corte, não compressão) | corte moldura, transição e enchimento | comprima ou corte elaboração e exemplo | preserve toda proposição, toda relação causal e os 6 itens de Nunca corte.
-- **Nunca corte (6):** aviso (integral: a omissão pode causar erro do leitor) | número exato ("~30s" não é "alguns segundos") | condição de escopo (completa: "Apenas para workspaces < 14 dias" não vira "para workspaces") | modalidade ("Pode causar" não vira "causa") | fonte citada ou atribuição (quem disse ou de onde veio) | exceção mencionada (a restrição faz parte do fato).
+- Corte moldura, transição e enchimento. Confira cada proposição do texto-fonte na candidata. Preserve relações causais, o que o exemplo demonstra e os 6 itens de Nunca corte.
+- **Nunca corte (6):** aviso (integral: a omissão pode causar erro do leitor) | número exato ("~30s" não é "alguns segundos") | condição de escopo (completa: "Apenas para workspaces < 14 dias" não vira "para workspaces") | modalidade ("Pode causar" não vira "causa")
+  - fonte citada ou atribuição (quem disse ou de onde veio) | exceção mencionada (a restrição faz parte do fato).
 
 | Corte sempre (10) | Exemplo | Motivo |
 |---|---|---|
@@ -60,11 +64,12 @@
 | Reposicione, nunca corte (4) | Faça |
 |---|---|
 | 2 ou mais ações executáveis em prosa corrida (sinal de IA nestes perfis) | lista numerada, 1 ação por item, sem "e então" 2 vezes no mesmo item |
-| algo em aberto ao final | a última linha nomeia 1 ação concreta que o leitor faz agora; nunca recapitulação: recapitular é ruído, apontar o próximo passo é a entrega |
+| algo em aberto ao final | nomeie a ação que cabe ao leitor, se houver. Sem ação autorizada, termine na pendência ou na decisão conhecida |
 | nada em aberto ao final | o texto termina na última informação, sem fecho |
 | 2º assunto no meio do 1º | termine o 1º; depois o 2º em bloco próprio ou em pergunta ao final; nunca em parêntese, "vale mencionar" ou digressão: a regra é de posição, não de corte |
 - **Negrito** = hierarquia de escaneabilidade: quem lê só o negrito entende a resposta completa, a decisão principal e todo aviso. Teste: tirar o negrito não atrapalha a compreensão rápida -> ele é decorativo: remova (regra geral: ES5 em `references/padroes-estilo.md`).
-  - Funcional: abertura de item (`**Use PostgreSQL.** App social é...`) | termo-chave de decisão (`...correto para **~90% de apps**`) | número crítico (`Timeout de **30s**`) | aviso (`**Armadilha comum:**`). Decorativo: substantivo comum (`A **plataforma** oferece **integração**...`) | toda palavra importante (`**PostgreSQL** é **bom** para **apps**`).
+  - Funcional: abertura de item (`**Use PostgreSQL.** App social é...`) | termo-chave de decisão (`...correto para **~90% de apps**`) | número crítico (`Timeout de **30s**`) | aviso (`**Armadilha comum:**`). Decorativo: substantivo comum (`A **plataforma** oferece **integração**...`)
+  - toda palavra importante (`**PostgreSQL** é **bom** para **apps**`).
 - **Marcadores:** `→` só para resultado, consequência ou próximo passo (`→ Resultado: deploy bem-sucedido`) | `-` para lista comum, sem hierarquia (`- Item 1`) | `*` com negrito para ênfase em lista (`* **Ponto crítico:** descrição`) | nunca misture `→` e `-` no mesmo bloco.
 - **Emojis de estado** (só no Resumo; notação funcional: cada um indica 1 status): ✅ feito | 🟡 em andamento | ⬜ não iniciado | ❔ desconhecido | 🔴 bloqueio ou risco. Emoji decorativo (🚀💡🎯✨): em nenhum perfil (ES8 em `references/padroes-estilo.md`).
 
@@ -79,4 +84,4 @@
 | F | Reposição aplicada: passo a passo numerado, fecho em ação (não recapitulação), assunto secundário fora do meio? |
 - Pronto quando cada linha tem ✓ ou N/A e cada regra da seção do perfil ativo vale na candidata.
 - **Armadilha (fato novo):** candidata comprimida tende a ganhar o que fecha a resposta e não está no texto-fonte: instrução ("reinicie o server"), número ("~90%"), prazo ("janela de ~5 dias"), opção de "Sua vez" que ninguém propôs. Confira cada um contra o texto-fonte.
-- **Armadilha (certeza):** a 1ª frase assertiva tende a decidir pelo autor: "a escolha depende das suas necessidades" virou "Use PostgreSQL."; "parece estar relacionado" virou "Falta". Sem posição no texto-fonte, a 1ª frase entrega a condição com a modalidade do texto-fonte (linha D), nunca uma ordem.
+- **Armadilha observada**. "a escolha depende das suas necessidades" virou "Use PostgreSQL." e "parece estar relacionado" virou "Falta". Se a fonte não toma posição, abra pela condição e preserve a modalidade (linha D).

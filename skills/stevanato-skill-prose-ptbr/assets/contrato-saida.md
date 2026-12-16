@@ -25,7 +25,7 @@ relatorio: {}
 | `melhor_resultado` | `false` | melhor número abaixo do limiar | melhor candidata segura |
 | `reprovada_trava_factual` | `false` | `null` | `texto_fonte` |
 | `entrada_invalida` | `false` | `null` | entrada sem reescrita |
-- `entrada_invalida`: a triagem barrou o texto recebido (passo 1 de `references/reescrita.md`).
+- `entrada_invalida` cobre recusa na triagem de `references/reescrita.md` e ausência de conteúdo após retirar uma isca (item 13 de `references/entrega.md`). Explique a lacuna em `relatorio`.
 ## Ciclo externo
 - 1ª chamada: use o texto recebido como `texto_fonte` e como `texto_atual`.
 - Chamadas seguintes: mantenha `texto_fonte` inalterado e realimente só o campo `texto` como `texto_atual`:

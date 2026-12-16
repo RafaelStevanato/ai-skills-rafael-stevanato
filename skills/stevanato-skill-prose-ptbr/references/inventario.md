@@ -8,7 +8,7 @@ Registre 1 linha por proposição do material (texto-fonte, nota, transcrição,
 | Força | fato, opinião, possibilidade, estimativa, proposta, obrigação ou promessa |
 | Tempo e escopo | estado temporal, prazo, público, condição, exceção e aviso |
 | Proveniência | trecho do texto-fonte, nota, transcrição ou resposta do usuário |
-- Registre também: chamada para ação | agradecimento | pedido de desculpas.
+- Registre o que o autor pede, agradece ou promete. Preserve pedidos de desculpas e chamadas para ação que fazem parte da intenção. Separe os pedidos de atenção sem outra função por `references/cliches.md`.
 - A lista orienta a escrita; nunca substitui a comparação com o material completo.
 - O material fica imutável: adição aprovada (resposta ou correção do usuário) entra em registro separado, com proveniência.
 ## Notas e transcrições

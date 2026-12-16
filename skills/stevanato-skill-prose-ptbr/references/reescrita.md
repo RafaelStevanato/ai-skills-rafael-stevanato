@@ -1,17 +1,19 @@
 # Modo REESCRITA: procedimento para reescrever, humanizar, simplificar ou auditar um texto-fonte (leia quando o Modo é REESCRITA)
-- O alvo é texto melhor, não resultado de detector: nunca tente enganar detector, nunca garanta que uma ferramenta de detecção vai classificar o resultado como humano e nunca prometa resultado em benchmark (nenhuma avaliação publicada comprova o desempenho em PT-BR).
+- Revise o texto pelo efeito da frase, sem inferir autoria, tentar enganar detector ou prometer resultado em benchmark.
 - Leia antes do passo 5: `references/palavras-banidas.md` (item que frase gerada nunca usa) e, fora de texto curto (`## Roteador` do `SKILL.md`), `references/escrita-limpa.md` (limites de toda frase reescrita).
 ## Regimes
 - `modo_completo` (padrão): pedido comum de humanização -> texto final + resumo das mudanças (padrões corrigidos e ressalvas).
 - `modo_direto`: fluxo automatizado ou pedido de rapidez -> texto final + relatório sintético com o estado final.
 - `modo_revisão`: auditoria de texto produzido por outro agente -> texto final + diagnóstico + relatório detalhado, com ressalvas.
-- Nos 3, em conversa: o texto primeiro, o relatório depois; nota e indicadores só nas condições de `## Nota` e `## Indicadores` de `references/entrega.md`.
+- Respeite o formato pedido. Pedido de só texto dispensa relatório. Em auditoria sem reescrita, entregue achados, motivo e correção sugerida sem alterar o original.
+- Em conversa, separe o relatório do texto e mostre o texto primeiro. Nota e indicadores seguem `references/entrega.md`.
 - O regime define só o nível do relatório e o teto de tentativas (números no `## Roteador` do `SKILL.md`); nunca altera o que `## Trava factual` do `SKILL.md` protege.
 - Fixe o regime na triagem: o que o usuário escolheu, senão o que o pedido indica (linhas acima), senão `modo_completo`; o passo 4 só escala para `modo_revisão` quando não houve escolha e há 5 ou mais sinais de peso 3.
 - Texto-fonte com mais de 500 palavras: trabalhe por blocos semânticos e faça 1 verificação global depois de recompor o texto.
 ## 1. Triagem
 - Confirme que há texto-fonte: texto, notas ou transcrição a reescrever. Sem ele o Modo não é REESCRITA: volte ao `## Roteador` do `SKILL.md`.
-- **Fora de escopo** (não reescreva): bula, procedimento médico, manual de aviação e outro texto de segurança crítica | texto normativo (contrato, lei ou cláusula que é a própria referência; o perfil Jurídico só serve a comentário, resumo e peça autoral) | tradução literal bilíngue e conteúdo avaliado por correspondência exata. Explique o risco; revisão superficial só se segura e autorizada pelo usuário.
+- Recuse reescrita de bula, procedimento médico, manual de aviação, texto de segurança crítica, tradução literal bilíngue e conteúdo avaliado por correspondência exata.
+- Preserve norma, contrato, lei ou cláusula que seja a própria referência. Reserve o perfil Jurídico para comentário, resumo e peça autoral. Explique o risco e limite a revisão superficial ao que for seguro e autorizado.
 - Texto técnico: marque antes de tudo os trechos que entram literais (lista do passo 1 de `references/tecnico.md`).
 - Pronto quando há texto-fonte, a tarefa está no escopo, cada trecho protegido está marcado e o regime está fixado.
 ## 2. Inventário e perguntas
@@ -23,12 +25,13 @@
 - Perfil com arquivo próprio -> leia-o antes do passo 5: Português simplificado (pedido de "simplificar" ou "linguagem simples") -> `references/portugues-simplificado.md` | Assertivo, Enxuto ou Resumo -> `references/perfis-consumo.md`.
 - Pronto quando 1 perfil de voz (ou a voz neutra) está fixado e o arquivo próprio dele, se existe, foi lido.
 ## 4. Diagnóstico
-- Percorra `## Sinais` de `references/diagnostico.md` contra o texto-fonte.
-- Conte os sinais de peso 3 e aplique a regra de `## Regimes`.
-- Texto curto (`## Roteador` do `SKILL.md`): diagnostique só por acúmulo: marque os sinais que você acha, sem percorrer as 26 linhas, e conte esses.
-- Pronto quando as 26 linhas estão marcadas (texto curto: os sinais achados, contados) e a escala para `modo_revisão` foi conferida.
+- Leia `references/cliches.md` e marque a isca mesmo isolada. Diferencie o pedido de atenção de uma afirmação sobre quem viu, sabia ou fez algo.
+- Aplique `## Sinais` de `references/diagnostico.md` pelo tamanho do texto.
+- Julgue cada sinal pela guarda de falso positivo antes de contar. Preserve a redação que já funciona.
+- Pronto quando cada sinal tem trecho, função e destino e a contagem de peso 3 definiu se cabe escalar o regime. Se só houver isca sem conteúdo, siga o item 13 de `references/entrega.md`.
 ## 5. Remoção
-- Para cada categoria com ✓, leia o catálogo que `## Sinais` de `references/diagnostico.md` aponta e aplique o conserto do padrão. Nunca leia todos os catálogos de antemão.
+- Leia só o catálogo indicado para cada categoria com ✓. Em auditoria sem edição, registre a ação recomendada e encerre com os achados.
+- Corte a isca na menor unidade possível. Releia as duas frases vizinhas. Se o corte deixou uma pergunta sem resposta ou uma resposta sem pergunta, refaça a ligação com o material.
 - Abra outro catálogo só com sinal novo, dúvida de classificação ou sobreposição entre categorias.
 - `modo_revisão`: leia sempre `references/padroes-linguagem.md` e `references/padroes-ptbr.md`.
 - Catálogo nunca vence a trava factual: descarte o conserto ou a troca que exige informação ausente do texto-fonte.
@@ -37,8 +40,8 @@
 - Restaure precisão e ritmo onde o texto os perdeu:
   - Metáfora morta -> corte ou recupere imagem já presente no texto-fonte: "Ponto de inflexão" -> a mudança concreta que o texto-fonte já informa.
   - Termo genérico -> recupere o vocabulário de domínio disponível: "Impacto positivo" -> "queda no churn", só se o texto-fonte diz que o churn caiu.
-  - Molde previsível -> reorganize o fluxo: exemplo -> contexto -> tese, sem mudar a relação entre eles.
-  - Abstração excessiva -> concretize só com informação disponível: "Muitas pessoas sofrem" -> "Muita gente passa por isso".
+  - Molde previsível -> comece pelo trecho que já traz o conflito, o resultado ou o pedido, se a ordem preservar a ênfase e o momento da descoberta.
+  - Abstração excessiva -> recupere o que a fonte especifica. Se ela só diz "Muitas pessoas sofrem", preserve o alcance e a intensidade. Não invente uma vítima.
   - Ritmo monótono -> cadência de `## Marcas banidas` do `SKILL.md`.
 - Concretude que o texto-fonte não traz -> mantenha a formulação honesta e anote no relatório: `⚠️ Falta um dado ou exemplo real para tornar este trecho mais concreto.`
 - Pronto quando cada troca deste passo aponta o trecho do texto-fonte que a sustenta ou virou a anotação acima.
@@ -48,7 +51,7 @@
 - Pronto quando nenhum recurso de voz da candidata está fora do que o perfil permite.
 ## 8. Guarda
 - Rode `## Guarda de falso positivo` e `## Marcas humanas` de `references/diagnostico.md` sobre os sinais com ✓ e sobre a candidata.
-- Marca humana que a candidata padronizou -> volte à forma do texto-fonte.
+- Restaure a marca humana que a edição apagou. Verifique se a nova redação reintroduziu a mesma isca por sinônimo, pergunta ou quebra de linha.
 - Pronto quando a guarda passou por cada sinal com ✓ e a candidata não padronizou nenhuma marca humana.
 ## 9. Verificação e entrega
 - Siga `references/entrega.md` em toda candidata.
@@ -56,4 +59,4 @@
   - Releia cada linha que o filtro mudou contra `## Marcas humanas` de `references/diagnostico.md`.
   - Marca a manter no arquivo: chamada só `--check` (passo 1 de `references/filtro.md`) e conserto à mão só nas frases geradas.
   - Hook ativo (o `Write` já troca a marca): entregue a reescrita fora de arquivo ou peça ao usuário aprovação para `turnitout: off`.
-- Pronto quando `references/entrega.md` fecha em `concluida`, `melhor_resultado` ou `reprovada_trava_factual` e o relatório está no nível do regime.
+- Pronto quando `references/entrega.md` define o estado e a resposta segue o formato pedido ou o nível do regime.

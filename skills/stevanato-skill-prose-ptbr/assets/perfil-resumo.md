@@ -1,5 +1,7 @@
 # Molde do perfil Resumo: estrutura literal do quadro de status (leia quando o perfil Resumo está ativo; regras na seção Resumo de `references/perfis-consumo.md`)
 
+Adapte a quantidade de itens e opções ao material. Omita as seções sem conteúdo conforme `references/perfis-consumo.md`.
+
 ```markdown
 **TL;DR:** [Uma linha com resultado + bloqueio principal]
 
