@@ -95,17 +95,17 @@ def files(root: Path) -> Iterator[Path]:
             continue
 
 
-def doc_lines(path: Path, *, readme_explicito: bool = False) -> Optional[int]:
+def doc_lines(path: Path, *, explicito: bool = False) -> Optional[int]:
     nome = path.name.casefold()
     partes = [parte.casefold() for parte in path.parts]
     regra_cursor = any(a == ".cursor" and b == "rules"
                        for a, b in zip(partes, partes[1:-1]))
-    doc = (nome in DOCS or nome.endswith(".instructions.md") or regra_cursor
+    doc = (nome in DOCS or nome.endswith(".instructions.md") or regra_cursor or (explicito and nome.endswith(".md"))
            or (nome == "copilot-instructions.md" and path.parent.name.casefold() == ".github"))
     if not doc and nome != "readme.md":
         return None
     dados = path.read_bytes()
-    if not doc and not readme_explicito and not README_OPERACIONAL.search(dados.decode("utf-8-sig")):
+    if not doc and not README_OPERACIONAL.search(dados.decode("utf-8-sig")):
         return None
     return dados.count(b"\n") + bool(dados and not dados.endswith(b"\n"))
 
@@ -122,7 +122,7 @@ def main() -> int:
     path = alvo
     try:
         for path in sorted(files(alvo)):
-            contagem = doc_lines(path, readme_explicito=path == alvo)
+            contagem = doc_lines(path, explicito=path == alvo)
             if contagem is None:
                 continue
             try:

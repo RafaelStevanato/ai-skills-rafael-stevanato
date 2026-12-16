@@ -15,7 +15,7 @@ Aplique só as linhas do eixo selecionado. Use uma tarefa real do módulo para m
 ## Documentos de instrução
 1. Rode `python3 -B "$S/scripts/check_doc_budget.py" "$ALVO"` antes da reescrita.
    - Confira `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `COPILOT.md`, `SKILL.md`, instruções do Copilot, `.cursor/rules/*` e cada `README.md` operacional.
-   - Verifique os README por finalidade. Passe o arquivo explicitamente se contiver instruções fora das seções ou comandos reconhecidos pelo script.
+   - Passe o caminho de um `.md` para verificar esse arquivo mesmo que o nome ou as seções escapem à busca por pasta.
    - Pronto quando cada documento do escopo tiver dono, finalidade, contagem e comandos validados ou pendentes.
 2. Preserve o domínio, a stack, os comandos exatos, o mapa de arquitetura e as restrições específicas do projeto.
    - Aponte para `docs/` com condição de leitura quando o detalhe servir a uma só tarefa. Confira o caminho relativo e a regra de precedência do agente.

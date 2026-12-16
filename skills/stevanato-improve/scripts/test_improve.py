@@ -41,6 +41,10 @@ with TemporaryDirectory(prefix="improve teste ") as pasta:
     for n in (0, 1, 60, 61, 99, 100):
         doc.write_bytes(b"linha\r\n" * (n - 1) + b"fim" if n else b"")
         rodar(*py, SCRIPTS / "check_doc_budget.py", codigo=int(n in (0, 100)))
+    guia = repo / "guia.md"
+    guia.write_bytes(b"linha\n" * 100)
+    rodar(*py, SCRIPTS / "check_doc_budget.py", guia, codigo=1)
+    assert json.loads(rodar(*py, SCRIPTS / "baseline_metrics.py", guia))["docs_de_instrucao"] == {"guia.md": 100}
     doc.write_bytes(b"linha\n" * 61)
     (repo / ".gitignore").write_bytes(b"dist/\n")
     (repo / "app.py").write_bytes(b"if __name__ == '__main__':\n    print(42)\n")

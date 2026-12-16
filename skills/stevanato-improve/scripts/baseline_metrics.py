@@ -127,7 +127,7 @@ def medir(alvo):
 
     for path in caminhos:
         relativo = path.relative_to(base).as_posix()
-        linhas_doc = doc_lines(path, readme_explicito=path == alvo)
+        linhas_doc = doc_lines(path, explicito=path == alvo)
         if linhas_doc is not None:
             docs[relativo] = linhas_doc
         fonte = ler_fonte(path)
