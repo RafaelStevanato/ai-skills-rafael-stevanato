@@ -25,9 +25,8 @@ Exit: 0 sem FALHA | 1 com FALHA | 2 em uso inválido, alvo inexistente ou erro i
 import json
 import os
 import re
-import select
 import sys
-import time
+import threading
 from pathlib import Path
 
 # invariante: este arquivo passa no próprio gate; os 9 code points entram como inteiro, nunca como caractere nem escape
@@ -108,31 +107,35 @@ def literais(paths):
         print(f"doc_gate: sem leitura: {mudos}", file=sys.stderr)
 
 
-def stdin_bytes():
-    # motivo: pipe aberto sem EOF travaria o read(), com ou sem dado; o laço para no objeto JSON completo ou em 5 s
+def stdin_json():
     if sys.stdin.isatty():
-        return b""
-    fd, buf, fim = sys.stdin.fileno(), b"", time.monotonic() + 5
-    while (resto := fim - time.monotonic()) > 0:
+        return None
+    fd, dados = sys.stdin.fileno(), None
+
+    def receber():
+        nonlocal dados
+        buf = bytearray()
         try:
-            if not select.select([fd], [], [], resto)[0]:
-                break
-        except (OSError, ValueError):  # contorno: host sem select em pipe lê até o EOF
-            return buf + sys.stdin.buffer.read()
-        if not (bloco := os.read(fd, 65536)):
-            break
-        buf += bloco
-        try:
-            json.JSONDecoder().raw_decode(buf.decode("utf-8").strip())
-            break
-        except ValueError:
-            continue
-    return buf
+            while bloco := os.read(fd, 65536):
+                buf.extend(bloco)
+                try:
+                    dados = json.loads(buf)
+                    return
+                except ValueError:
+                    continue
+        except (OSError, RecursionError):
+            return
+
+    # motivo: select não aceita pipes no Windows e o host pode manter o stdin aberto sem EOF
+    leitor = threading.Thread(target=receber, daemon=True)
+    leitor.start()
+    leitor.join(5)
+    return dados
 
 
 def hook():
     try:
-        p = Path(os.path.abspath(json.loads(stdin_bytes())["tool_input"]["file_path"]))
+        p = Path(os.path.abspath(stdin_json()["tool_input"]["file_path"]))
         if p.is_file() and (p.name in ESCOPO or any((d / "SKILL.md").is_file() for d in p.parents)):
             texto = ler(p)
             if out := (codificacao(p) if texto is None else confere(p, texto)):
