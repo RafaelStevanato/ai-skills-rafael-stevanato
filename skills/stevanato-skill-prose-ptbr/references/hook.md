@@ -9,8 +9,9 @@
 - **Armadilha (ensaio):** com o hook apontado para a cópia legada, o `Write` gravou `examinar` onde esta pasta grava `analisar`, e o `--check` daqui saiu `0` sobre o resultado; o motor legado também grava `UsAR` onde este grava `USAR`. Troque à mão.
 
 ## Eventos (o que o instalador registra; cada entrada roda `S/scripts/turnitout_ptbr.py` com `timeout` 10)
-- `PostToolUse`, matcher `Write|Edit|MultiEdit`: `Write` -> arquivo inteiro | `Edit` e `MultiEdit` -> as linhas onde o texto do `new_string` aparece no arquivo.
-  - `new_string` curto ou repetido também alcança a linha antiga do usuário (no ensaio, `new_string` `cache` reescreveu a linha do usuário que o continha).
+- `PostToolUse`, matcher `Write|Edit|MultiEdit`. O hook filtra o arquivo inteiro em `Write`.
+  - Em `Edit` e `MultiEdit`, o hook filtra as linhas de cada `new_string` que aparece uma única vez no arquivo.
+  - Revise à mão os trechos repetidos. O hook os ignora para preservar ocorrências antigas do usuário.
 - `UserPromptSubmit`, sem matcher: só marca o início do turno; não filtra nada.
 - `Stop`, matcher `""`: varre o arquivo que mudou no turno sem passar pelo `PostToolUse` (gravado por Bash ou script), só com o turno marcado e só dentro de repositório git.
   - Rastreado -> linhas novas contra o HEAD | novo -> inteiro | mais velho que o início do turno -> intacto. Não devolve mensagem.

@@ -170,6 +170,18 @@ class TurnitoutTests(unittest.TestCase):
         self.assertEqual(self.get(p), "Além disso, antigo.\nNovo.\n")
         self.assertIn("higienizou", msg)
 
+    def test_multiedit_skips_repeated_text(self):
+        repeated = "Além disso, o cache expira.\n" * 2
+        p = self.put("a.md", repeated + "Além disso, novo.\n")
+        T.handle({
+            "hook_event_name": "PostToolUse", "tool_name": "MultiEdit", "cwd": str(self.root),
+            "tool_input": {"file_path": "a.md", "edits": [
+                {"old_string": "buffer", "new_string": "cache"},
+                {"old_string": "x", "new_string": "Além disso, novo."},
+            ]},
+        })
+        self.assertEqual(self.get(p), repeated + "Novo.\n")
+
     def test_exclusions_and_optout(self):
         txt = "Além disso, x.\n"
         quoted = 'Evite "desempenha um papel fundamental" no texto.\n'

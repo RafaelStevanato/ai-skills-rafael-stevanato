@@ -206,10 +206,9 @@ def _edited_lines(path, tool_input):
     lines = set()
     for ns in news:
         i = body.find(ns)
-        while i != -1:
+        if i != -1 and i == body.rfind(ns):
             first = body.count("\n", 0, i)
             lines.update(range(first, first + ns.rstrip("\n").count("\n") + 1))
-            i = body.find(ns, i + 1)
     return lines
 
 
