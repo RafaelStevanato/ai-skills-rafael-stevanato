@@ -1,5 +1,5 @@
 # Guia de descoberta: regras de `robotsTxt`, `sitemap`, `linkHeaders`, `dnsAid`, `llmsTxt`, `llmsFullTxt` e `markdownNegotiation` (leia quando `scan.py --check` ou `references/implement.md` apontar este guia)
-- **Site grande (`llmsTxt`, `llmsFullTxt`, `markdownNegotiation`):** antes de fechar o check, leia `references/conteudo-agentes.md`.
+- **Só em `llmsTxt`, `llmsFullTxt` ou `markdownNegotiation`**, leia o teste Site grande de `references/conteudo-agentes.md` e siga os blocos indicados.
 - **`robotsTxt`:** sirva na raiz do site um `/robots.txt` válido (RFC 9309), como `text/plain` com HTTP 200.
   - Regra por crawler de IA, Content Signals ou gestão do `robots.txt` pelo painel da Cloudflare: leia `references/guia-bots.md`.
 - **`sitemap`:** sirva na raiz do site um `/sitemap.xml` (protocolo Sitemaps), como XML válido com HTTP 200.

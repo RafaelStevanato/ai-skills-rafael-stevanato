@@ -13,7 +13,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 IGNORAR = {"__pycache__", "node_modules", ".DS_Store"}
-CHAVES = {"name", "description", "license", "allowed-tools", "metadata"}
+CHAVES = {"name", "description", "license", "allowed-tools", "metadata", "disable-model-invocation"}
 # invariante: antigas: pastas de skills de instalação anterior; mover: arquivos duplicados do kernel; avisar: arquivos que só avisamos
 PLAT = {
     "claude": dict(skills=".claude/skills", agents=False, fonte="CLAUDE.md", kernel=".claude/CLAUDE.md",
@@ -39,6 +39,9 @@ def frontmatter(linhas):
         if m:
             atual, v = m.group(1), m.group(2).strip()
             juntas[atual] = "\n" if v.startswith("|") else " "
+            if atual == "disable-model-invocation":
+                dados[atual] = [v] if atual not in dados else []
+                continue
             if re.fullmatch(r"[>|][+-]?", v):
                 v = ""
             elif len(v) > 1 and v[0] == v[-1] and v[0] in "\"'":
@@ -65,6 +68,8 @@ def validar(pasta):
         erros.append(f"name '{nome}' diferente da pasta '{pasta.name}'")
     if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", nome) or len(nome) > 64:
         erros.append("name fora do padrão ^[a-z0-9]+(-[a-z0-9]+)*$ ou com mais de 64 caracteres")
+    if fm.get("disable-model-invocation", "false") not in {"true", "false"}:
+        erros.append("disable-model-invocation exige true ou false")
     if not desc:
         erros.append("description ausente")
     if len(desc) > 1024:
@@ -168,6 +173,10 @@ def main():
         return fim(2)
     fonte = REPO / "kernel" / cfg["fonte"]
     erros = [f"erro: {s.name}: {e}" for s in skills for e in validar(s)]
+    base = REPO / "kernel" / "AGENTS.md"
+    referencia = not a.kernel or any((home / aviso).exists() for aviso in cfg["avisar"])
+    if referencia and any(s.name == "stevanato-skill-code" for s in skills) and not base.is_file():
+        erros.append(f"erro: kernel de referência: {base} não existe")
     if a.kernel and not fonte.is_file():
         erros.append(f"erro: kernel: {fonte} não existe")
     if erros:
@@ -176,19 +185,30 @@ def main():
 
     for s in skills:
         dest = home / cfg["skills"] / s.name
-        if a.plataforma == "claude" and s.name == "stevanato-improve":
-            alias = dest.with_name("improve")
-            if lexists(alias) and not skill_instalada(alias, s.name):
-                print(f"{pref}aviso: {alias} ocupado, use /{s.name}")
-            else:
-                if skill_instalada(dest, s.name):
-                    guardar(dest)
-                dest = alias
+        if s.name == "stevanato-skill-improve":
+            legado = "stevanato-improve"
+            for raiz in (cfg["skills"], *cfg["antigas"]):
+                anterior = home / raiz / legado
+                if skill_instalada(anterior, legado):
+                    guardar(anterior)
+            if a.plataforma == "claude":
+                alias = dest.with_name("improve")
+                if lexists(alias) and not (skill_instalada(alias, s.name) or skill_instalada(alias, legado)):
+                    print(f"{pref}aviso: {alias} ocupado, use /{s.name}")
+                else:
+                    if skill_instalada(dest, s.name):
+                        guardar(dest)
+                    dest = alias
         for antiga in cfg["antigas"]:
             if (home / antiga / s.name).exists():
                 guardar(home / antiga / s.name)  # motivo: o Codex lê as 2 pastas e mostraria a skill 2 vezes
         feitas.append(dest)
-        if dest.exists() and arvore(dest, True) == arvore(s, cfg["agents"]):
+        # motivo: sem kernel global, a skill ainda precisa da fonte de Ponytail e Caveman.
+        local = referencia and s.name == "stevanato-skill-code"
+        esperado = arvore(s, cfg["agents"])
+        if local:
+            esperado["references/kernel.md"] = base.read_bytes()
+        if dest.exists() and arvore(dest, True) == esperado:
             print(f"igual: {dest}")
             continue
         if lexists(dest):
@@ -196,6 +216,9 @@ def main():
         print(f"{pref}instalada: {dest}")
         if not a.simular:
             copiar(s, dest, cfg["agents"])
+            if local:
+                (dest / "references").mkdir(exist_ok=True)
+                shutil.copy2(base, dest / "references/kernel.md")
 
     if a.kernel:
         dest = home / cfg["kernel"]

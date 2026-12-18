@@ -4,7 +4,7 @@
 Uso: diff_gate.py [ARQUIVO...]
   sem ARQUIVO: linhas adicionadas contra o HEAD e arquivos novos
   com ARQUIVO: o arquivo inteiro (uso fora de git)
-Saída: 1 linha de resumo e 1 linha por achado (FALHA ou REVISE).
+Saída: 1 linha de resumo e até 40 achados (stderr se só REVISE).
 Exit: 0 sem FALHA | 1 com FALHA | 2 em erro de uso, de git ou inesperado.
 """
 import os
@@ -132,10 +132,11 @@ def main(argv):
     fails = sum(f.startswith("FALHA") for f in out)
     unread = sorted({Path(p).suffix or Path(p).name for p in added if Path(p).suffix not in TOKEN})
     print(f"diff_gate: {len(added)} arquivos | FALHA {fails} | REVISE {len(out) - fails}" + (f" | sem leitura: {' '.join(unread)}" if unread else ""))
+    canal = sys.stdout if fails else sys.stderr
     for f in sorted(out)[:40]:
-        print(f)
+        print(f, file=canal)
     if len(out) > 40:
-        print(f"+{len(out) - 40} achados")
+        print(f"+{len(out) - 40} achados", file=canal)
     sys.exit(1 if fails else 0)
 
 

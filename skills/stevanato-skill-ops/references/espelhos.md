@@ -1,0 +1,11 @@
+# Espelho legado (só se a fonte tem pastas Claude, Codex e Gemini separadas)
+- **Espelho:** fonte `<raiz>/Claude/<skill>/` -> `cp -a` -> espelhos `<raiz>/Codex/<skill>/` e `<raiz>/Gemini/<skill>/` -> instalação `~/.claude/skills/<skill>/` (da fonte) e, no Codex, `~/.agents/skills/<skill>/` (padrão) ou `~/.codex/skills/<skill>/` (do espelho Codex; nunca as 2).
+  - `<raiz>` = pasta `Stevanato AI Agents Skills` do usuário: `find ~ -maxdepth 6 -type d -name "Stevanato AI Agents Skills"`.
+  - Gemini: sem instalação, salvo pedido do usuário.
+  - Leitura do Claude Code: `~/.claude/skills/<nome>/SKILL.md`; nunca instale em `~/.claude/skills/synced` (espelho do claude.ai).
+  - Leitura do Codex CLI: `~/.agents/skills` (padrão, o que a doc oficial cita) e `~/.codex/skills`; mesmo nome nas 2 pastas vira 2 entradas: a mesma skill nunca fica nas 2 pastas.
+  - Leitura do Antigravity (`agy`): `~/.gemini/config/skills/<nome>/` e, no projeto, `.agents/skills/<nome>/`; `/skills reload` recarrega.
+  - Cópia idêntica e nunca editada à mão: mude a fonte e regenere. Diferença de plataforma vive em tabela dentro da fonte.
+  - Exceção: `agents/openai.yaml`, único arquivo do espelho fora da fonte, só no Codex (chave `interface` com `display_name`, `short_description` e `default_prompt` que cita `$<skill>`; molde: `<raiz>/Codex/stevanato-skill-code/agents/openai.yaml`).
+  - Prova: `diff -rq <fonte> <cópia>` sem saída; nas 2 cópias Codex, só a linha de `agents`.
+- **Lição nova ou nota de site** que um passo manda gravar na fonte: edite o arquivo em `<raiz>/Claude/<skill>/`, rode o gate e regenere as cópias. `S` dentro de `~/.claude/skills`, `~/.agents/skills` ou `~/.codex/skills` é instalação, não fonte.

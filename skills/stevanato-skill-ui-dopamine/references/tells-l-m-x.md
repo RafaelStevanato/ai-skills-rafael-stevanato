@@ -20,23 +20,23 @@ Limite o eixo 4 a 40 quando este grupo tiver ≥3 tells major (teto composto: `r
 | L12 | Numbered steps beside a vertical rail | minor | Itens 01/02/03 ao longo de uma régua; pior com pontas quadradas (também K21). |
 | L13 | Filled + outlined button pair | major | Primário sólido ao lado de secundário ghost como linha de ação padrão, em qualquer cor/raio. (só em hero e CTA de landing; em app o botão de ação segue a família de `references/botoes.md`) |
 | L14 | Standard footer | minor | Wordmark + tagline, régua, 4 colunas de links sob labels em caixa alta, régua, copyright com despedida fofa: correto, esperado, sem ideia. |
-| L15 | The SaaS meta-skeleton | major | Clone Stripe/Linear/Vercel: hero 2 colunas -> 3 cards de feature com icon-tile -> troca por abas -> cards de preço -> acordeão FAQ -> CTA slab -> rodapé multicoluna; conta como 1 major E cada bloco presente conta por si, e é assim que o teto composto dispara. |
+| L15 | The SaaS meta-skeleton | major | Clone Stripe/Linear/Vercel: hero 2 colunas -> 3 cards de feature com icon-tile -> abas -> cards de preço -> acordeão FAQ -> CTA slab -> rodapé multicoluna. Conte 1 major E cada bloco presente para o teto composto. |
 | L16 | Hero doesn't own the fold | major | Hero menor que o viewport com a próxima seção espiando desalinhada; o primeiro frame é acidente, não composição. |
 | L17 | Content flung to far edges | minor | 2 clusters colados em bordas opostas com um abismo morto no meio (rodapés assimétricos por padrão); use simetria e grid real, salvo assimetria composta. |
 | L18 | Fixed background trailing the scroll | minor | 1 folha `position: fixed` arrastada atrás de toda seção (e do nav): textura estática fantasiada. |
 | L19 | Recycling your own house style | major | As mesmas 5 formas de seção entre briefs com paleta nova: tema repintado, não design; exige contexto de portfólio, senão Unverifiable. |
-| L20 | Botched oversized footer wordmark | major | Palavra de marca gigante colada sem composição: fora de centro, caixa alta cortada, gradiente brigando com o fundo, fonte padrão sem tratamento; premium pair: ancorada rente à borda inferior, sobre a textura, com caixa e espaçamento deliberados, sangrando de propósito. |
-| L21 | Repeated section template | major | 3+ seções (ou 3+ blocos seguidos: cards idênticos com ícone + heading + 2 linhas) sobre o mesmo esqueleto grid/card/coluna, com só conteúdo, ícone ou cor trocados; o autoclone é o tell, não um bloco isolado (L15 é a sequência da página, este é a repetição dentro de 1 página). |
+| L20 | Botched oversized footer wordmark | major | Wordmark gigante sem composição: fora de centro, caixa alta cortada, gradiente concorrente ou fonte padrão. Premium: ancoragem na borda inferior, sobre textura, caixa e espaçamento deliberados, sangria intencional. |
+| L21 | Repeated section template | major | 3+ seções ou 3+ blocos seguidos (cards idênticos com ícone + heading + 2 linhas) repetindo grid/card/coluna, mudando só conteúdo, ícone ou cor. Conte o autoclone, nunca 1 bloco isolado. L15 julga a sequência da página. |
 ## M - Motion & Interaction (Axis 5)
 | ID | Tell | Sev | Como reconhecer |
 |---|---|---|---|
-| M1 | Invisible-content trap | crit | Conteúdo que começa em `opacity:0` / transladado para fora e é revelado por JS ou scroll timeline; cobre `animation-timeline: view()`, toggles de IntersectionObserver e `initial={{opacity:0}}`; se a revelação nunca dispara, a seção SUMIU; conteúdo é visível por padrão (regra absoluta 1). |
+| M1 | Invisible-content trap | crit | Conteúdo em `opacity:0` ou fora da tela até reveal por JS ou scroll, inclusive `animation-timeline: view()`, IntersectionObserver ou `initial={{opacity:0}}`. Sem disparo, some. Exija visibilidade por padrão (regra absoluta 1). |
 | M2 | Hover boop | minor | Botão sobe (translateY) ou escala no hover; botões não se movem, mude o estado de forma limpa (troca de fill/cor, ícone desliza). |
 | M3 | Underline-fill hover | minor | Sublinhado que cresce/varre/viaja em links ou botões ghost. |
 | M4 | Default card hover-lift | minor | Translate-up + bloom de sombra em volta + borda de acento brilhante em todo grid de cards. |
 | M5 | Sun-and-moon theme toggle | minor | A pill padrão com um knob deslizando entre sol e lua. |
 | M6 | Botched fill animation | major | Caps virando de reto para arredondado no meio da transição (scaleY numa forma arredondada), preenchimento parcial da trilha, ease gaguejante; motion meio construído grita slop. |
-| M7 | Dead page | major | Nenhum motion autoral: nav estático, nada responde a scroll ou hover; "Boring/static" é rejeição por si só; calma é permitida, morta não. Aqui "motion autoral" = resposta de estado (hover, foco, clique, carga); a falta de motion decorativo nunca é tell (teste de corte de `references/dopamina.md`). |
+| M7 | Dead page | major | Nav estática, sem resposta a scroll ou hover. "Boring/static" reprova. Admita calma com resposta autoral em hover, foco, clique ou carga. Nunca conte ausência de movimento decorativo (teste de corte de `references/dopamina.md`). |
 | M8 | Dead controls / fake interactivity | crit | Abas, acordeões, toggles ou botões que parecem vivos e não fazem nada ao clicar, ou props vestidos de controles (regra absoluta 6); verifique com um clique real. |
 ## X - Execution & Craft (Axis 6)
 Família "broken, not designed" | X1, X2, X3, X5, X11, M1 e M8 são as regras absolutas do `SKILL.md`.

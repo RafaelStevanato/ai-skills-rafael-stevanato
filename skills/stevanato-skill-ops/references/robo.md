@@ -4,6 +4,6 @@
 - Localize por role e texto: `getByRole("button", { name: "Continuar" })`, `getByText`, `getByLabel`.
 - A cada passo novo do fluxo, espere o texto esperado com `waitForFunction`. Nunca use só `waitForTimeout`.
 - Modal opcional: `locator.click({ timeout: 3000 }).catch(() => {})` | aba nova: `context.waitForEvent("page")` | upload: `setInputFiles`.
-- Diálogo: `page.on("dialog", d => d.dismiss())` ou `accept()`. Padrão: `dismiss()`; `accept()` só quando o usuário quer esse resultado (mesmo critério do snippet 6).
+- Diálogo: `page.on("dialog", d => d.dismiss())` ou `accept()`. Siga Stub de diálogo no passo 4 de `references/navegador.md`.
 - Sessão expirada (sem "Sair" nem avatar): nunca marque o item como erro. Pause o robô e peça novo login.
 - Em falha, salve `page.screenshot` e a URL: a próxima execução parte deles.

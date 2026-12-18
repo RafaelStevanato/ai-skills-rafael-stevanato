@@ -1,4 +1,4 @@
-# Notas de site: APIs públicas BR, job boards, ATS e outros sites, testado em 2026-10 (leia antes de abrir o navegador para dado público ou para site desta lista)
+# Notas de site: APIs públicas BR, job boards, ATS e outros sites (leia antes de abrir o navegador para dado público ou para site desta lista)
 - **Formato de cada nota:** o que funciona | onde bloqueia | atalho. Site mudou: lição nova pelo passo 6 de `references/navegador.md`.
 - **Troque antes de usar:** `X` e `TERMO` = termo de busca | `{14 dígitos}` = CNPJ de 14 dígitos | `AAAA` = ano com 4 dígitos | `{cargo-slug}` = slug do cargo | `{cidade-uf}` e `Cidade, UF` = cidade e sigla do estado | `{uf}` e `{cidade}` = sigla do estado e cidade | `Nome` = título do artigo.
 
@@ -9,14 +9,17 @@
 | Título exato de artigo da Wikipedia (evita 404 por chute) | `https://pt.wikipedia.org/w/api.php?action=opensearch&search=TERMO&limit=3&format=json` | 2º item: títulos; 4º: URLs |
 | Vagas da Gupy | `https://portal.gupy.io/api/job-search/jobs?jobName=X&limit=12&offset=0&workplaceType=remote` | `name` (cargo), `careerPageName` (empresa; `companyName` não existe), `jobUrl`, `workplaceType`, `city`, `state` |
 | Vagas remotas (agregador) | `https://api.remotar.com.br/jobs?search=X` | `externalLink` (ATS da empresa) |
-| Dólar PTAX (Banco Central) | `https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='MM-DD-AAAA'&@dataFinalCotacao='MM-DD-AAAA'&$orderby=dataHoraCotacao%20desc&$top=1&$format=json` | `cotacaoVenda`, `cotacaoCompra`, `dataHoraCotacao` (1 fechamento por dia; publicado por volta das 13:00 de Brasília; sem `tipoBoletim`) |
+| Dólar PTAX (Banco Central) | URL abaixo | `cotacaoVenda`, `cotacaoCompra`, `dataHoraCotacao` (1 fechamento por dia por volta das 13:00 de Brasília, sem `tipoBoletim`) |
+
+`https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='MM-DD-AAAA'&@dataFinalCotacao='MM-DD-AAAA'&$orderby=dataHoraCotacao%20desc&$top=1&$format=json`
 
 ## Job boards (Brasil)
 | Site | Busca | Candidatura | Bloqueio | Atalho |
 |---|---|---|---|---|
-| Gupy (`portal.gupy.io`, `*.gupy.io`) | API pública: tabela "APIs públicas" acima; UI paginada; filtro da UI só vale depois de "Aplicar" | Conta logada; etapas "Vamos continuar", "Dados adicionais", "Perguntas criadas pela empresa", "Finalizar candidatura" | Nenhum quando logado | Banner: "Rejeitar Todos"; reprovação aparece na URL `/curriculum/reproved` |
-| Catho | SSR `catho.com.br/vagas/{cargo-slug}/{cidade-uf}/`; deslogado vê só 5; cartão `article.offer`; sem resultado mostra "Ops! não encontramos nenhuma vaga" | "Quero me candidatar" (`data-apply`); logado abre modais por fetch: `/apply/modal/kq` (perguntas eliminatórias; pode pedir CPF), `checkresume`, `cvsent` | Sem CAPTCHA no fluxo | Deslogado redireciona para `/cadastro-candidato/`; `Escape` no modal de boas-vindas abre planos: navegue por URL |
-| InfoJobs | `empregos.aspx?palabra=X&poblacion=ID` (Bauru = 5210599; `provincia=` é ignorado); total no `h1`: "N Vagas de Emprego de X em Cidade - UF" | "Candidatar-me" exige login (Google, Microsoft, LinkedIn, e-mail) | Sem CAPTCHA no login | Banner: "Saiba mais" > "Não aceito nenhum"; o autocomplete "Onde?" só filtra com tecla real |
+| Gupy (`portal.gupy.io`, `*.gupy.io`) | APIs públicas acima. UI paginada, filtro só após "Aplicar" | Conta logada, "Vamos continuar", "Dados adicionais", "Perguntas criadas pela empresa", "Finalizar candidatura" | Nenhum logado | "Rejeitar Todos". Reprovação em `/curriculum/reproved` |
+| Catho | SSR `catho.com.br/vagas/{cargo-slug}/{cidade-uf}/`, 5 sem login. Cartão `article.offer`, vazio "Ops! não encontramos nenhuma vaga" | "Quero me candidatar" (`data-apply`), sem login vai a `/cadastro-candidato/` | Sem CAPTCHA no fluxo | Use URL, `Escape` nas boas-vindas abre planos |
+| Catho com login | Modais por fetch | `/apply/modal/kq` (perguntas eliminatórias, pode pedir CPF), `checkresume`, `cvsent` | Pare no CPF | Nunca preencha documento |
+| InfoJobs | `empregos.aspx?palabra=X&poblacion=ID` (Bauru 5210599, ignora `provincia=`). `h1` "N Vagas de Emprego de X em Cidade - UF" | "Candidatar-me" exige login (Google, Microsoft, LinkedIn, e-mail) | Sem CAPTCHA no login | "Saiba mais" > "Não aceito nenhum". "Onde?" só com tecla real |
 | BNE | URL amigável `/vagas-de-emprego-para-X-em-cidade-uf` (às vezes redireciona para a home: compare `location.href`) | Login | **Turnstile na busca** (URL direta ou depois de busca pela UI) | Nunca automatize |
 | Vagas.com.br | `/vagas-de-X-em-cidade` | Login | reCAPTCHA na página | Poucos resultados no interior |
 | Indeed | `br.indeed.com/jobs?q=X&l=Cidade, UF` | Login | 403 para cliente HTTP; navegador normal lê | Só leitura |

@@ -67,6 +67,7 @@
   <div id="troca3"></div>
 </div>
 <pre id="saida">rodando</pre>
+<script src="../assets/fases/fases.js"></script>
 <script src="fase_probe.js"></script>
 <script>
   // motivo: o dump traz o fonte do script, entao os literais lidos por grep nascem partidos aqui
@@ -114,6 +115,21 @@
       confirma(rotulo + " " + q, JSON.stringify(por[q] || []) === JSON.stringify(esperado[q] || []));
     });
   }
+
+  function confereTempos(limites, reduzido) {
+    var r = fases.ritmo();
+    var esperado = {
+      carga: [r.carga - 50, r.curta - (reduzido ? 20 : 50)],
+      feito: [r.feito - 50, r.feitoCurto - 50],
+      erro: [r.erro - 50, r.erro - 50],
+    };
+    if (!reduzido) {
+      esperado.assenta = [r.assenta - 50, r.assenta - 50];
+      esperado.nega = [r.nega - 60, r.nega - 60];
+    }
+    igual(limites, esperado, "minimos do molde");
+  }
+  confereTempos(F.MIN, false);
 
   // 0) nenhuma fase vista reprova
   F.grava();
@@ -187,6 +203,7 @@
     // 2) movimento reduzido: carga de 400 ms e feito -> parado valem, salto e peca por display nao sao medidos, carga de 200 ms ainda reprova
     var mm = window.matchMedia;
     window.matchMedia = function (q) { return /reduced-motion/.test(q) ? { matches: true, media: q } : mm.call(window, q); };
+    confereTempos(F.MIN_REDUZ, true);
     F.grava();
     ciclo($("red-ok"), [["carga", 400], ["feito", 900], ["parado", 0]]);
     ciclo($("red-curta"), [["carga", 200], ["feito", 900], ["parado", 0]]);

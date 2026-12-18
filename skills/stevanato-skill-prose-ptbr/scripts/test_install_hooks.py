@@ -1,4 +1,5 @@
 """Testes do instalador de hooks. Rode: python3 -B test_install_hooks.py"""
+import io
 import json
 import shutil
 import subprocess
@@ -128,7 +129,10 @@ class InstallHooksTests(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    result = unittest.main(exit=False).result
+    log = io.StringIO()
+    result = unittest.main(exit=False, testRunner=unittest.TextTestRunner(stream=log)).result
     if result.wasSuccessful():
         print("ok", result.testsRun)
+    else:
+        print(log.getvalue(), end="", file=sys.stderr)
     sys.exit(0 if result.wasSuccessful() else 1)

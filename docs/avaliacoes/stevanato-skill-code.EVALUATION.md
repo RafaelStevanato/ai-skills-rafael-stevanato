@@ -1,3 +1,24 @@
+# Revisão de code (18/12/2026)
+
+Revisão incremental das ações prioritárias. Mantive categoria, pesos e notas dos critérios não listados. A avaliação original segue abaixo.
+As notas refletem leitura técnica. Não houve medição de disparo automático em uma instalação nova. O script calcula a média ponderada.
+
+| Critério | Anterior | Atual | Evidência na pasta da skill |
+|---|---|---|---|
+| 4 | 85 | 91 | Ações 1 e 2. SKILL.md abre por papel. Só a tarefa de fecho roda o gate pelo planejador. Repetição só depois de sanar falha. |
+| 5 | 74 | 87 | Ação 4. Chat e documentos locais saíram do fluxo comum para references/chat.md e repositorio.md. |
+| 11 | 55 | 75 | Ação 5. Alcance dispensa espera sem contestação. Pedido explícito ainda exige anuência para corte. |
+| 12 | 76 | 84 | Ação 4. Abertura sem persona e sem lista ornamental. A matriz de prova ainda prescreve o mínimo. |
+| 13 | 72 | 88 | Ação 2. O kernel detém Ponytail. references/orquestracao.md usa Fecho do planejador. |
+| 14 | 86 | 90 | Ação 3. Orquestração identifica a lacuna real do diff_gate em testes existentes. |
+| 17 | 88 | 90 | scripts/test_diff_gate.py distingue aviso em stderr de reprovação. Extensão sem leitura ainda exige revisão. |
+
+`python3 skills/stevanato-skill-ops/scripts/score.py --fail-below 80 1:88:2 2:78:2 3:90:1 4:91:2 5:87:2 6:65:1 7:88:2 8:88:2 9:86:2 10:80:2 11:75:1 12:84:2 13:88:1 14:90:1 15:NA:1 16:NA:1 17:90:1 18:NA:1`
+
+`overall = 84.92  ->  grade A`
+
+---
+
 # Skill Evaluation - stevanato-skill-code
 
 > Evaluated: 2026-11-15
@@ -29,7 +50,8 @@ sum(weight) = 24
 overall = 80.92  ->  grade A
 ```
 
-Categoria: a árvore de decisão para na pergunta 6 (revisar, impor qualidade em código existente). A skill escreve código, mas o que ela entrega de próprio é regra de enxugamento, critério de revisão (SKILL.md:8, "em revisão de código, os passos 2, 3 e 5 são o critério") e um gate determinístico de diff (SKILL.md:50, scripts/diff_gate.py). Não há template de geração (pergunta 5 não casa).
+Categoria: a árvore de decisão para na pergunta 6 (revisar, impor qualidade em código existente). A skill escreve código, mas o que ela entrega de próprio é regra de enxugamento, critério de revisão (SKILL.md:8, "em revisão de código, os passos 2, 3 e 5 são o critério") e um gate
+determinístico de diff (SKILL.md:50, scripts/diff_gate.py). Não há template de geração (pergunta 5 não casa).
 
 Testes: `python3 test_diff_gate.py` devolveu `ok 49` com exit 0. Rodei também o gate em repositório git temporário: `# incrementa` virou REVISE, `# TODO fix` e `# ...` viraram FALHA com exit 1, arquivo de teste novo apareceu só como "arquivo novo" REVISE. A pasta `__pycache__` foi apagada.
 
@@ -82,7 +104,8 @@ Limites do ambiente que pesaram nas notas: teto do autor de menos de 100 linhas 
 
 ## Trigger Eval
 
-Skipped: o roteamento global em vigor ainda manda carregar ponytail e caveman em toda tarefa de código (o kernel novo só é implantado depois da Skill 5/5), então rodar agora mediria a competição com as skills legadas e não a descrição. A skill carrega pela ferramenta Skill em subagente (verificado em 2026-11-15). Rodar os 10 prompts abaixo depois de implantar o kernel.
+Skipped: o roteamento global em vigor ainda manda carregar ponytail e caveman em toda tarefa de código (o kernel novo só é implantado depois da Skill 5/5), então rodar agora mediria a competição com as skills legadas e não a descrição. A skill carrega pela ferramenta Skill em subagente
+(verificado em 2026-11-15). Rodar os 10 prompts abaixo depois de implantar o kernel.
 
 ### Prompts tested
 
@@ -109,7 +132,8 @@ Skipped: o roteamento global em vigor ainda manda carregar ponytail e caveman em
 
 ### Observations
 
-Sem execução, sem dados de gatilho. Pontos a olhar quando rodar: o prompt 3 (escolha de dependência) e o 4 (revisão de PR) dependem de a descrição, que lista "dependência" e "revisa código" (SKILL.md:4), vencer a competição com ponytail; o prompt 10 (margem e markup) é pergunta de negócio sem código e deve ficar fora; o prompt 8 (painel da Cloudflare) testa se "arquitetura" e "dependência" vazam para tarefa de operação sem código.
+Sem execução, sem dados de gatilho. Pontos a olhar quando rodar: o prompt 3 (escolha de dependência) e o 4 (revisão de PR) dependem de a descrição, que lista "dependência" e "revisa código" (SKILL.md:4), vencer a competição com ponytail; o prompt 10 (margem e markup) é pergunta de negócio sem
+código e deve ficar fora; o prompt 8 (painel da Cloudflare) testa se "arquitetura" e "dependência" vazam para tarefa de operação sem código.
 
 ## Failure Modes Detected
 
@@ -147,7 +171,8 @@ Sem execução, sem dados de gatilho. Pontos a olhar quando rodar: o prompt 3 (e
 
 **Evidence:** SKILL.md:8 ("com o melhor código, organização limpa"), :36 (repete orquestracao.md:8), :53 (parêntese repete :8), :65 ("nunca crie doc não pedido", padrão do host), :71 ("sem emoji", padrão do host), :74 ("saudação, hedge, cortesia"). Densidade: SKILL.md:11, :50-51, :73.
 
-**Fix:** apagar "com o melhor código, organização limpa e" em SKILL.md:8; apagar a frase "Pronto quando toda tarefa voltou com prova, não com relato." e trocá-la por "Pronto quando toda tarefa voltou com a cauda literal do comando de prova." (checável); apagar "(vale em todos os passos)" em :53; trocar "sem seta, emoji nem tabela decorativa" em :71 por "sem seta nem tabela decorativa"; quebrar SKILL.md:51 em "Pronto quando:" e uma linha "Linha de fecho:" (fica em 80 linhas, dentro da meta). Não tocar nas frases preservadas por ordem do dono.
+**Fix:** apagar "com o melhor código, organização limpa e" em SKILL.md:8; apagar a frase "Pronto quando toda tarefa voltou com prova, não com relato." e trocá-la por "Pronto quando toda tarefa voltou com a cauda literal do comando de prova." (checável); apagar "(vale em todos os passos)" em
+:53; trocar "sem seta, emoji nem tabela decorativa" em :71 por "sem seta nem tabela decorativa"; quebrar SKILL.md:51 em "Pronto quando:" e uma linha "Linha de fecho:" (fica em 80 linhas, dentro da meta). Não tocar nas frases preservadas por ordem do dono.
 
 ### 5. Reduzir o efeito de railroading do nível padrão sem trocar a decisão do dono
 
@@ -177,6 +202,7 @@ Sem execução, sem dados de gatilho. Pontos a olhar quando rodar: o prompt 3 (e
 
 ---
 
-*Generated by [skill-evaluation](https://github.com/fabricioctelles/skills) v2.1.0, merging the [Anthropic skill quality framework](https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills) with Matt Pocock's [writing-great-skills](https://www.youtube.com/watch?v=UNzCG3lw6O0) methodology.*
+*Generated by [skill-evaluation](https://github.com/fabricioctelles/skills) v2.1.0, merging the [Anthropic skill quality framework](https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills) with Matt Pocock's
+[writing-great-skills](https://www.youtube.com/watch?v=UNzCG3lw6O0) methodology.*
 
 > Pós-avaliação (2026-11-15): as ações priorizadas desta nota foram aplicadas depois dela, exceto o corte das frases preservadas pela decisão 9 do autor; o SKILL.md final tem 80 linhas.

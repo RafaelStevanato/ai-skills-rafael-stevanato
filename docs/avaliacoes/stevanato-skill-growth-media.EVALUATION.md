@@ -1,3 +1,25 @@
+# Revisão de growth-media (18/12/2026)
+
+Revisão incremental das ações prioritárias. Mantive categoria, pesos e notas dos critérios não listados. A avaliação original segue abaixo.
+As notas refletem leitura técnica. Não houve medição de disparo automático em uma instalação nova. O script calcula a média ponderada.
+
+| Critério | Anterior | Atual | Evidência na pasta da skill |
+|---|---|---|---|
+| 2 | 72 | 85 | Ação 1. SKILL.md separa descoberta, SEO, Substack e motion-ad. Remove a enumeração dos 25 checks. |
+| 4 | 85 | 91 | Ação 1. O teste de vídeo só entra em references/video.md, Preflight. IMPLEMENT aponta a política de bots. |
+| 5 | 78 | 88 | Ação 1. O roteador não carrega o procedimento de vídeo ou o mapa de implementações. |
+| 11 | 70 | 78 | Ação 5. references/geo.md mantém Full GEO Audit como padrão e permite recorte. |
+| 12 | 72 | 83 | Ação 3. scan.py relê o relatório de --dir. references/scan.md separa validação manual sem diretório. |
+| 13 | 74 | 84 | Ação 4. A prova de newsletter referencia os passos. O guia define o limiar de site grande. |
+| 14 | 70 | 84 | Ação 2. guia-mcp-agentes.md distingue o molde do scanner do suporte disponível. video.md consulta a revisão do lock. |
+| 17 | 90 | 93 | scripts/test_scan.py prova a consulta conjunta de checks e diagnósticos JSON-LD. A API pública continua externa. |
+
+`python3 skills/stevanato-skill-ops/scripts/score.py --fail-below 80 1:80:2 2:85:2 3:85:1 4:91:2 5:88:2 6:62:1 7:86:2 8:92:2 9:90:2 10:88:2 11:78:1 12:83:2 13:84:1 14:84:1 15:85:1 16:68:1 17:93:1 18:NA:1`
+
+`overall = 84.81  ->  grade A`
+
+---
+
 # Skill Evaluation - stevanato-skill-growth-media
 
 > Evaluated: 2026-11-17
@@ -16,7 +38,8 @@
 | Files | 37 |
 | Criteria scored / N/A | 17 scored, 1 N/A |
 
-Categoria: a ação primária é auditar (scan de domínio, taxa de citação por LLM, scan de vídeo e de post com contagem por comando). A skill também gera arquivo e vídeo, mas o gatilho de uso é "audita, cria ou corrige", e o dado medido vem de fonte externa (scanner, LLMs, página de destino). A árvore de classificação não tem ramo "growth"; o ramo 3 é o mais próximo.
+Categoria: a ação primária é auditar (scan de domínio, taxa de citação por LLM, scan de vídeo e de post com contagem por comando). A skill também gera arquivo e vídeo, mas o gatilho de uso é "audita, cria ou corrige", e o dado medido vem de fonte externa (scanner, LLMs, página de destino). A
+árvore de classificação não tem ramo "growth"; o ramo 3 é o mais próximo.
 
 Auto-teste rodado na leitura: `python3 -B scripts/test_scan.py` imprimiu `ok 49` e `python3 -B scripts/test_video.py` imprimiu `ok 41`, ambos com exit 0.
 
@@ -44,7 +67,8 @@ Fato dado: a skill é 1 de 5 que substituem 11 legadas, e o plano rejeitou separ
 
 Custo concreto medido na pasta:
 1. A descrição de 723 caracteres (SKILL.md:4) carrega nome de check do IMPLEMENT em todo turno de qualquer sessão, mesmo quando a tarefa é um post de Substack; os ramos Substack e vídeo ficam na metade final da frase.
-2. Cerca de 1,3 KB dos 5,5 KB de SKILL.md serve a um ramo só: SKILL.md:24 e SKILL.md:25 (política de crawler e definição de site grande: IMPLEMENT e GEO) e SKILL.md:31 (self-check que roda `test_video.py` mesmo quando a tarefa é de `scan.py`; o `AVISO` do vídeo diz que o VIDEO não roda no ambiente, informação inútil para os outros 4 modos).
+2. Cerca de 1,3 KB dos 5,5 KB de SKILL.md serve a um ramo só: SKILL.md:24 e SKILL.md:25 (política de crawler e definição de site grande: IMPLEMENT e GEO) e SKILL.md:31 (self-check que roda `test_video.py` mesmo quando a tarefa é de `scan.py`; o `AVISO` do vídeo diz que o VIDEO não roda no
+   ambiente, informação inútil para os outros 4 modos).
 3. Licença mista na mesma pasta: Apache-2.0 e CC-BY-NC-4.0 "por arquivo" (SKILL.md:5), mapa em NOTICE (29 linhas, 9,5 KB) e aviso de uso comercial na entrega do vídeo (references/video.md:5). O ramo Substack e o ramo scan herdam esse risco de licença sem usar o material do vídeo.
 4. `scripts/` mistura Python sem dependência (`scan.py`) e Node com `npm install` (`render.cjs`, `package.json`): quem só faz SCAN abre uma pasta em que metade do conteúdo exige Chrome e gsap.
 
@@ -111,7 +135,8 @@ skipped: o kernel global vivo ainda roteia para as 11 skills legadas, que seguem
 
 ### Observations
 
-Sem medida de gatilho, os critérios 1 e 2 se apoiam só na leitura da descrição (SKILL.md:4). Rodar o eval depois do deploy do kernel novo, com os 10 prompts escritos para o ramo de cada modo e para as 4 fronteiras de SKILL.md:26 (voz e copy, landing page, navegador, alteração de script). O risco a medir é o vazamento para `stevanato-skill-ui-dopamine` (anúncio estático e landing page) e `stevanato-skill-ops` (extração de dado de página).
+Sem medida de gatilho, os critérios 1 e 2 se apoiam só na leitura da descrição (SKILL.md:4). Rodar o eval depois do deploy do kernel novo, com os 10 prompts escritos para o ramo de cada modo e para as 4 fronteiras de SKILL.md:26 (voz e copy, landing page, navegador, alteração de script). O
+risco a medir é o vazamento para `stevanato-skill-ui-dopamine` (anúncio estático e landing page) e `stevanato-skill-ops` (extração de dado de página).
 
 ## Failure Modes Detected
 
@@ -131,13 +156,15 @@ Sem medida de gatilho, os critérios 1 e 2 se apoiam só na leitura da descriç�
 
 **Evidence:** SKILL.md:24, SKILL.md:25, SKILL.md:31, SKILL.md:4 (failure mode Sprawl; critério 6).
 
-**Fix:** mover SKILL.md:24 para a abertura de references/implement.md e de references/geo.md (a regra mora em references/guia-bots.md:4-5); mover SKILL.md:25 para references/conteudo-agentes.md; dividir SKILL.md:31 e levar `test_video.py` ao passo 0 de references/video.md. Na descrição, trocar os nomes de check por "arquivo ou check de descoberta nomeado" e pôr Substack e vídeo à mesma altura de descoberta.
+**Fix:** mover SKILL.md:24 para a abertura de references/implement.md e de references/geo.md (a regra mora em references/guia-bots.md:4-5); mover SKILL.md:25 para references/conteudo-agentes.md; dividir SKILL.md:31 e levar `test_video.py` ao passo 0 de references/video.md. Na descrição, trocar
+os nomes de check por "arquivo ou check de descoberta nomeado" e pôr Substack e vídeo à mesma altura de descoberta.
 
 ### 2. Podar o sedimento datado
 
 **Evidence:** references/guia-mcp-agentes.md:17; references/geo.md:46; references/video.md:22 e 92; references/conteudo-agentes.md:9 (failure mode Sediment).
 
-**Fix:** decidir o conflito de `webMcp` (guia-mcp-agentes.md:17) e apagar a nota; cortar a anedota da Perplexity (geo.md:46); trocar os números de revisão por "revisão diferente da do lock" (video.md:22); trocar `zsh` por regra de shell genérica ou apagar (video.md:92); apagar "de 2026" e a lista de clientes (conteudo-agentes.md:9).
+**Fix:** decidir o conflito de `webMcp` (guia-mcp-agentes.md:17) e apagar a nota; cortar a anedota da Perplexity (geo.md:46); trocar os números de revisão por "revisão diferente da do lock" (video.md:22); trocar `zsh` por regra de shell genérica ou apagar (video.md:92); apagar "de 2026" e a
+lista de clientes (conteudo-agentes.md:9).
 
 ### 3. Aplicar o teste de deleção nas tabelas e listas que o script já cobre
 
@@ -149,7 +176,8 @@ Sem medida de gatilho, os critérios 1 e 2 se apoiam só na leitura da descriç�
 
 **Evidence:** references/newsletter.md:47-50; references/geo.md:54; references/video.md:6, 87, 90 (failure mode Duplication).
 
-**Fix:** manter só o comando de contagem em newsletter.md:48 e apontar o resto ao `Pronto quando` de cada passo; em video.md, trocar as armadilhas das linhas 87 e 90 por um ponteiro para a receita (assets/template-receitas.md "Cortar um beat") e o orçamento da linha 54; definir "site grande" uma vez (references/conteudo-agentes.md:2) e fazer references/geo.md:37 apontar para lá.
+**Fix:** manter só o comando de contagem em newsletter.md:48 e apontar o resto ao `Pronto quando` de cada passo; em video.md, trocar as armadilhas das linhas 87 e 90 por um ponteiro para a receita (assets/template-receitas.md "Cortar um beat") e o orçamento da linha 54; definir "site grande"
+uma vez (references/conteudo-agentes.md:2) e fazer references/geo.md:37 apontar para lá.
 
 ### 5. Reduzir o menu do GEO a padrão mais alternativas em 1 linha
 
@@ -179,7 +207,8 @@ Sem medida de gatilho, os critérios 1 e 2 se apoiam só na leitura da descriç�
 
 ---
 
-*Generated by [skill-evaluation](https://github.com/fabricioctelles/skills) v2.1.0, merging the [Anthropic skill quality framework](https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills) with Matt Pocock's [writing-great-skills](https://www.youtube.com/watch?v=UNzCG3lw6O0) methodology.*
+*Generated by [skill-evaluation](https://github.com/fabricioctelles/skills) v2.1.0, merging the [Anthropic skill quality framework](https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills) with Matt Pocock's
+[writing-great-skills](https://www.youtube.com/watch?v=UNzCG3lw6O0) methodology.*
 
 ## Histórico
 

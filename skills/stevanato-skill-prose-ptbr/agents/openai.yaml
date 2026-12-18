@@ -1,4 +1,4 @@
 interface:
   display_name: "Stevanato Prose PT-BR"
-  short_description: "Escrita em PT-BR sem clichês de IA, com a voz do autor"
-  default_prompt: "Use $stevanato-skill-prose-ptbr para escrever ou revisar o texto em PT-BR. Corte os clichês de IA, preserve os fatos e mantenha a voz de quem assina."
+  short_description: "Prosa PT-BR com voz, trava factual e revisão de clichês"
+  default_prompt: "Use $stevanato-skill-prose-ptbr. Escreva ou revise o texto em PT-BR. Corte clichês de IA e preserve fatos, intenção e voz de quem assina."

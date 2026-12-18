@@ -68,7 +68,8 @@ Escopo das tolerâncias, BUILD: use os tells Priority e a Guidance como restriç
 - K14 -> julgue pela realidade: fim de promoção real é legítimo | countdown evergreen falso é slop manipulador | documente qual caso se aplica.
 - Eixo Execution (6) -> trate como crítico para conversão: classifique problemas de alinhamento, falhas de contraste e estados confusos como falhas de negócio.
 ## Páginas multi-contexto
-Trate página mista (SaaS + blog editorial; e-commerce + lookbooks estilo revista) em 3 passos: 1) identifique o contexto primário: o trabalho principal da página | 2) troque o contexto por seção, com tolerâncias diferentes por seção | 3) documente no relatório cada seção avaliada sob contexto não padrão.
+Trate página mista (SaaS + blog editorial; e-commerce + lookbooks estilo revista) em 3 passos: 1) identifique o contexto primário: o trabalho principal da página | 2) troque o contexto por seção, com tolerâncias diferentes por seção |
+3) documente no relatório cada seção avaliada sob contexto não padrão.
 Exemplo: abra com "> Context: `saas` (primary), `editorial` for Blog section" e preencha o Section Ledger:
 | Section | Context | Verdict | ... |
 |---------|---------|---------|-----|

@@ -1,5 +1,5 @@
 # Visual: hierarquia, borda, cor, ícone, sombra e assinatura (leia quando criar ou mudar a aparência de uma tela)
-Vale além da lista Slop Index = 0 e das regras absolutas do `SKILL.md`. Tag entre parênteses = ID de tell (`references/tells-c-t-w-k.md`, `references/tells-l-m-x.md`).
+Vale além do Contrato de `references/build.md` e das regras absolutas do `SKILL.md`. Tag entre parênteses = ID de tell (`references/tells-c-t-w-k.md`, `references/tells-l-m-x.md`).
 
 ## Hierarquia e layout (flat-first: espaço, peso e cor antes de caixa, borda ou sombra)
 - Componha a tarefa principal no fundo da página. Use espaço e tipografia para agrupar conteúdo de leitura contínua.
@@ -40,7 +40,8 @@ Vale além da lista Slop Index = 0 e das regras absolutas do `SKILL.md`. Tag ent
 - Confira a tela em escala de cinza primeiro: a hierarquia tem de se ler sem cor; a cor entra depois, e 2 famílias também se distinguem pelo ícone.
 - Bana `indigo-*`, `violet-*` e `purple-*` do Tailwind como acento, salvo se o matiz da marca for um deles (`BRIEF:`).
 - Reserve `#000` ao fundo OLED em `references/tokens.md`. Evite `#fff`, `oklch(0 0 0)` e `oklch(1 0 0)` no restante da interface.
-- Gradiente (C1, C2, C13, C14): as classes banidas são `bg-gradient-to-*` (v3), `bg-linear-to-*` (v4) e `bg-clip-text text-transparent`; use cor sólida de marca ou monocromia estrita; mesh ou gradiente com grão só em família de matiz fora de roxo/azul e com `motivo:`; nunca gradiente em faixas (C14).
+- Gradiente (C1, C2, C13, C14): as classes banidas são `bg-gradient-to-*` (v3), `bg-linear-to-*` (v4) e `bg-clip-text text-transparent`; use cor sólida de marca ou monocromia estrita; mesh ou gradiente com grão só em família de matiz fora de roxo/azul e com `motivo:`;
+  nunca gradiente em faixas (C14).
 
 ## Componentes, ícones e gráficos
 - Pill e badge (K2, K8, K18, K22) só para dado dinâmico e acionável (`Status: Active`, `14 Errors`). Eyebrow (K2, K20, L5, L6): nada de texto pequeno em caixa alta acima de título de seção, colorido ou não (`text-xs uppercase tracking-wider`); nunca pill em caixa alta decorativa.
@@ -55,9 +56,9 @@ Vale além da lista Slop Index = 0 e das regras absolutas do `SKILL.md`. Tag ent
 - `tabular-nums` em todo número que muda ou alinha: preço, métrica, célula de tabela, timer, contador, data em coluna. Ele não faz nada em fonte sem a feature `tnum`: confira a fonte.
 
 ## Assinatura (toda tela nova; em landing page, site de marca e hero ela é o centro da entrega)
-- Leia o brief e trate direção explícita como override (`BRIEF:`). Detecte o contexto pela lista de `references/contextos.md`.
+- Leia o brief e trate direção explícita como override (`BRIEF:`). Leia Como usar e o contexto ativo de `references/contextos.md`. Se automático, veja Heurísticas.
 - Defina o ponto de vista antes do layout, com referência fora do nicho, e decida o artefato de assinatura (S1) primeiro; monte as seções em volta dele (`references/premium.md`, S1 a S7).
-- Teste a fonte renderizada. Para app, siga `references/produto.md`. Em peças de marca, consulte `references/premium.md` e o tell T1 em `references/tells-c-t-w-k.md`. S4 = 100 pede face licenciada ou self-hosted.
+- Teste a fonte renderizada. Para app, siga `references/produto.md`. Em marca, use as fundições de `references/premium.md`. S4 = 100 pede face licenciada ou self-hosted.
+- Reserve a prateleira do Google ao corpo, respeite T1 Fontes (`references/tells-c-t-w-k.md`) e nunca cite fonte de memória.
 - Construa a versão premium de todo padrão da tabela de pares slop -> premium.
 - Em página de marca, estenda a assinatura visual pela rolagem (S1 e S2). Em produto, preserve espaço para leitura, curvas e alvos. Corte ornamento que dispute atenção com a tarefa.
-- Antes de entregar, rode os testes de alma de `references/premium.md` (Adding Soul) e corrija cada falha.

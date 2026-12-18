@@ -18,9 +18,10 @@
   - Responda JSON, nunca o fallback HTML da SPA.
   - Campo desconhecido e extensão opcional são permitidos.
   - Interface com sessão: declare só a que tem implementação em funcionamento: entradas de `agent.protocols` com `type` e `endpoint` HTTPS | entradas de `apis` com `type`, `url` HTTPS e `description` | `web.browser_session_endpoint` para sessão de navegador.
-  - Declarou agente, API ou endpoint de sessão de navegador: defina `auth.issuer` e publique no issuer os metadados RFC 8414 com `issuer` idêntico a `auth.issuer` | `poppy_domains` contendo `organization.domain` | `token_endpoint` e `revocation_endpoint` em HTTPS | `authorization_endpoint` quando declarar `auth.direct` | `device_authorization_endpoint` quando declarar `auth.device`.
+  - Declarou agente, API ou endpoint de sessão de navegador: defina `auth.issuer` e publique no issuer os metadados RFC 8414 com `issuer` idêntico a `auth.issuer` | `poppy_domains` contendo `organization.domain` | `token_endpoint` e `revocation_endpoint` em HTTPS.
+    - Inclua `authorization_endpoint` quando declarar `auth.direct` e `device_authorization_endpoint` quando declarar `auth.device`.
   - Local dos metadados: issuer `https://auth.example.com/tenant` -> `https://auth.example.com/.well-known/oauth-authorization-server/tenant`.
   - Ponha os arrays de escopo nas declarações de sign-in direto, por dispositivo e mediado.
   - No sign-in mediado, descreva o endpoint e os campos de credencial. Nunca ponha credencial nem segredo real em metadado de descoberta.
   - `pass` confirma só a descoberta pública e o vínculo com o issuer: não confirma sessão, sign-in, autorização de API nem conversa em funcionamento.
-  - Diagnóstico: na resposta do scan, leia `details.issuerValidation` em `checks.discovery.personalAgentProtocol`: `verified` | `notRequired` | `unverified` | `invalid` | `notChecked`. Use a evidência da auditoria (`evidence`) para achar campo inválido, redirecionamento e divergência entre issuer e domínio.
+  - Diagnóstico: leia `details.issuerValidation` em `checks.discovery.personalAgentProtocol`: `verified` | `notRequired` | `unverified` | `invalid` | `notChecked`. Use a evidência da auditoria (`evidence`) para achar campo inválido, redirecionamento e divergência entre issuer e domínio.

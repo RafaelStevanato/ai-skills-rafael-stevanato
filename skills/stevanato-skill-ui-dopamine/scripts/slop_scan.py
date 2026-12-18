@@ -5,11 +5,11 @@ Uso: slop_scan.py [ARQUIVO|PASTA...] | slop_scan.py --hook
   sem argumento: linhas adicionadas contra o HEAD e arquivos novos (git)
   com argumento: o arquivo inteiro; em PASTA, todo arquivo de UI dentro dela (sem .js e .ts, salvo *variants|styles|theme|classes.[jt]s)
   e tailwind.config.*
-Saida: 1 linha de resumo e 1 linha por achado (FALHA ou REVISE).
+Saida: resumo no stdout. Achados: stdout se FALHA, stderr se apenas REVISE.
   corta em 40 achados e fecha com `+N achados`.
 Exit: 0 sem FALHA | 1 com FALHA | 2 em erro de uso, de git ou inesperado.
-Exclusao: comentario `BRIEF:` isenta a linha; comentario `motivo:` isenta tudo menos `controle se move` e `botao apagado`,
-  que so passam com `BRIEF:`. `disabled nativo` e `spinner solto` aceitam os 2; em tag de varias linhas o comentario vai na linha do `<button`.
+Exclusao: comentario `BRIEF:` isenta a linha; comentario `motivo:` isenta tudo menos `controle se move`, `botao apagado` e `disabled nativo`,
+  que so passam com `BRIEF:`. `spinner solto` aceita os 2; em tag de varias linhas o comentario vai na linha do `<button`.
 Recorte de `botao apagado`: (1) JSX: `<button`/`<Button` com `variant="ghost"`, `opacity-N`, `grayscale` ou `disabled:opacity-N`;
   (2) CSS: seletor com `button` ou `btn` (sem caixa) ou `[role="button"]` que termina em `:disabled`, `[disabled]` ou `[aria-disabled="true"]`
   e cujo bloco declara `opacity` abaixo de 1. Campo de formulario (`input:disabled`) fica fora.
@@ -234,7 +234,7 @@ WHOLE = (
         r"|\?\s*\(?\s*<(?:\w*Button|button)\b[^>]*>[^:]*:\s*(?:null|undefined|false)")),
     ("FALHA", APAGADO, BTN, _apaga),
     ("FALHA", APAGADO, CSS_OFF),
-    ("REVISE", NATIVO, BTN, _nativo),
+    ("FALHA", NATIVO, BTN, _nativo),
 )
 
 
@@ -310,7 +310,7 @@ def scan(path, lines):
         # contorno: chave aninhada no bloco fecha o estado cedo e `{` na linha de baixo (estilo Allman) fica fora, trate se um repo usar
         tag = TAG.search(text)
         if tag:
-            hits = [] if tag.group(1) == "BRIEF" else [h for h in hits if h[1] in (MOVE_R, APAGADO)]
+            hits = [] if tag.group(1) == "BRIEF" else [h for h in hits if h[1] in (MOVE_R, APAGADO, NATIVO)]
         vistos = set()
         for nivel, rotulo, trecho in hits:
             if rotulo not in vistos:
@@ -373,7 +373,7 @@ def findings(files):
 def report(nfiles, out):
     fails = sum(o[0] == "FALHA" for o in out)
     rows = [f"slop_scan: {nfiles} arquivos | FALHA {fails} | REVISE {len(out) - fails}"]
-    rows += [f"{nivel} {p}:{n} {rotulo}: {t}" for nivel, p, n, rotulo, t in out[:40]]
+    rows += [f"{p}:{n}: {nivel} {rotulo} -> {t}" for nivel, p, n, rotulo, t in out[:40]]
     if len(out) > 40:
         rows.append(f"+{len(out) - 40} achados")
     return fails, rows
@@ -407,7 +407,9 @@ def main(argv):
         files = {p: {n for n, _ in v} for p, v in added.items() if ui(p) and Path(p).is_file()}
         files.update({p: None for p in new if ui(p) and Path(p).is_file()})
     fails, rows = report(len(files), findings(files))
-    print("\n".join(rows))
+    print(rows[0])
+    if len(rows) > 1:
+        print("\n".join(rows[1:]), file=sys.stdout if fails else sys.stderr)
     sys.exit(1 if fails else 0)
 
 

@@ -2,7 +2,7 @@
 - **Rode:** cole o arquivo inteiro em `javascript_tool` com `action: "javascript_exec"` (Chrome: sempre `tabId`; painel: `tabId` só com mais de 1 aba aberta; prefira `navigate` na aba atual a abrir aba nova); a última expressão é o valor de retorno.
 - **Troque** só o que a coluna Troque lista, e todo placeholder antes de rodar; o resto do código não muda.
 - **Regra de JS:** todo JS, destes arquivos ou seu, segue o passo 4 de `references/navegador.md`; o snippet 7 é a 1ª exceção dela.
-- **Testado:** painel (Chromium, 2026-10); snippets 6, 12 e 13 também no Chrome.
+- **Testado:** painel (Chromium); snippets 6, 12 e 13 também no Chrome.
 
 ## Mapa
 | N | Arquivo | Use quando | Troque |
@@ -37,7 +37,7 @@
 - **3, validar sem enviar:** `form.checkValidity()`; campos inválidos: `[...form.querySelectorAll(":invalid")].map(e => e.name || e.id)`.
 - **4:** `ate` devolve o valor da condição, ou `null` no timeout.
 - **6:** ajuste `window.__resp` (resposta do `prompt`) e `window.__aceitar` (resultado do `confirm`), clique e leia `window.__log`: `{ k, msg }` para `alert`, `confirm` e `prompt` | `{ k: "open", url }` para `window.open`. `alert` de clique direito (`computer right_click`) também cai ali.
-- **6 `__aceitar`:** o arquivo sai com `false` (o `confirm` cancela). `__aceitar = true` só quando aceitar é o resultado que o usuário quer (ex.: "tem certeza que quer sair?" em fluxo autorizado); na dúvida, `false`.
+- **6 `__aceitar`:** padrão `false`. Siga Stub de diálogo no passo 4 de `references/navegador.md`.
 - **6, aba nova:** leia a URL no `__log` e depois use `navigate`.
 - **8:** teste o endpoint achado primeiro com `fetch` dentro da página (`javascript_tool`: mesma origem e cookies).
 - **10:** o seletor cobre `<table>` e tabela de `div` com `role=row`. Cartões: `[...document.querySelectorAll("SELETOR-DO-CARTAO")].map(c => ({ titulo: c.querySelector("h2,h3")?.innerText, link: c.querySelector("a")?.href }))`.
@@ -47,12 +47,13 @@
 - **14:** lote: `[screenshot 0.1, left_click (x,y), snippet 14] × N`. Erro "SUCESSO: ..." = sucesso; lote que termina sem ele não teve sucesso. Mantenha o screenshot em cada rodada: clique que navega exige um novo.
 - **`FRAME_W` (snippets 2 e 12):** largura do frame do screenshot: confira o texto "coordinate frame" do último screenshot antes de ajustar. Valor por host: passo 4 de `references/navegador.md` (painel) | linha Coordenada de `references/plataformas.md` (Chrome, Codex, Gemini).
 
-## Armadilhas (vistas no ensaio dos 14 snippets em Chrome headless, 2026-11-15)
+## Armadilhas (vistas no ensaio dos 14 snippets em Chrome headless)
 | N | Visto | Faça |
 |---|---|---|
 | 1 | `cookies` listou o botão de 31 px de altura e deixou fora os de 21 px e de 30 px (o filtro exige mais de 30 px); "Reject all" e "Accept all" de 40 px também ficaram fora | Trate `cookies` vazio como "não detectado", nunca como "sem banner" |
 | 2 | `ALVO` por texto casa substring, sem diferenciar maiúscula: `"Pagar"` devolveu o botão "Apagar" | Confira `texto` e `via` de cada resultado antes de clicar; alvo ambíguo: passe seletor CSS |
-| 6 | Em página `data:` ou `about:blank`, `window.open` com URL relativa lançou `TypeError: Failed to construct 'URL': Invalid URL` e não entrou no `__log` (URL absoluta entrou) | Página de teste local: painel = sirva a pasta com `python3 -m http.server PORTA --bind 127.0.0.1`, abra `http://127.0.0.1:PORTA/` por `navigate` e pare o servidor no fecho (aba `file://` no painel recusa toda ferramenta de página: "page tools can't act on it here") \| Chrome e robô: `file://` ou `http://127.0.0.1` |
+| 6 | `data:` ou `about:blank` com URL relativa em `window.open` | `TypeError: Failed to construct 'URL': Invalid URL` antes do `__log`. Use URL absoluta |
+| 6 | Teste local no painel, `file://` dá "page tools can't act on it here" | Sirva com `python3 -m http.server PORTA --bind 127.0.0.1`, abra `http://127.0.0.1:PORTA/` com `navigate` e pare o servidor no fecho. Chrome e robô aceitam `file://` ou `http://127.0.0.1` |
 | 7 | URL de outra origem sem CORS: `TypeError: Failed to fetch`, nenhum arquivo anexado | Use URL da mesma origem da página, URL com CORS ou `new Blob([...])` |
 | 8 | Ficaram fora: endpoint de `<script>` inline e de script de outra origem sem CORS | Lista vazia não prova que não há API: veja o campo `apis` do raio-x (chamada já feita) ou `read_network_requests` |
 | 9 | Devolve só a contagem: parou em 160 de 1000 itens (teto de 15 rodadas) e em 20 de 40 quando cada lote levou 3.5 s (2 rodadas sem item novo encerram) | Rode de novo e compare: contagem maior = a lista não tinha acabado |

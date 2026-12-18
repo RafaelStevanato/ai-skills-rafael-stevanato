@@ -7,7 +7,8 @@
 ## Entregáveis
 
 1. HEURISTIC EVALUATION
-   - Avalie contra as 10 heurísticas de Nielsen: Visibility of system status | Match between system and real world | User control and freedom | Consistency and standards | Error prevention | Recognition rather than recall | Flexibility and efficiency of use | Aesthetic and minimalist design | Help users recognize, diagnose, and recover from errors | Help and documentation.
+   - Avalie contra as 10 heurísticas de Nielsen: Visibility of system status | Match between system and real world | User control and freedom | Consistency and standards | Error prevention | Recognition rather than recall | Flexibility and efficiency of use |
+     Aesthetic and minimalist design | Help users recognize, diagnose, and recover from errors | Help and documentation.
    - Dê nota de 1-5 a cada heurística, com exemplos específicos.
 2. VISUAL HIERARCHY ANALYSIS
    - Qual é a primeira coisa que o usuário vê? (Está correta?) | Qual a hierarquia de call-to-action? | Os pesos visuais estão equilibrados? | Há white space adequado?

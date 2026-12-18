@@ -2,12 +2,13 @@
 """Gate de doc de instrução: acusa teto de linhas, caractere proibido e invariante ausente. Nunca altera arquivo.
 
 Uso:
-  doc_gate.py [--kernel] [--invariantes ARQ] ALVO...   gate; ALVO = arquivo ou pasta (recursivo; pula .git, node_modules, __pycache__)
+  doc_gate.py [--kernel] [--largura] [--invariantes ARQ] ALVO...   gate; ALVO = arquivo ou pasta (recursivo; pula .git, node_modules, __pycache__)
   doc_gate.py --literais ALVO...                       inventário: 1 literal por linha no stdout, sem repetir
   doc_gate.py --hook                                   hook PostToolUse: JSON no stdin
 Teto: .md com 100 linhas ou mais = FALHA (conta como o wc -l, mais a última linha sem quebra final).
   Com --kernel (vale para todo ALVO da chamada), ou em CLAUDE.md ou AGENTS.md de pasta-ponto filha direta do $HOME:
   mais de 60 = FALHA.
+--largura: falha acima de 300 caracteres fora de linha de tabela (começa com |), salvo licenças de terceiros.
 Bytes: U+2014 U+2013 U+00A0 U+00AD U+200B U+200C U+200D U+2060 U+FEFF em todo arquivo UTF-8, menos LICENSE,
   LICENSE.txt e LICENSE-<ID SPDX>, nunca .md (cópia literal de terceiro); 1 FALHA por linha, com code point e contagem.
 Codificação: .md que não decodifica em UTF-8 = FALHA (o teto não pode escapar por troca de codificação).
@@ -15,11 +16,11 @@ Invariantes: cada linha não vazia de ARQ tem de aparecer em pelo menos 1 ALVO (
   Ponta do literal que é letra, dígito ou _ casa só em fronteira de palavra ("ref" não casa em "references").
 Literais: conteúdo de cada crase simples, de cada par de aspas duplas e de cada alvo de link ](alvo), e cada linha
   não vazia de bloco cercado; arquivo que não decodifica em UTF-8 fica fora e a contagem sai no stderr.
-Saída: 1ª linha `doc_gate: N arquivos | FALHA n`; depois 1 linha por achado. Arquivo que não decodifica em UTF-8
+Saída: 1ª linha `doc_gate: N arquivos | FALHA n`; depois `FALHA <arquivo>:<linha> <motivo>` por achado. Arquivo que não decodifica em UTF-8
   entra no resumo como `sem leitura: N` (só o .md gera FALHA).
 Exit: 0 sem FALHA | 1 com FALHA | 2 em uso inválido, alvo inexistente ou erro inesperado.
 --hook: confere tool_input.file_path só se for SKILL.md, CLAUDE.md, AGENTS.md, GEMINI.md ou arquivo de pasta de skill
-  (alguma pasta-mãe tem SKILL.md): teto e codificação (só .md) e bytes. Com FALHA: resumo e até 40 achados no stderr e exit 2.
+  (alguma pasta-mãe tem SKILL.md): teto e codificação (só .md) e bytes. Com FALHA: resumo e até 40 achados (+N achados se houver corte) no stderr e exit 2.
   Sem FALHA, fora de escopo, JSON inválido, stdin vazio ou erro próprio: exit 0.
 """
 import json
@@ -51,7 +52,7 @@ def ler(p):
         return None
 
 
-def confere(p, text, kernel=False):
+def confere(p, text, kernel=False, largura=False):
     """Achados de 1 arquivo: teto (só .md) e caractere proibido por linha."""
     a = Path(os.path.abspath(p))
     kernel = kernel or (a.name in KERNEL and a.parent.name.startswith(".") and a.parent.parent == Path.home())
@@ -59,6 +60,8 @@ def confere(p, text, kernel=False):
     n, teto = text.count("\n") + (not text.endswith("\n") and text != ""), 60 if kernel else 99
     out = [f"FALHA {p}:{n} teto: {n} linhas (máximo {teto})"] if a.suffix.lower() == ".md" and n > teto else []
     for i, line in enumerate(() if LICENCA.fullmatch(a.name) and a.suffix.lower() != ".md" else text.split("\n"), 1):
+        if largura and not line.startswith("|") and (n := len(line.rstrip("\r"))) > 300:
+            out.append(f"FALHA {p}:{i} largura: {n} caracteres (máximo 300)")
         if hits := [f"U+{ord(c):04X} x{line.count(c)}" for c in BAD if c in line]:
             out.append(f"FALHA {p}:{i} caractere proibido: {' '.join(hits)}")
     return out
@@ -152,7 +155,7 @@ def presente(lit, textos):
     # motivo: substring daria "th" ou "ref" como presentes em qualquer texto
     pre, pos = ("(?<!\\w)" if re.match(r"\w", lit) else ""), ("(?!\\w)" if re.search(r"\w$", lit) else "")
     rx = re.compile(pre + re.escape(lit) + pos)
-    return any(rx.search(t) for t in textos)
+    return any(lit in t and rx.search(t) for t in textos)
 
 
 def main(argv):
@@ -160,7 +163,8 @@ def main(argv):
         s.reconfigure(encoding="utf-8", errors="replace")
     if argv[:1] == ["--literais"] and argv[1:]:
         return literais(argv[1:])
-    kernel, args, inv = "--kernel" in argv, [a for a in argv if a != "--kernel"], None
+    kernel, largura = "--kernel" in argv, "--largura" in argv
+    args, inv = [a for a in argv if a not in {"--kernel", "--largura"}], None
     if "--invariantes" in args:
         i = args.index("--invariantes")
         inv = args[i + 1:i + 2]
@@ -169,7 +173,7 @@ def main(argv):
         die("uso inválido\n\n" + __doc__.strip())
     textos = {p: ler(p) for p in arquivos(args)}
     lidos = {p: t for p, t in textos.items() if t is not None}
-    out = [f for p, t in textos.items() for f in (codificacao(p) if t is None else confere(p, t, kernel))]
+    out = [f for p, t in textos.items() for f in (codificacao(p) if t is None else confere(p, t, kernel, largura))]
     if inv:
         # motivo: inventário guardado dentro de um ALVO daria todo literal como presente
         alvos = [t for p, t in lidos.items() if not os.path.samefile(p, inv[0])]

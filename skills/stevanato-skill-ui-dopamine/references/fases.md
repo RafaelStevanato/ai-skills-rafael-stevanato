@@ -13,7 +13,7 @@ Use fases para operações com trabalho, confirmação ou resultado. Consulte `r
 - Ordem: `carga -> feito -> assenta -> parado`, com `espera` antes só quando a ação abre superfície. No ciclo nenhuma fase some nem fica abaixo do mínimo; ritmo diferente só com `BRIEF:`.
 - Navegação, prévia, seleção, tema e dispensa respondem pelo próprio estado. Preserve a ação seguinte sem simular carga, gravar progresso ou exibir visto.
 - 1 só glifo (o aro) atravessa `espera`, `carga` e `feito`: o último quadro da carga é o 1º do feito. Nunca troque um spinner por um ícone de check.
-- Fonte dos tempos: as constantes do módulo de fases (no molde, `S/assets/fases/fases.js`), entregues ao CSS por variável; o CSS não guarda ms cru.
+- Use `S/assets/fases/fases.js` como fonte dos tempos do molde. Entregue-os ao CSS por variável, nunca em ms cru. `fase_probe.test.html` compara os mínimos da sonda com essas constantes, descontada a tolerância da amostragem.
 - Projeto que já tem módulo de fases: valem os tempos e as peças dele. Estenda; não troque pelo molde.
 
 ## 2. Peças (só elas se movem; o botão não)
@@ -23,7 +23,7 @@ Use fases para operações com trabalho, confirmação ou resultado. Consulte `r
 - Tinta: a cor de feito (ou de erro) é um disco que abre do centro do ícone por `clip-path: circle()`, por cima do fundo. Nunca transicione `background-color` entre matizes.
 - Rótulos: os rótulos de todas as fases ficam empilhados na mesma célula de grid (o mais largo define o vão) e trocam por rolo de 320 ms.
 - Pulso: `outline` que abre e apaga no `assenta`. Em vão apertado ou contêiner que rola, sem anel (`data-pulso="dentro"` no molde): ficam o disco que recolhe e o ícone que assenta.
-- Troca de peça entre 150 e 480 ms, sempre por token ou variável.
+- Troque peças entre 150 e 480 ms.
 
 ## 3. Onde o efeito cai
 | Ação | O trabalho roda | A tela mostra |
@@ -53,10 +53,9 @@ Use fases para operações com trabalho, confirmação ou resultado. Consulte `r
 - Movimento reduzido: as fases trocam na hora, pelos estados finais. Fica o tempo de leitura (carga 400 ms, curta 150 ms, feito 900 ms, erro 1800 ms); `assenta` e `nega` saem.
 
 ## 6. Molde e prova
-- Projeto sem botão de fases: `cp` de `S/assets/fases/fases.css` e `S/assets/fases/fases.js` para a pasta de UI; troque os tokens do cabeçalho do CSS pelos do projeto.
+- Molde (`assets/fases/*`) só em projeto sem botão de fases: `cp` de `S/assets/fases/fases.css` e `S/assets/fases/fases.js` para a pasta de UI; troque os tokens do cabeçalho do CSS pelos do projeto.
 - Porte o JS ao framework da casa (hook, store ou componente) sem mudar atributo, ordem nem tempo. `S/assets/fases/demo.html` mostra 1 botão de cada tipo de ação.
 - Prova, com navegador: injete `S/scripts/fase_probe.js`. Grave 1 visão por vez (navegar fica fora da gravação), com `__fase.grava('<seletor das superfícies e das linhas>')`.
 - Em cada gravação: 1 ciclo de cada tipo de ação da visão, mais cancelar a superfície, erro, clique em ação que não vale e clique seguido. Espere o fim da transição de hover após o repouso e rode `__fase.confere()` até o `resumo` dar `FALHA 0`.
-- O probe acusa: ordem | cadência abaixo do mínimo | retângulo que muda na fase | peça ou superfície que surge, some ou salta mais de 0,5 de `opacity` em 1 quadro | troca no lugar com salto.
-- Acusa também: carga sem `aria-busy` | `disabled` nativo | animação aplicada em repouso | clique sem fase (`REVISE`: confira se era dispensa ou resposta local visível, como o primeiro toque de uma prévia).
+- Leia os achados da sonda por regra. Em `REVISE` por clique sem fase, confira se era dispensa ou resposta local visível, como o primeiro toque de uma prévia.
 - Pronto quando o campo `phases` diferencia operações de gestos locais e, para operações, o probe deu `FALHA 0` em 1 viewport estreito e 1 largo.

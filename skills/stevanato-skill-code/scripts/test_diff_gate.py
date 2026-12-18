@@ -70,8 +70,11 @@ with tempfile.TemporaryDirectory() as repo:
     Path(repo, "a.py").write_text("x = 1  # TODO\n")
     gate = subprocess.run([sys.executable, str(Path(__file__).with_name("diff_gate.py"))], cwd=repo, capture_output=True, text=True)
     assert gate.returncode == 1 and gate.stdout.startswith("diff_gate: 1 arquivos | FALHA 1 | REVISE 1"), (gate.returncode, gate.stdout, gate.stderr)
+    Path(repo, "a.py").write_text("x = 1\n")
+    gate = subprocess.run(gate.args, cwd=repo, capture_output=True, text=True)
+    assert gate.returncode == 0 and len(gate.stdout.splitlines()) == 1 and "REVISE arquivo novo" in gate.stderr
 with tempfile.TemporaryDirectory() as d:
     Path(d, "AGENTS.md").write_text("\n".join("x" for _ in range(100)))
     gate = subprocess.run([sys.executable, str(Path(__file__).with_name("diff_gate.py")), str(Path(d, "AGENTS.md"))], capture_output=True, text=True)
     assert gate.returncode == 1 and "FALHA" in gate.stdout and ":100 " in gate.stdout, (gate.returncode, gate.stdout, gate.stderr)
-print("ok", len(CASES) + 3)
+print("ok", len(CASES) + 4)

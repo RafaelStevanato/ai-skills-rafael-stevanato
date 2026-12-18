@@ -59,7 +59,7 @@ class Caso(unittest.TestCase):
         self.assertIn("exit 0", r.stdout.splitlines()[-1])
 
     def test_claude_improve_alias_e_conflito(self):
-        nome = "stevanato-improve"
+        nome = "stevanato-skill-improve"
         self.skill(nome)
         scripts = self.repo / "skills" / nome / "scripts"
         scripts.mkdir()
@@ -81,6 +81,35 @@ class Caso(unittest.TestCase):
         self.assertTrue((canonico / "SKILL.md").is_file())
         self.assertIn(f"teste ok: {nome}/test_destino.py ({nome})", r.stdout)
         self.assertFalse(self.backups().exists())
+
+    def test_migra_improve_sem_duplicar(self):
+        nome, legado = "stevanato-skill-improve", "stevanato-improve"
+        self.skill(nome)
+        antiga = SKILL.format(nome=legado, desc="Anterior.")
+        for plataforma, raiz, pastas, destino in (
+            ("claude", ".claude/skills", [".claude/skills/improve", f".claude/skills/{legado}"], "improve"),
+            ("codex", ".agents/skills", [f".agents/skills/{legado}", f".codex/skills/{legado}"], nome),
+            ("gemini", ".gemini/config/skills", [f".gemini/config/skills/{legado}"], nome),
+        ):
+            base = self.home / raiz
+            origens = [self.home / p for p in pastas]
+            for p in origens:
+                p.mkdir(parents=True)
+                (p / "SKILL.md").write_text(antiga)
+            args = ("--plataforma", plataforma, "--sem-testes")
+            r = self.rodar(*args, "--simular")
+            self.assertEqual(r.returncode, 0, r.stdout)
+            for p in origens:
+                self.assertEqual((p / "SKILL.md").read_text(), antiga)
+            r = self.rodar(*args)
+            self.assertEqual(r.returncode, 0, r.stdout)
+            self.assertEqual((base / destino / "SKILL.md").read_text(), SKILL.format(nome=nome, desc="Faz coisas."))
+            for p in origens:
+                if p != base / destino:
+                    self.assertFalse(p.exists())
+                copias = self.backups().glob(f"*/{p.relative_to(self.home).as_posix()}/SKILL.md")
+                self.assertEqual([c.read_text() for c in copias], [antiga])
+            self.assertIn("backup nenhum", self.rodar(*args).stdout)
 
     def test_codex_com_agents_e_move_copia_antiga(self):
         antiga = self.home / ".codex" / "skills" / "alfa-skill"
@@ -145,6 +174,36 @@ class Caso(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout)
         self.assertIn("simular: instalada:", r.stdout)
         self.assertEqual(list(self.home.iterdir()), [])
+
+    def test_kernel_compartilhado(self):
+        raiz = REAL.parents[1] / "kernel"
+        comum = (raiz / "AGENTS.md").read_text(encoding="utf-8")
+        claude = (raiz / "CLAUDE.md").read_text(encoding="utf-8")
+        self.assertEqual(claude.partition("\n## Orquestração Claude")[0], comum)
+
+    def test_invocacao_manual(self):
+        self.skill("stevanato-skill-improve", desc="Manual.\ndisable-model-invocation: true")
+        for plataforma in ("claude", "codex", "gemini"):
+            r = self.rodar("--plataforma", plataforma, "--kernel", "--simular")
+            self.assertEqual(r.returncode, 0, r.stdout)
+        self.skill("stevanato-skill-improve", desc='Manual.\ndisable-model-invocation: "true"')
+        r = self.rodar("--plataforma", "claude")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("disable-model-invocation", r.stdout)
+        self.assertFalse(list(self.home.iterdir()))
+
+    def test_code_sem_kernel_global(self):
+        self.skill("stevanato-skill-code")
+        local = self.home / ".agents/skills/stevanato-skill-code/references/kernel.md"
+        self.assertEqual(self.rodar("--plataforma", "codex").returncode, 0)
+        self.assertEqual(local.read_text(), "kernel agents\n")
+        self.assertFalse((self.home / ".codex/AGENTS.md").exists())
+        self.assertIn("backup nenhum", self.rodar("--plataforma", "codex").stdout)
+        self.assertEqual(self.rodar("--plataforma", "codex", "--kernel").returncode, 0)
+        self.assertFalse(local.exists())
+        (self.home / ".codex/AGENTS.override.md").write_text("local")
+        self.assertEqual(self.rodar("--plataforma", "codex", "--kernel").returncode, 0)
+        self.assertEqual(local.read_text(), "kernel agents\n")
 
     def test_plataforma_invalida(self):
         self.assertEqual(self.rodar("--plataforma", "vim").returncode, 2)

@@ -130,9 +130,9 @@ def main() -> int:
             except ValueError:
                 exibicao = path
             valido = 0 < contagem <= 99
-            unidade = "linha" if contagem == 1 else "linhas"
-            aviso = "" if valido else " (documento vazio)" if not contagem else " (acima de 99)"
-            print(f"{exibicao}: {contagem} {unidade}{aviso}")
+            if not valido:
+                motivo = "preencha o documento vazio" if not contagem else "reduza para até 99 linhas"
+                print(f"{exibicao}:{max(1, contagem)} teto -> {motivo}")
             docs += 1
             linhas += contagem
             falhou |= not valido
@@ -141,7 +141,8 @@ def main() -> int:
         return 2
     documentos = "documento" if docs == 1 else "documentos"
     unidade = "linha" if linhas == 1 else "linhas"
-    print(f"Total: {docs} {documentos}, {linhas} {unidade}")
+    if not falhou:
+        print(f"Total: {docs} {documentos}, {linhas} {unidade}")
     return int(falhou)
 
 

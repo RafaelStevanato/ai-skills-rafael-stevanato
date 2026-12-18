@@ -5,7 +5,7 @@
 | # | Critério | Peso | Pergunta-chave |
 |---|---|---|---|
 | 1 | Invocation design | 2x | A escolha entre model-invoked e user-invoked é deliberada e adequada ao custo que cada modo paga? Teste: seção Invocação de `references/mecanica.md`. |
-| 2 | Description quality | 2x | Model-invoked: leading word na frente, 1 gatilho por ramo (sinônimo que renomeia o mesmo ramo é duplicação), nenhuma identidade redundante com o corpo. User-invoked: 1 linha para o humano, sem lista de gatilhos. Pontue contra o modo que a skill usa de fato: nunca penalize skill user-invoked por falta de gatilho. |
+| 2 | Description quality | 2x | Model-invoked exige leading word inicial, 1 gatilho distinto por ramo e nenhuma identidade repetida. User-invoked exige 1 linha para o humano sem lista. Pontue o modo real. Nunca desconte gatilho ausente de skill manual |
 | 3 | Steps vs. reference clarity | 1x | A skill separa passo ordenado de referência sob demanda? Pontue a clareza da separação, não a mistura. O material relacionado tem co-locação? |
 | 4 | Branch-aware disclosure & pointers | 2x | O que todo ramo precisa está inline, e o que só alguns ramos precisam fica atrás de ponteiro? A redação de cada ponteiro diz quando segui-lo ("se precisar de X, leia Y")? |
 | 5 | Conciseness | 2x | O `SKILL.md` é enxuto, sem `Sprawl` (teto: menos de 100 linhas; menor é melhor), com cada linha pagando o seu custo de contexto? |

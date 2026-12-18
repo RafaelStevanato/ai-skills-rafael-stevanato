@@ -1073,7 +1073,7 @@
           "https://www.rfc-editor.org/rfc/rfc8288",
           "https://www.rfc-editor.org/rfc/rfc9727#section-3"
         ],
-        "prompt": "Add Link response headers to your homepage that point agents to useful resources. For example: Link: </.well-known/api-catalog>; rel=\"api-catalog\" to advertise your API catalog, or Link: </docs/api>; rel=\"service-doc\" for API documentation. See RFC 8288 for the Link header format and IANA Link Relations for registered relation types.",
+        "prompt": "Add Link response headers to your homepage, e.g. Link: </.well-known/api-catalog>; rel=\"api-catalog\" for the API catalog or Link: </docs/api>; rel=\"service-doc\" for API docs. Use RFC 8288 syntax and IANA Link Relations for registered types.",
         "skillUrl": "https://isitagentready.com/.well-known/agent-skills/link-headers/SKILL.md"
       }
     ]

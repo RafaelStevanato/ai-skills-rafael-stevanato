@@ -28,7 +28,7 @@ Fase = onde o sintoma aparece: achar (o elemento) | clicar | digitar (e formulá
 | ler | Espera por algo lento (AJAX, SPA, 15 s) | Rode o snippet 4: polling dentro de 1 `javascript_tool`. Nunca faça laço de espera + screenshot |
 | ler | A ação tem de acontecer num instante exato | Faça a ação dentro do mesmo JS de polling (ex.: parar em 75%, clicar quando aparecer). O snippet 4 aguenta 15 s ou mais em 1 chamada |
 | ler | O retorno do `javascript_tool` se perde | O script navegou (`history.back`, clique em link): navegue numa chamada e leia em outra |
-| ler | Screenshot mostra a tela antiga, cor ou transição "não mudou", menu animado fora do lugar, clique durante animação erra | Painel oculto roda a página em segundo plano: a animação só avança num screenshot. Tire `screenshot 0.1` e leia de novo. Teste a classe (`classList`), não a cor computada |
+| ler | Screenshot antigo, cor ou transição "não mudou", menu ou clique fora do lugar | Em segundo plano no painel a animação só avança num screenshot. Tire `screenshot 0.1`, releia e teste `classList`, não a cor computada |
 | ler | Texto desenhado em `<canvas>` | Não está no DOM: procure no `<script>` inline (código abaixo da tabela) ou leia o screenshot |
 | ler | Status HTTP | Página atual: `performance.getEntriesByType("navigation")[0].responseStatus`. Outra URL: `(await fetch(url, { method: "HEAD" })).status` |
 | ler | Rolagem infinita não carrega | Cada rodada precisa de pelo menos 1.5 s (menos não carregou em teste). Rode o snippet 9 ou `computer scroll` (roda real do mouse). Melhor: ache a API (snippet 8) |

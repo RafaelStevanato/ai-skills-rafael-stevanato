@@ -7,9 +7,12 @@
 ## Critérios da auditoria (6 blocos)
 
 1. PERCEIVABLE
-   - Text alternatives para imagens (estratégia de alt text) | captions/transcripts para multimídia | cor nunca como único meio de transmitir informação | razões de contraste: texto normal 4.5:1 mínimo, texto grande 3:1 mínimo, componentes de UI 3:1 mínimo | redimensionar texto até 200% sem perda de conteúdo/funcionalidade | evitar imagens de texto (exceto logos).
+   - Text alternatives para imagens (estratégia de alt text) | captions/transcripts para multimídia | cor nunca como único meio de transmitir informação | razões de contraste: texto normal 4.5:1 mínimo, texto grande 3:1 mínimo, componentes de UI 3:1 mínimo |
+     redimensionar texto até 200% sem perda de conteúdo/funcionalidade | evitar imagens de texto (exceto logos).
 2. OPERABLE
-   - Toda a funcionalidade por teclado | sem keyboard traps | skip links para conteúdo repetitivo | page titles descritivos e únicos | focus order lógico e previsível | propósito do link claro pelo contexto | múltiplas formas de achar páginas (search, navigation, sitemap) | headings e labels descritivos | focus visible (outline mínimo de 2px, contraste 3:1) | pointer gestures com alternativa de ponteiro único | animação de movimento desativável (prefers-reduced-motion) | sem áudio com autoplay | alvo de ponteiro mínimo 24×24 CSS pixels (WCAG 2.5.8 AA) e meta de 44×44 CSS pixels em ponteiro grosso.
+   - Toda a funcionalidade por teclado | sem keyboard traps | skip links para conteúdo repetitivo | page titles descritivos e únicos | focus order lógico e previsível | propósito do link claro pelo contexto |
+     múltiplas formas de achar páginas (search, navigation, sitemap) | headings e labels descritivos | focus visible (outline mínimo de 2px, contraste 3:1) | pointer gestures com alternativa de ponteiro único |
+     animação de movimento desativável (prefers-reduced-motion) | sem áudio com autoplay | alvo de ponteiro mínimo 24×24 CSS pixels (WCAG 2.5.8 AA) e meta de 44×44 CSS pixels em ponteiro grosso.
 3. UNDERSTANDABLE
    - Idioma da página identificado | idioma das partes identificado | componentes de mesma função identificados de forma consistente | error identification clara | error suggestions fornecidas | error prevention para legal/financial/data (confirmations/reversible) | contextual help disponível.
 4. ROBUST

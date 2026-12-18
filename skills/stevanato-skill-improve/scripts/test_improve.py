@@ -55,9 +55,12 @@ with TemporaryDirectory(prefix="improve teste ") as pasta:
               "--test", *py, "app.py", "--build", *py, "-c",
               "from pathlib import Path; Path('dist').mkdir(exist_ok=True); Path('dist/app').write_bytes(b'42')")
     args = (*gate, "--base", base, "--bundle", "dist")
-    assert "gate: OK" in rodar(*args, "2", *etapas)
+    sucesso = rodar(*args, "2", *etapas)
+    assert len(sucesso.splitlines()) == 1 and "gate: OK" in sucesso
+    assert "build_segundos=" in sucesso and "bundle_bytes=2" in sucesso and "typecheck: N/A" in sucesso
     rodar(*args, "1", *etapas, codigo=1)
-    rodar(*args, "2", *etapas[:-1], "raise SystemExit(7)", codigo=7)
+    erro = rodar(*args, "2", *etapas[:-1], "print('x' * 500); print('causa'); raise SystemExit(7)", codigo=7)
+    assert "causa" in erro and "build falhou" in erro and "x" * 301 not in erro
     dados = json.loads(rodar(*py, SCRIPTS / "baseline_metrics.py", "--bundle", "dist"))
     assert dados["docs_de_instrucao"] == {"AGENTS.md": 61}
     assert dados["loc_total"] == 2 and dados["bundle_bytes"] == 2

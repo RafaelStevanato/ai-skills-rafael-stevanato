@@ -12,10 +12,11 @@ Separe ações que executam trabalho, controles de navegação e marcos de progr
 | ler | ver, copiar, abrir | cresce a `scale(1.1)` |
 | andar | avançar, voltar, fechar, cancelar, desfazer | desliza 2 px no sentido do movimento |
 | excluir | apagar, tirar, remover | gira -12 graus |
-- Atribua um token de cor a cada família de operação. Texto e ícone com contraste >= 4.5:1 sobre a cor da família, sobre a cor de feito e sobre a cor de erro: meça os 3.
+- Use um token por família de operação. Meça contraste de texto e ícone >= 4.5:1 nos três fundos (família, feito e erro).
 - 2 famílias nunca dividem cor. Família nova só para função nova, com cor e gesto que nenhuma outra usa (ex.: processo de IA).
 - A cor de feito é estado: nenhum botão em repouso a veste. O vermelho é só da família excluir e do estado de erro.
 - Mova apenas o ícone em repouso. Ao iniciar trabalho, ceda esse espaço ao aro das fases.
+- Compare os tokens de `families` do PRE-FLIGHT aos fundos renderizados. A sonda não verifica a paleta.
 
 ## 2. Nenhum botão apagado
 - Bana em botão de ação: cinza | `ghost` | `link` | `opacity` abaixo de 1 | `disabled` nativo | ação que só aparece no hover.

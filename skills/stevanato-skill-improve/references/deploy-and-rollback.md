@@ -22,6 +22,23 @@ Trate o SHA aprovado, a árvore Git e o identificador do deploy como provas dist
 | `go.mod`, `Cargo.toml`, `pom.xml`, `gradlew` ou solução .NET | Localize módulos, versão do compilador, wrappers e perfis usados pela CI. Preserve o alvo de produção. |
 | Outra stack ou vários serviços | Parta dos jobs de CI, comandos do repositório e imagens de build. Siga o encadeamento até cada serviço e separe validação de publicação. |
 
+## 3. Execute uma alteração atômica por vez
+- Execute as ondas na ordem planejada. Preserve contratos públicos e dados. Não apague dados de produção, exponha segredos ou execute migrações destrutivas.
+- Inclua o teste do contrato no mesmo lote. Rode a prova focal, confira o diff e prepare o commit pelo protocolo de entrega.
+- Nas fases 3 a 5, valide cada onda antes de avançar. Em falha, compare com a base, diagnostique a causa e faça até 3 tentativas de correção com a mesma prova.
+- Se persistir, desfaça só a alteração responsável, revalide e continue com as independentes.
+- Corrija a causa de falhas do projeto no escopo. Trate avisos de estilo e de tamanho recomendado como diagnóstico e mantenha as provas funcionais.
+- Pronto quando cada mudança retida tiver ganho, diff e prova, e cada recuo tiver causa e resultado.
+## 4. Verifique a interface
+- Execute `references/audit-ui-desktop-mobile.md` se a interface ou o efeito visual estiver no escopo.
+- Pronto quando cada rota e viewport tiver resultado ou limitação explícita.
+## 5. Valide o lote
+- Execute o Gate do lote abaixo com `scripts/verify_gate.sh`. Repita as métricas no mesmo alvo e nas mesmas condições do baseline.
+- Pronto quando os testes obrigatórios, a verificação de segredos e o build aplicável passarem no mesmo SHA. Explique o delta.
+## 6. Entregue
+- Siga Publicação abaixo só se restar diff útil verificado.
+- Pronto quando o último estado remoto autorizado estiver confirmado ou o bloqueio, a falha ou a recuperação tiver evidência.
+
 ## Commit atômico e recuo
 1. Prepare apenas os caminhos da alteração com `git add --`. Confira `git diff --cached --check`, nomes, conteúdo e arquivos binários.
    - Rode `bash "$S/scripts/verify_gate.sh" --scan` antes de cada commit. Use-o também como verificação local de pré-commit sob demanda, sem instalar hooks permanentes.

@@ -1,5 +1,5 @@
 # Copy de interface: rótulo, CTA, erro, estado vazio e microcopy (leia quando escrever qualquer texto visível)
-Texto corrido, copy longa de landing e roteiro vão para a skill de prosa PT-BR da sessão (`stevanato-skill-prose-ptbr`, quando instalada). As palavras banidas e o travessão estão na lista Slop Index = 0 do `SKILL.md`.
+Texto corrido, copy longa de landing e roteiro vão para a skill de prosa PT-BR da sessão (`stevanato-skill-prose-ptbr`, quando instalada). As palavras banidas e o travessão estão no Contrato de `references/build.md`.
 - Apague subtítulo que repete o título ("Settings" + "Manage your settings", "Equipe" + "Gerencie os membros da sua equipe"). Subtítulo só fica quando acrescenta fato que o título não tem: escopo, consequência, contagem real.
 - Nunca ponha linha de descrição sob toda seção ou card.
 - CTA = verbo + objeto ("Create invoice", "Invite member", "Exportar CSV"). Nunca "Get started", "Learn more", "Submit", "Click here", "Sign up", "Saiba mais", "Começar", "Enviar".
@@ -15,7 +15,8 @@ Texto corrido, copy longa de landing e roteiro vão para a skill de prosa PT-BR 
 - Fim de fluxo nomeia o resultado e oferece a próxima ação ("Invoice #1042 sent to Ana · View invoice"). Nunca um "Success!" seco.
 
 ## Densidade de texto e metadado (rótulo pequeno e metadado pseudo-técnico que fingem riqueza são o maior tell)
-- Bana metadado decorativo, o "data exhaust" (W3, S7): coordenada inventada (`47.6062°N`), timestamp e data, tag de versão, edição ou volume (`VOL. 04`, `ISSUE 02`), nome de edição, tempo de leitura (`READING: 41 MIN`), contagem de página ou item (`248 PAGES`), contagem de fonte (`LIVE · 11 SOURCES`), índice de prancha, figura ou seção (`PLATE 01`, `00 / SIGNATURE`), caminho de arquivo e anotação ornamental parecida. Só entra dado real, funcional e necessário.
+- Bana metadado decorativo, o "data exhaust" (W3, S7): coordenada inventada (`47.6062°N`), timestamp e data, tag de versão, edição ou volume (`VOL. 04`, `ISSUE 02`), nome de edição, tempo de leitura (`READING: 41 MIN`), contagem de página ou item (`248 PAGES`),
+  contagem de fonte (`LIVE · 11 SOURCES`), índice de prancha, figura ou seção (`PLATE 01`, `00 / SIGNATURE`), caminho de arquivo e anotação ornamental parecida. Só entra dado real, funcional e necessário.
 - Bana micro-rótulo monoespaçado em caixa alta (T4, T5) em cabeçalho, rodapé, canto, borda de imagem e quebra de seção.
 - Orçamento de rótulo (W2) para todo rótulo, legenda, tag e linha de microcopy. Teste de remoção: tire o texto; se nenhuma informação real se perde, apague. Prefira poucos elementos grandes e com sentido a muitos pequenos.
 - Bana rótulo redundante: tag `LOGO` no logo, tag `HERO` no hero, ou a mesma identidade (nome, edição, local) repetida em vários lugares.

@@ -49,7 +49,7 @@ Posição de controle, carga e feedback vivem em `references/dopamina.md`. `goal
 - Anel `focus-visible` em todo elemento interativo (`focus-visible:ring-2 focus-visible:ring-ring`). Nunca tire um outline sem substituto.
 
 ## Fluxo
-- Parkinson: comprima o fluxo: edição inline em vez de página de edição; ação de 1 clique com desfazer em vez de diálogo de confirmação (o desfazer nasce no lugar da ação ou na faixa de status, `references/dopamina.md`).
+- Parkinson: comprima o fluxo com edição inline e ação de 1 clique com desfazer no lugar da ação ou na faixa de status (`references/dopamina.md`).
 - Parkinson: diálogo de confirmação só em ação destrutiva; exclusão: `references/botoes.md`, seção 3.
 - Parkinson: wizard de vários passos só quando o passo seguinte depende da resposta anterior; senão 1 página.
 - Conexão uniforme: una os passos de 1 fluxo com trilho visível no stepper; cole controles que agem como 1 unidade (input + botão com `rounded-r-none`, controle segmentado); agrupe com fundo comum, não com card.

@@ -1,9 +1,15 @@
-# Orquestração (para quem planeja em host com subagente)
-- **Quem planeja:** delega a busca do passo 2, decide os passos 1 e 3 sobre o mapa devolvido, corta as tarefas, escreve o briefing e revisa a prova.
-- **Menor modelo capaz:** tarefa mecânica, de baixo risco ou comprovável por comando -> o nível menor | julgamento de código ou risco em segurança, dinheiro, dados de usuário ou migração -> o nível intermediário | risco vence mecânica: rename em pagamentos vai ao intermediário | nome e parâmetro de cada modelo vêm do arquivo global de instruções do host; sem ele, use os níveis que o host oferece, do menor ao mais capaz.
-- **Escalonamento:** 2 falhas na mesma tarefa -> suba 1 nível e cole o erro literal no novo briefing; 2 falhas do executor mais capaz -> quem planeja assume a tarefa.
-- **Corte:** 1 tarefa = 1 resultado comprovável por comando | tarefas independentes em paralelo | nunca 2 executores no mesmo arquivo.
-- **Briefing fechado** (o executor não vê a conversa nem esta skill): objetivo em 1 frase | `caminho:linha` e símbolos exatos | mudança exata, com o texto literal quando a forma importa | arquivos que ele pode criar ou alterar | comando de prova | copiados: as obrigações e o retorno de quem executa (passo 4) e as proibições do lote (sem `TODO`/`FIXME`, sem regravar arquivo com elisão, comentário só com prefixo, teste novo só se o briefing manda) | na busca do passo 2: copie as linhas do passo 2 e a 1ª de Armadilhas e peça `caminho:linha` por categoria.
-- **Fecho do lote:** depois da última tarefa, delegue ao nível menor a execução do `diff_gate.py` (de novo só depois de corrigir uma `FALHA`) e, em seguida, a checagem do lote (no briefing: caminho absoluto do gate, cwd dentro do repo, comando da checagem, sem pipe) e exija as 2 saídas literais com exit code; executores paralelos nunca rodam o gate, porque ele lê o diff de todos.
-- **Revisão:** aceite prova, não relato: cauda literal do comando + as 2 saídas do fecho do lote; leia só o hunk que toca Fronteiras e as linhas removidas dos arquivos tocados (linha do gate em Armadilhas); relato sem cauda literal volta ao executor.
-- **Armadilha:** executor de nível menor regrava arquivo inteiro com elisão ("... existing code ...") e apaga código real.
+# Orquestração do planejador
+- Delegue o mapa, decida escopo e degrau, distribua tarefas e revise as provas. Use modelos e escalonamento do host se definidos.
+- Sem política de host, use o menor capaz para mecânica de baixo risco e o intermediário para julgamento, dinheiro, dados, migração ou segurança. Risco vence mecânica até em rename.
+- Após 2 falhas na mesma tarefa, suba 1 nível com erro literal. Após 2 do executor mais capaz, assuma.
+- Separe por resultado comprovável. Paralelize só arquivos disjuntos.
+
+## Briefing fechado
+1. Fixe objetivo, `caminho:linha`, símbolos, mudança, texto literal quando importa, arquivos permitidos e comando de prova.
+2. Copie as obrigações e o retorno de Executor do `SKILL.md` se o executor não vê a skill. Vete `TODO`/`FIXME`, elisão e comentário sem prefixo. Só permita teste novo se listado.
+3. Para busca, inclua Alcance 1 e 2 e peça localização por categoria. Pronto quando cada tarefa tiver prova, dono e limite.
+
+## Fecho
+- Só após a última tarefa, delegue o Fecho do planejador ao nível menor. Inclua gate absoluto, cwd do repo, comando de validação e proibição de pipe.
+- Exija as 2 saídas literais com exit. Rejeite relato sem cauda e peça a prova ao executor. Confira Fronteiras, remoções e Limites do gate.
+- Armadilha observada, regravar arquivo com "... existing code ..." apaga código real. O gate lista arquivo novo como `REVISE`, mas não detecta teste editado fora do briefing. Revise o alcance no diff.

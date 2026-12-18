@@ -1,7 +1,8 @@
 # NAVEGADOR: paradas e os 6 passos de toda tarefa em site (leia antes de abrir site, automatizar fluxo ou raspar dado)
-- Nomes de ferramenta = os do painel (`mcp__Claude_Browser__*`). Sessão em Chrome, Codex ou Gemini: leia antes `references/plataformas.md` e traduza cada nome por ela.
-- Snippet N = `assets/snippets/NN-*.js`; mapa N -> arquivo, parâmetros e saídas: `references/snippets.md`.
+- Nomes de ferramenta = os do painel (`mcp__Claude_Browser__*`). Com navegador em Chrome, Codex ou Gemini: leia antes `references/plataformas.md` e traduza cada nome por ela.
+- Só com UI, snippet N = `assets/snippets/NN-*.js`; mapa N -> arquivo, parâmetros e saídas: `references/snippets.md`.
 - Leitura ou ação falhou, ou o estado lido depois da ação não é o esperado: ache o sintoma em `references/armadilhas.md` ou no passo 4 (clique por JS que não faz nada, diálogo que some, stub perdido) antes de repetir.
+- Faça no máximo 1 nova tentativa por hipótese verificada. Se o estado for incerto, pare sem repetir envio.
 
 ## Paradas (valem em todo passo e em todo host; a que ocorrer vai ao campo `parada:` do passo 6)
 - **CAPTCHA ou checagem anti-bot:** pare em: `bloqueio` não vazio no raio-x (passo 2) | "não sou um robô" | Turnstile | "Just a moment" | "Verificação adicional" | `account-verification`. Nunca resolva nem contorne a checagem: proibido trocar user-agent, usar stealth ou serviço de solver.
@@ -26,8 +27,8 @@
 - Navegador: painel = padrão (isolado do usuário; abre no passo 2).
   - Chrome (`mcp__claude-in-chrome__*`) só se o usuário pedir ou a tarefa exigir os logins dele (precisa da extensão conectada: `references/plataformas.md`).
   - Robô (Playwright) para automação recorrente sem supervisão (precisa de perfil com sessão logada à mão: leia `references/robo.md`).
-- Pronto quando 1 linha `rota: <nome> porque <motivo>` saiu antes do passo 2, com nome entre: sem navegador (API ou comando que dá o dado; siga direto ao passo 6) | painel | Chrome (pedido ou logins do usuário) | robô.
-  - Fora de "sem navegador", o motivo diz por que nenhuma API pública serve (nenhuma em `references/sites.md` nem conhecida, ou a tarefa exige ação na UI).
+- Pronto com rota definida. Só fora do painel, emita `rota: <nome> porque <motivo>` antes do passo 2 (sem navegador, Chrome ou robô). API suficiente, confira resposta, campo e origem e vá ao passo 6.
+  - Com UI, confirme que a tarefa exige interação ou que nenhuma API pública conhecida serve. Fora do painel, inclua esse motivo.
 
 ## 2. Abra e radiografe (passos 2 a 5 = ciclo por página: repita a cada página)
 - Abra com `navigate` e rode o raio-x (snippet 1) em 1 chamada, logo depois de abrir: bloqueio anti-bot, banner, modal, `<iframe>`, shadow DOM, formulários, APIs.
@@ -51,12 +52,13 @@
   - Exceção fechada, só onde nenhuma ferramenta alcança: upload no painel pelo snippet 7 (nenhuma ferramenta dele opera o seletor de arquivo do sistema) | `mouseleave` de exit intent | ação em instante exato, dentro do polling do snippet 4 (as 2 últimas: linhas de `references/armadilhas.md`).
   - Depois de cada exceção, leia o estado (upload: `inp.files[0]?.name`).
 - **Stub de diálogo:** instale o snippet 6 antes de todo clique que pode abrir `alert`, `confirm` ou `prompt`, e de novo depois de cada `navigate` ou reload (o JS da página zera).
+  - Só aceite (`__aceitar = true` ou `accept()`) se o usuário quer o resultado e as Paradas permitem. Na dúvida, cancele.
   - Motivo: o painel cancela diálogo nativo em silêncio (o `confirm()` ou `prompt()` "some" e a ação é cancelada); o Chrome congela a aba.
 - Pronto quando cada ação saiu por ferramenta de ação do host (painel: `computer`, `form_input`; outros hosts: `references/plataformas.md`; JS só nas 3 exceções) e todo clique que pode abrir diálogo achou o stub instalado nesta carga da página.
 
 ## 5. Lote e verificador
 - Sequência previsível: 1 lote (`browser_batch`) fechado por 1 verificador (`javascript_tool` que lê o estado).
-- O lote para no 1º erro: use isso como controle. Repetir até dar certo: intercale clique e JS que lança `Error` no sucesso (snippet 14).
+- O lote para no 1º erro: use isso como controle. Só em ação repetível com limite definido antes do lote: intercale clique e JS que lança `Error` no sucesso (snippet 14).
 - O retorno de uma ação do lote NÃO alimenta a ação seguinte: tenha coordenadas e refs antes de montar o lote.
 - Depois de toda ação que muda o estado da página, o verificador lê o estado por JS: `value`, `checked`, URL, texto visível, `document.activeElement`.
 - Pronto quando o verificador devolveu o estado esperado de cada ação que muda o estado da página.

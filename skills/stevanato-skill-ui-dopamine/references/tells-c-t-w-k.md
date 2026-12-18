@@ -29,7 +29,7 @@ Catálogo: 98 tells | este arquivo cobre os eixos 1 a 3 (C 15, T 10, W 3, K 27 =
 ## T - Typography | W - Copy (Axis 2)
 | ID | Tell | Sev | Como reconhecer |
 |---|---|---|---|
-| T1 | Google-shelf signature face | major | Identidade carregada por default gratuito do Google. Rotação rejeitada, sans: Inter, Space Grotesk, Sora, Syne, Archivo, Onest, Darker Grotesque, Geologica, Hanken Grotesk, Spline Sans, Schibsted Grotesk, Gabarito, Figtree, Quicksand; serif: Fraunces, Cormorant, Bodoni/Didones, Playfair, Petrona, Hedvig Letters Serif, Brygada 1918, Young Serif; mono: JetBrains Mono, IBM Plex Mono, Spline Sans Mono, Fragment Mono. Inter como body é aceito; Inter como assinatura é o tell. |
+| T1 | Google-shelf signature face | major | Identidade por default grátis do Google. Consulte "T1 Fontes" no fim. Inter como body é aceito. Inter como assinatura é o tell. |
 | T2 | Recognizable slop pairing | major | Fraunces+Work Sans, Space Grotesk+Inter, Sora+JetBrains Mono ou qualquer par serif-display+sans limpa reutilizado entre marcas. |
 | T3 | Didone-as-luxury reflex | major | Bodoni/Didot/Playfair escolhido porque algo "needs to feel expensive", em geral em caixa alta com letterspacing; Didone escolhida no piloto automático é slop. |
 | T4 | Mono as the house voice | minor | Monospace em copyright, eyebrows, legendas e labels por toda parte para sinalizar "technical"; mono só é correta para dado genuíno (timestamps, códigos, preços, tabelas). |
@@ -72,3 +72,8 @@ Catálogo: 98 tells | este arquivo cobre os eixos 1 a 3 (C 15, T 10, W 3, K 27 =
 | K25 | Botched glass | major | Banding/pixelização do blur sobre fundo chapado, sombra/glow vazando abaixo, halo em repouso ou blur que estoura no hover; blur ruim é pior que nenhum; premium pair: liquid glass real sobre fundo que vale refratar (ver `references/premium.md`). |
 | K26 | Grain over content | minor | Camada de noise sobre texto, ícones ou painéis, turvando a legibilidade; grain pertence ao substrato; 1 palavra display mascarada de propósito é a exceção permitida. |
 | K27 | AI-brand convergence kit | minor | Logo mark orbital/orbit-ring + azul corporativo + sans geométrica genérica (em geral nome terminado em -AI/-ly); cite a marca e a paleta realmente mostradas, a vibe sozinha não é evidência. |
+
+## T1 Fontes (rotação rejeitada para assinatura)
+- sans: Inter, Space Grotesk, Sora, Syne, Archivo, Onest, Darker Grotesque, Geologica, Hanken Grotesk, Spline Sans, Schibsted Grotesk, Gabarito, Figtree, Quicksand
+- serif: Fraunces, Cormorant, Bodoni/Didones, Playfair, Petrona, Hedvig Letters Serif, Brygada 1918, Young Serif
+- mono: JetBrains Mono, IBM Plex Mono, Spline Sans Mono, Fragment Mono

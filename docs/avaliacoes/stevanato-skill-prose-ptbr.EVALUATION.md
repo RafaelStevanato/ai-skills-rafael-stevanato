@@ -1,3 +1,35 @@
+# Revisão de prose-ptbr (18/12/2026)
+
+Revisão independente das regras, com a categoria histórica code-quality-and-review para comparar os mesmos critérios. A escala oficial termina em A.
+As notas refletem leitura técnica. Não houve medição de disparo automático em uma instalação nova. O script calcula a média ponderada.
+
+| Critério | Anterior | Atual | Evidência na pasta da skill |
+|---|---|---|---|
+| 1 | 85 | 91 | SKILL.md e a Trava factual invocada por growth exigem roteamento automático. |
+| 2 | 80 | 89 | SKILL.md distingue quatro ramos e limites. A descrição ainda traz variantes de humanizar. |
+| 3 | 86 | 94 | autoral.md separa os cinco passos dos formatos. |
+| 4 | 85 | 93 | Ação 1. reescrita.md delimita o caminho curto. diagnostico.md encaminha por ID. |
+| 5 | 58 | 89 | Ação 1. SKILL.md preserva o fecho comum. Hooks e manutenção ainda aparecem no mapa. |
+| 6 | 68 | 92 | SKILL.md separa chat, escrita entregue, microcopy e SEO. |
+| 7 | 85 | 95 | Trava factual, Guarda e Tentativas mantêm o vocabulário de reescrita.md e entrega.md. |
+| 8 | 92 | 92 | Ação 5. entrega.md exige auditoria nos dois sentidos e descarte inseguro. filtro.md distingue checagem de escrita. |
+| 9 | 85 | 97 | filtro.md e hook.md documentam perda de contraste, falsa limpeza e alterações fora do alvo. |
+| 10 | 92 | 94 | entrega.md registra 10/16 falsos gerúndios. assets/regressao.md exercita modalidade e autoria. |
+| 11 | 58 | 87 | Ação 5. perfis-voz.md prioriza amostra e gênero. A estimativa de originalidade de autoral.md continua subjetiva. |
+| 12 | 62 | 90 | Ação 3. entrega.md corta a tabela de tentativas. Ainda há lembretes de fecho no fim dos modos. |
+| 13 | 68 | 89 | Ação 2. cadencia.py lê palavras-banidas.md. O caminho curto preserva a guarda local. |
+| 14 | 76 | 90 | Ação 4. Contagens saíram do roteador e o histórico editorial foi a docs/decisoes. A heurística de data em diagnostico.md não prova autoria. |
+| 15 | N/A | N/A | Sem serviço obrigatório. Python e biblioteca padrão bastam. |
+| 16 | N/A | N/A | Mesma categoria e exclusão da avaliação anterior. Não há memória obrigatória entre sessões. |
+| 17 | 90 | 94 | cadencia.py e test_cadencia.py cobrem catálogo, contexto protegido e modalidade. Flexões ainda exigem julgamento. |
+| 18 | 78 | 95 | hook.md exige autorização, backup, reversão e prova por releitura. |
+
+`python3 skills/stevanato-skill-ops/scripts/score.py --fail-below 80 1:91:2 2:89:2 3:94:1 4:93:2 5:89:2 6:92:1 7:95:2 8:92:2 9:97:2 10:94:2 11:87:1 12:90:2 13:89:1 14:90:1 15:NA:1 16:NA:1 17:94:1 18:95:1`
+
+`overall = 92.04  ->  grade A`
+
+---
+
 # Avaliação de skill - stevanato-skill-prose-ptbr
 
 > Avaliada em: 2026-11-17
@@ -20,7 +52,8 @@ Conferência: `python3 -B scripts/score.py` com as 18 notas desta página (pesos
 
 Leitura feita: SKILL.md (81 linhas, 9.964 bytes) e todos os arquivos da pasta (187 KB no total). Os 3 testes de `scripts/` rodaram e imprimiram `ok 26`, `ok 7` e `ok 12`; `turnitout_ptbr.py --check references/entrega.md` saiu `0`.
 
-Classificação: a skill aplica regras de qualidade a texto já escrito (26 sinais, filtro determinístico, `--check`, hook opcional), com o filtro como motor. Pela árvore de decisão, a pergunta 6 (revisar e impor qualidade) é a mais próxima, ainda que o objeto seja prosa e não código. Isso liga #17 e #18 e deixa #15 e #16 como N/A.
+Classificação: a skill aplica regras de qualidade a texto já escrito (26 sinais, filtro determinístico, `--check`, hook opcional), com o filtro como motor. Pela árvore de decisão, a pergunta 6 (revisar e impor qualidade) é a mais próxima, ainda que o objeto seja prosa e não código. Isso liga
+#17 e #18 e deixa #15 e #16 como N/A.
 
 ## Quadro de notas
 
@@ -96,7 +129,8 @@ Pulado ("skipped"): o kernel global vivo ainda roteia para as 11 skills legadas,
 
 ### Observações
 
-Os prompts 7, 9 e 10 cobrem 3 exclusões literais da descrição (SEO, microcopy de tela, tradução literal); o 6 cobre território de `stevanato-skill-code`; o 8, de `stevanato-skill-ops`. Rode os 10 prompts depois do deploy do kernel novo e das 11 legadas removidas, em sessões independentes, e compare `SKILLS_USED` contra os dois lados da lista.
+Os prompts 7, 9 e 10 cobrem 3 exclusões literais da descrição (SEO, microcopy de tela, tradução literal); o 6 cobre território de `stevanato-skill-code`; o 8, de `stevanato-skill-ops`. Rode os 10 prompts depois do deploy do kernel novo e das 11 legadas removidas, em sessões independentes, e
+compare `SKILLS_USED` contra os dois lados da lista.
 
 ## Modos de falha detectados
 
@@ -164,7 +198,8 @@ Os prompts 7, 9 e 10 cobrem 3 exclusões literais da descrição (SEO, microcopy
 
 ---
 
-*Gerado pela skill [skill-evaluation](https://github.com/fabricioctelles/skills) v2.1.0, que une o [referencial de qualidade de skill da Anthropic](https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills) à metodologia [writing-great-skills](https://www.youtube.com/watch?v=UNzCG3lw6O0), de Matt Pocock.*
+*Gerado pela skill [skill-evaluation](https://github.com/fabricioctelles/skills) v2.1.0, que une o [referencial de qualidade de skill da Anthropic](https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills) à metodologia
+[writing-great-skills](https://www.youtube.com/watch?v=UNzCG3lw6O0), de Matt Pocock.*
 
 ## Histórico
 

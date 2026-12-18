@@ -42,7 +42,8 @@ Tells excluded with a justification tag. Each exclusion requires a `BRIEF:` or `
 | ID | Tell | Exclusion reason |
 |----|------|------------------|
 | {C1} | {Blue->purple gradient} | `BRIEF: client requested blue-purple as brand identity` |
-**Rule:** A tell can only be excluded with 1 tag and its validity condition: 1. `BRIEF:` cites a real brief reference that explicitly directed it, OR 2. `motivo: DESIGN DECISION:` gives concrete reasoning, OR 3. `motivo: CONTEXT:` names a tell in the Tolerance table of the identified context, OR 4. `motivo: PREMIUM PAIR:` cites attributes from the pairs table in `references/premium.md`. "We liked it" or "it looked good" are NOT valid exclusions.
+**Rule:** A tell can only be excluded with 1 tag and its validity condition: 1. `BRIEF:` cites a real brief reference that explicitly directed it, OR 2. `motivo: DESIGN DECISION:` gives concrete reasoning, OR 3.
+`motivo: CONTEXT:` names a tell in the Tolerance table of the identified context, OR 4. `motivo: PREMIUM PAIR:` cites attributes from the pairs table in `references/premium.md`. "We liked it" or "it looked good" are NOT valid exclusions.
 ## Absolute rules
 | # | Rule | Status | Evidence |
 |---|------|--------|----------|

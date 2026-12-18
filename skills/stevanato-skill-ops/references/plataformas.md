@@ -1,6 +1,6 @@
 # Plataformas: diferenças do Chrome e nome de ferramenta no Codex e no Gemini (leia quando a sessão não roda no painel: Chrome, Codex ou Gemini)
 
-## Chrome (testado em 2026-10-20)
+## Chrome
 As ferramentas `mcp__claude-in-chrome__*` rodam no Chrome real do usuário, com os logins dele. Diferenças para o painel:
 
 | Assunto | No Chrome |
@@ -15,15 +15,17 @@ As ferramentas `mcp__claude-in-chrome__*` rodam no Chrome real do usuário, com 
 | Upload | `file_upload` com o `ref` do input e um caminho que a sessão lê. Verifique `input.files[0].name` |
 | Site só em `http://` | Página de erro (`chrome-error://chromewebdata`, "Frame with ID 0 is showing error page"): o Chrome força HTTPS. Use a versão `https://` ou o painel |
 
-## Codex e Gemini (mapeamento ainda não testado em campo)
+## Codex e Gemini (mapeamento de origem sem prova local)
+- Só use uma linha se o host expuser o método na sessão. Sem correspondência, siga o manual do host e as Paradas.
 | Painel | Codex (`tab.playwright`, `tab.ax`, `tab.cua`) | Gemini (subagente `/browser`) |
 |---|---|---|
 | `navigate` | `tab.goto(url)`; nunca `goto` na URL que a aba já mostra: use `tab.reload()`; confira `await tab.url()` | `new_page`, `navigate_page`, `list_pages`, `select_page`, `close_page` |
 | `get_page_text` | `tab.playwright.locator("body").innerText()`; várias páginas: `browser.tabs.content({ urls, contentType: "text" })` | Página estática (HTTP puro, sem JavaScript, sem login): `read_url_content`; no navegador: `take_snapshot` |
 | `find`, `read_page` | `getByRole`, `getByLabel`, `getByText`, `locator(css)` (furam shadow DOM aberto); `frameLocator` em `<iframe>`; depois `tab.ax.write()` e `tab.playwright.domSnapshot()` | `take_snapshot` devolve o uid de cada elemento; o uid envelhece a cada re-render: tire snapshot novo |
-| `javascript_tool` (snippet) | Envolva o snippet em função com `return` e passe a `tab.playwright.evaluate(fn, arg)`: escopo só leitura (lê, mede e espera; não clica, não digita, não rola). Imprima com `nodeRepl.write(JSON.stringify(result, null, 1))` | `evaluate_script(function)`: envolva o snippet em expressão de função (`() => { ... }` ou `async () => { ... }`) com `return`; pede aprovação do usuário por padrão: junte as leituras em 1 chamada |
+| `javascript_tool` | Função com `return` em `tab.playwright.evaluate(fn, arg)` só lê, mede e espera. Não clica, digita ou rola | `evaluate_script(function)` com `return` em `() => { ... }` ou `async () => { ... }` |
+| Saída JS | `nodeRepl.write(JSON.stringify(result, null, 1))` | Agrupe leituras porque o host pede aprovação por padrão |
 | `computer left_click` | `.click()` do locator; `tab.cua.*` só em canvas, `<iframe>` de outra origem ou depois de o locator falhar | `click(uid)`; `click_at(x, y)` exige a flag experimentalVision: sem ela, entregue o passo ao usuário |
-| `form_input`, `computer type` | `fill` em campo simples (campo desabilitado: `fill` expira; espere `isEnabled()`); `pressSequentially` quando o site reage a tecla; `selectOption`; `check()` ou `setChecked()` | `fill(uid, value)`; `fill_form` para vários campos; `type_text` ou `press_key` quando o site reage a tecla |
+| `form_input`, `computer type` | `fill` após `isEnabled()` ou expira. Para eventos de tecla, `pressSequentially`. Use `selectOption`, `check()` ou `setChecked()` | `fill(uid, value)` ou `fill_form` em lote. Para eventos de tecla, `type_text` ou `press_key` |
 | `computer hover`, `left_click_drag`, `scroll` | `tab.cua.move`, `tab.cua.drag({ path: [from, to] })`, `tab.cua.scroll` (o snippet 9 rola por ele, em laço no REPL) | `hover(uid)`, `drag(from_uid, to_uid)`; rolagem por JS |
 | Snippet 4 (espera) | `locator.waitFor({ state: "visible" })` ou `waitForURL`; senão laço no REPL com `tab.playwright.waitForTimeout(passo)` (ação em instante exato: aja na mesma iteração) | `wait_for(text: [...])` quando texto visível marca a condição; senão o snippet 4 |
 | Snippet 6 (stub de diálogo) | `tab.getJsDialog()`: `dismiss()` por padrão; ação travou: confira `getJsDialog()` antes de repetir | `handle_dialog` com `action: "dismiss"` por padrão; em script seu, `dialogAction` do `evaluate_script` |
@@ -31,7 +33,7 @@ As ferramentas `mcp__claude-in-chrome__*` rodam no Chrome real do usuário, com 
 | `read_network_requests`, snippet 8 | Campo `apis` do raio-x; vazio: liste os `src` dos scripts e procure neles com `curl` + `grep` no shell | `list_network_requests` com `resourceTypes: ["fetch", "xhr"]`, depois `get_network_request` |
 | Aba nova | `browser.tabs.list()`: leia, feche, volte; ou leia o `href` e `goto` na aba atual | `list_pages`, `select_page`, `close_page`; ou leia o `href` e navegue |
 | `browser_batch` + snippet 14 | Laço limitado no REPL; pare cedo em bloqueio ou diálogo | Laço limitado: `click(uid)` + função de checagem; pare em sucesso, bloqueio ou diálogo |
-| Coordenada (snippets 2 e 12) | `tab.cua` usa coordenada de screenshot: role antes por `tab.cua.scroll` (o `evaluate` não rola), ponha em `FRAME_W` a largura do screenshot e confirme o alvo com `tab.playwright.elementInfo({ x, y })` | Aja pelo uid; coordenada só em `click_at` (pixel CSS: `FRAME_W = innerWidth`) |
+| Coordenada (snippets 2 e 12) | `tab.cua` usa screenshot. Role por `tab.cua.scroll` (`evaluate` não rola), ajuste `FRAME_W` à largura da captura e confira `tab.playwright.elementInfo({ x, y })` | Use uid. Só `click_at` usa pixel CSS, `FRAME_W = innerWidth` |
 | Status HTTP de outra URL | `curl -sI <url>` | `curl -sI <url>` |
 
 - **Codex:** o plugin Browser ou Chrome é dono do preparo, da escolha do navegador e da política de confirmação: siga o plugin; as Paradas vencem onde são mais estritas.

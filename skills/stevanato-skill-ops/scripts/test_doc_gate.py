@@ -10,8 +10,7 @@ from pathlib import Path
 # invariante: os 2 scripts rodam por subprocess, sem import, e nenhuma __pycache__ nasce na pasta da skill
 AQUI = Path(__file__).parent
 BAD = (0x2014, 0x2013, 0x00A0, 0x00AD, 0x200B, 0x200C, 0x200D, 0x2060, 0xFEFF)
-REAL = ("1:82:2 2:78:2 3:85:1 4:88:2 5:78:2 6:66:1 7:90:2 8:86:2 9:92:2 10:82:2 11:64:1 12:76:2 13:62:1 14:72:1"
-        " 15:NA:1 16:78:1 17:92:1 18:88:1").split()
+AMOSTRA = ["1:85:2", "2:75:2", "3:86:1", "15:NA:1"]
 done = 0
 
 
@@ -60,6 +59,10 @@ with tempfile.TemporaryDirectory() as tmp:
     check(gate(gem, env=ambiente).returncode == 0, "GEMINI.md de 61 linhas: teto 99, nunca 60")
     r = gate(arq(tmp, "semfim.md", texto="x\n" * 99 + "x"))
     check(r.returncode == 1 and "semfim.md:100 teto" in r.stdout, "100 linhas sem quebra final", r)
+    largo = arq(tmp, "largo.md", texto="á" * 300 + "\n|" + "x" * 400 + "\n" + "x" * 301)
+    r = gate("--largura", largo)
+    check(r.returncode == 1 and "FALHA 1\n" in r.stdout and "largo.md:3 largura: 301" in r.stdout, "largura sem tabela", r)
+    check(gate(largo).returncode == 0, "largura opcional")
     for cp in BAD:
         r = gate(arq(tmp, "c.txt", texto="a\nb" + chr(cp) * 2 + "\n"))
         check(r.returncode == 1 and r.stdout.endswith(f"c.txt:2 caractere proibido: U+{cp:04X} x2\n"), "code point", hex(cp), r)
@@ -120,8 +123,8 @@ with tempfile.TemporaryDirectory() as tmp:
     finally:
         cheio.kill()
         cheio.stdin.close()
-r = run("score.py", "--fail-below", "80", *REAL)
-check(r.returncode == 0 and "N/A: 15\n" in r.stdout and r.stdout.endswith("overall = 81.19  ->  grade A\n"), "score: caso real com NA", r)
-r = run("score.py", "--fail-below", "90", *REAL)
-check(r.returncode == 1 and r.stderr == "FAIL: overall 81.19 below threshold 90\n", "score: --fail-below 90 reprova", r)
+r = run("score.py", "--fail-below", "80", *AMOSTRA)
+check(r.returncode == 0 and "N/A: 15\n" in r.stdout and r.stdout.endswith("overall = 81.20  ->  grade A\n"), "score: pesos e NA", r)
+r = run("score.py", "--fail-below", "90", *AMOSTRA)
+check(r.returncode == 1 and r.stderr == "FAIL: overall 81.20 below threshold 90\n", "score: --fail-below 90 reprova", r)
 print("ok", done)

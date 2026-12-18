@@ -5,35 +5,34 @@ Marque ✓ em cada sinal encontrado e ✗ nos ausentes. Conte cada linha uma vez
 |---|---|---|---|
 | Isca | Ordem de lembrar, anúncio de retorno ou revelação adiada, inclusive entre cortes | 2 | Apresente a pista em uso e retome pelo que muda |
 | Isca | Suposição sobre atenção, conhecimento ou reação do público, apelo à exclusividade ou ao engajamento | 2 | Retire o apelo. Proteja a afirmação que tem valor próprio |
-| Conteúdo | Atribuição vaga ("estudos mostram", "especialistas dizem") | 3 | Preserve a atribuição; especifique só se a fonte citada já está no material; senão, nomeie a lacuna no relatório |
-| Conteúdo | Ênfase inflada sem base ("revolucionário", "sem precedentes") | 3 | Preserve a força e a autoria da avaliação; sugira a redução no relatório e só altere com autorização |
+| Conteúdo CO5 | Atribuição vaga ("estudos mostram", "especialistas dizem") | 3 | Preserve a atribuição; especifique só se a fonte citada já está no material; senão, nomeie a lacuna no relatório |
+| Conteúdo CO1 | Ênfase inflada sem base ("revolucionário", "sem precedentes") | 3 | Preserve a força e a autoria da avaliação; sugira a redução no relatório e só altere com autorização |
 | Conteúdo | Dado possivelmente fabricado ou impreciso | 3 | Preserve no texto e marque para verificação; corrija só com fonte fornecida ou autorização do usuário |
-| Conteúdo | Fonte específica cuja existência não se confirma (autor, ano, DOI, link, número de página) | 3 | Não corrija nem troque a referência: marque para verificação e avise que a afirmação que depende só dela sai se a fonte citada não se confirmar |
-| Linguagem | Vocabulário genérico ("impacto", "contexto", "cenário") | 3 | Troque por termo preciso que o material já sustenta |
-| Linguagem | Perífrase rebuscada para evitar "ser", "ter" ou "estar" | 2 | Restaure o verbo simples quando natural ao registro |
-| Linguagem | Paralelismo mecânico em 3 ou mais itens | 2 | Desfaça a simetria que acrescenta enchimento. Preserve itens reais e comparáveis |
-| Tom | Ressalva excessiva ("pode ser que talvez", "parece que") | 2 | Corte a redundância sem aumentar a certeza |
-| Tom | Autorreferência de IA ("como modelo de linguagem...") | 3 | Remova o aviso padrão sem criar opinião |
-| Tom | Inflação de gravidade ("questão crucial para a humanidade") | 2 | Reduza a escala sem criar comparação nova |
-| Tom | Máxima de camiseta ("X é a linguagem de Y", "X não é ferramenta, é espelho") | 2 | Troque a frase de efeito pela afirmação específica que ela substitui |
-| Composição | Molde introdutório ("Neste artigo, exploraremos...") | 3 | Corte e vá direto ao conteúdo existente |
-| Composição | Conclusão em molde ("em resumo", "conclui-se que") | 3 | Enxugue ou reorganize a conclusão existente |
-| Composição | Transições artificiais ("primeiramente", "em segundo lugar") | 2 | Use conectivos naturais |
-| Composição | Primeira frase repete o título | 1 | Corte a frase repetida e comece pelo conteúdo |
-| Composição | Alternativa falsa levantada e descartada em meia frase | 2 | Remova a opção descartada e mantenha só a restrição real |
-| Composição | Documentação que descreve a versão anterior em vez do comportamento atual | 2 | Descreva o estado atual (padrão e exceções em `references/tecnico.md`) |
-| Estilo | Travessão (`U+2014`) ou meia-risca (`U+2013`) de aparte no meio da frase | 2 | Troque ou reescreva a frase: troca e exceções em `## Marcas banidas` do `SKILL.md` |
-| Estilo | Negrito ou formatação excessiva | 1 | Modere conforme o gênero |
-| Estilo | Emoji em cada item (padrão ChatGPT) | 1 | Remova os que não têm função |
-| Estilo | Markdown não solicitado (títulos e listas automáticas em prosa) | 2 | Remova quando não serve ao gênero |
-| PT-BR | Oficialês ("cumpre salientar", "no âmbito de") | 2 | Troque por construção direta |
-| PT-BR | Gerundismo ("vamos estar analisando") | 2 | Converta para forma verbal direta |
-| PT-BR | ENEM-ismo (introdução ampla ou moral genérica) | 2 | Comece ou termine pelo argumento que a fonte sustenta |
-| Estrangeirismos | Tradução forçada de termo de tecnologia | 2 | Restaure o termo consagrado no domínio |
-| Estrangeirismos | Anglicismo artificial fora de contexto técnico | 1 | Remova |
-- Para cada ✓, consulte a referência em `references/` pelo nome da categoria.
-  - Isca -> `references/cliches.md` | Conteúdo -> `references/padroes-conteudo.md` | Tom -> `references/padroes-tom.md` | Linguagem -> `references/padroes-linguagem.md`
-  - PT-BR e Estrangeirismos -> `references/padroes-ptbr.md` | Composição -> `references/padroes-composicao.md` | Estilo -> `references/padroes-estilo.md`
+| Conteúdo CO7 | Fonte específica cuja existência não se confirma (autor, ano, DOI, link, número de página) | 3 | Não corrija nem troque a referência: marque para verificação e avise que a afirmação que depende só dela sai se a fonte citada não se confirmar |
+| Linguagem LI1 | Vocabulário genérico ("impacto", "contexto", "cenário") | 3 | Troque por termo preciso que o material já sustenta |
+| Linguagem LI2 | Perífrase rebuscada para evitar "ser", "ter" ou "estar" | 2 | Restaure o verbo simples quando natural ao registro |
+| Linguagem LI4 | Paralelismo mecânico em 3 ou mais itens | 2 | Desfaça a simetria que acrescenta enchimento. Preserve itens reais e comparáveis |
+| Tom TO4 | Ressalva excessiva ("pode ser que talvez", "parece que") | 2 | Corte a redundância sem aumentar a certeza |
+| Tom TO2 | Autorreferência de IA ("como modelo de linguagem...") | 3 | Remova o aviso padrão sem criar opinião |
+| Tom TO10 | Inflação de gravidade ("questão crucial para a humanidade") | 2 | Reduza a escala sem criar comparação nova |
+| Tom TO14 | Máxima de camiseta ("X é a linguagem de Y", "X não é ferramenta, é espelho") | 2 | Troque a frase de efeito pela afirmação específica que ela substitui |
+| Composição CP1 | Molde introdutório ("Neste artigo, exploraremos...") | 3 | Corte e vá direto ao conteúdo existente |
+| Composição CP5 | Conclusão em molde ("em resumo", "conclui-se que") | 3 | Enxugue ou reorganize a conclusão existente |
+| Composição CP7 | Transições artificiais ("primeiramente", "em segundo lugar") | 2 | Use conectivos naturais |
+| Composição CP8 | Primeira frase repete o título | 1 | Corte a frase repetida e comece pelo conteúdo |
+| Composição CP9 | Alternativa falsa levantada e descartada em meia frase | 2 | Remova a opção descartada e mantenha só a restrição real |
+| Composição técnico | Documentação que descreve a versão anterior em vez do comportamento atual | 2 | Descreva o estado atual (padrão e exceções em `references/tecnico.md`) |
+| Estilo ES1 | Travessão (`U+2014`) ou meia-risca (`U+2013`) de aparte no meio da frase | 2 | Troque ou reescreva a frase: troca e exceções em `## Marcas banidas` do `SKILL.md` |
+| Estilo ES5 | Negrito ou formatação excessiva | 1 | Modere conforme o gênero |
+| Estilo ES8 | Emoji em cada item (padrão ChatGPT) | 1 | Remova os que não têm função |
+| Estilo ES10 ou ES6 | Markdown não solicitado (títulos e listas automáticas em prosa) | 2 | Remova quando não serve ao gênero |
+| PT-BR PT7, PT5 ou PT9 | Oficialês ("cumpre salientar", "no âmbito de") | 2 | Troque por construção direta |
+| PT-BR PT1 | Gerundismo ("vamos estar analisando") | 2 | Converta para forma verbal direta |
+| PT-BR PT4 ou CP5 | ENEM-ismo (introdução ampla ou moral genérica) | 2 | Comece ou termine pelo argumento que a fonte sustenta |
+| Estrangeirismos PT11 | Tradução forçada de termo de tecnologia | 2 | Restaure o termo consagrado no domínio |
+| Estrangeirismos PT11 | Anglicismo artificial fora de contexto técnico | 1 | Remova |
+- Para cada ✓, leia só o ID pertinente, o preâmbulo e o fecho. Localize por `rg -n "^## "`. Em `modo_revisão`, siga a leitura integral do passo 5 de `references/reescrita.md`. Iscas -> `references/cliches.md`.
+- CO -> `references/padroes-conteudo.md`. TO -> `references/padroes-tom.md`. LI -> `references/padroes-linguagem.md`. PT -> `references/padroes-ptbr.md`. CP -> `references/padroes-composicao.md`. ES -> `references/padroes-estilo.md`.
 - Antes de marcar as 2 linhas de Estrangeirismos, confira o termo em `## Estrangeirismos preservados` de `references/escrita-limpa.md`.
 - Perfil Jurídico: o oficialês pode ser deliberado. Marque repetição mecânica e falta de função, nunca a mera presença da expressão.
 - Em criação o texto diagnosticado é o seu rascunho: corrija nele o que a linha acusa; "preserve" protege só o que veio do material.

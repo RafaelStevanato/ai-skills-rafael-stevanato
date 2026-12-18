@@ -7,7 +7,11 @@ function varrer(raiz, ox, oy, via) {
   let porSeletor = []; try { porSeletor = [...raiz.querySelectorAll(ALVO)]; } catch {}
   const todos = [...raiz.querySelectorAll("*")];
   const porTexto = porSeletor.length ? [] : todos.filter(e => !PULAR.has(e.tagName) && !e.shadowRoot && textoDe(e).includes(alvo) && ![...e.children].some(c => textoDe(c).includes(alvo)));
-  for (const e of [...porSeletor, ...porTexto]) { const r = e.getBoundingClientRect(); out.push({ via, tag: e.tagName.toLowerCase(), texto: textoDe(e).slice(0, 60), visivel: visivel(e), desabilitado: !!e.disabled, x: Math.round((ox + r.x + r.width / 2) * k), y: Math.round((oy + r.y + r.height / 2) * k) }); }
+  for (const e of [...porSeletor, ...porTexto]) {
+    const r = e.getBoundingClientRect();
+    out.push({ via, tag: e.tagName.toLowerCase(), texto: textoDe(e).slice(0, 60), visivel: visivel(e),
+      desabilitado: !!e.disabled, x: Math.round((ox + r.x + r.width / 2) * k), y: Math.round((oy + r.y + r.height / 2) * k) });
+  }
   for (const e of todos) {
     if (e.shadowRoot) varrer(e.shadowRoot, ox, oy, via + ">shadow:" + e.tagName.toLowerCase());
     if (e.tagName === "IFRAME" || e.tagName === "FRAME") { const r = e.getBoundingClientRect(); try { varrer(e.contentDocument, ox + r.x + e.clientLeft, oy + r.y + e.clientTop, via + ">" + e.tagName.toLowerCase()); } catch { out.push({ via, iframeOutraOrigem: e.src.slice(0, 80) }); } }

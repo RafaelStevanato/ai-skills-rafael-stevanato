@@ -29,8 +29,10 @@
 | E | `cta.chip` | string ou `null` | linha de reforço sob a headline; aceita HTML (entra por `innerHTML`); `null` ou `''` remove a linha |
 | E | `cta.button` | string | rótulo do botão; a seta é um span à parte |
 | E | `cta.foot` | string | linha pequena na base, em geral o domínio |
-- **`tap` e `screenScroll` são 1 gesto:** o ponto tem de cair no alvo de `screen` depois da rolagem. Para o pixel `(x, y)` de uma captura de largura `L`: `tap.x = 296 + x * 488 / L` e `tap.y = 408 + y * 488 / L + screenScroll` (296 e 408 = `left` e `top` do telefone + 16 de padding; 488 = largura útil da tela).
-- **Galeria (mecanismo):** a lista é completada com `null` até 12 entradas (`Math.max(CONFIG.gallery.length, 12)`) e espalhada numa grade 7x7: a célula `i` recebe `gallery[(i * 3 + Math.floor(i / 7) * 5) % gallery.length]` e a célula central mostra `after`. Entrada `null` vira placeholder; com poucas imagens distintas a fórmula põe a mesma imagem lado a lado.
+- **`tap` e `screenScroll` são 1 gesto:** o ponto tem de cair no alvo de `screen` depois da rolagem.
+  - Para o pixel `(x, y)` de uma captura de largura `L`: `tap.x = 296 + x * 488 / L` e `tap.y = 408 + y * 488 / L + screenScroll` (296 e 408 = `left` e `top` do telefone + 16 de padding; 488 = largura útil da tela).
+- **Galeria (mecanismo):** a lista é completada com `null` até 12 entradas (`Math.max(CONFIG.gallery.length, 12)`) e espalhada numa grade 7x7: a célula `i` recebe `gallery[(i * 3 + Math.floor(i / 7) * 5) % gallery.length]` e a célula central mostra `after`.
+  - Entrada `null` vira placeholder; com poucas imagens distintas a fórmula põe a mesma imagem lado a lado.
 
 ## Cores
 `CONFIG.colors` grava variáveis CSS em `document.documentElement` na carga:

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Stevanato Improve"
+  short_description: "Melhore a main com escopo explícito e prova"
+  default_prompt: "Use $stevanato-skill-improve. Confirme o escopo e os modificadores antes de executar."
+policy:
+  allow_implicit_invocation: false

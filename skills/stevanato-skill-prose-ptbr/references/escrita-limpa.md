@@ -1,4 +1,4 @@
-# Escrita limpa: limites de todo texto que você escreve ou reescreve, isenções por perfil e estrangeirismos preservados (leia antes de redigir, em todo Modo que escreve; no TÉCNICO, só em README, guia ou relatório)
+# Escrita limpa: limites de todo texto que você escreve ou reescreve, isenções por perfil e estrangeirismos preservados (leia em texto longo, em README, guia, relatório ou para conferir uma isenção)
 Limite em conflito com a trava factual (`## Trava factual` do `SKILL.md`): vale a trava.
 
 ## Estrutura
@@ -15,7 +15,7 @@ Limite em conflito com a trava factual (`## Trava factual` do `SKILL.md`): vale 
 | Parataxe (3 ou mais frases declarativas curtas em sequência, sem conectivo): proibida em voz neutra e em prosa autoral | Isentos: Português simplificado, Assertivo, Enxuto e Resumo (frase curta é a regra deles) e voz de autor cuja amostra usa fragmentos |
 | Comprimento (regra e faixas: cadência de `## Marcas banidas` do `SKILL.md`) | Português simplificado: máximo de 25 palavras por frase (alvo de 13 a 18), e esse teto prevalece; parágrafo com menos de 3 frases: não exija 3 tamanhos |
 | Marcadores: no máximo 5 seguidos, de tamanhos desiguais; o que cabe em 1 frase vira frase | Isentos: Português simplificado (R10: lista para 3 ou mais itens) e Resumo (mais de 5 quando o status exige) |
-| Fragmento dramático (ES11): no máximo 1 por texto fora do Twitter; evite em artigo e e-mail | Crônica e Post de rede social: fica quando faz parte da voz; frase "feia" (fragmento, ou período longo que segue porque o pensamento não acabou) só em perfil autoral cuja voz a sustenta; Enxuto: frase de 1 a 3 palavras é o formato (1 linha), não fragmento dramático |
+| Fragmento dramático (ES11): no máximo 1 por texto fora do Twitter; evite em artigo e e-mail | Crônica e Post de rede social: fica quando faz parte da voz; frase "feia" (fragmento ou período longo por ideia em curso) só se a voz autoral a sustenta. Enxuto permite 1 a 3 palavras na única linha |
 | Vocabulário. Prefira o termo preciso que quem assina usaria. Repita o referente se trocar por sinônimo trouxer dúvida. | Português simplificado: a R4 (palavras comuns) prevalece |
 | Voz ativa: nunca invente agente para eliminar a passiva; sinalize 3 ou mais passivas seguidas | Passiva legítima com agente desconhecido ou irrelevante e em gênero formal (jurídico, acadêmico, normativo) |
 | Emoji decorativo (🚀💡🎯✨): proibido | Resumo: ✅🟡⬜❔🔴 são notação funcional de estado |
@@ -52,4 +52,4 @@ Limite em conflito com a trava factual (`## Trava factual` do `SKILL.md`): vale 
 ## Aplicação silenciosa
 - Retire comentários sobre a edição, como "as per the guidelines" e "conforme as diretrizes", da peça final.
 - Relatório que o regime exige fica fora do texto entregue; nunca afirme ter feito uma checagem que você não rodou.
-- Pronto quando `## Verificação` de `references/entrega.md` não tem ✗ (texto curto: os itens essenciais dela). Reescreva enquanto houver tentativa no regime (teto: `## Roteador` do `SKILL.md`).
+- Pronto quando `## Verificação` de `references/entrega.md` não tem ✗ (texto curto: os itens essenciais dela). Reescreva enquanto houver tentativa no regime (teto: `## Regimes` de `references/reescrita.md` ou `## Roteador` do `SKILL.md`).

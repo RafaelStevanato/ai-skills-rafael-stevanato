@@ -1,3 +1,25 @@
+# Revisão de ops (18/12/2026)
+
+Revisão incremental das ações prioritárias. Mantive categoria, pesos e notas dos critérios não listados. A avaliação original segue abaixo.
+As notas refletem leitura técnica. Não houve medição de disparo automático em uma instalação nova. O script calcula a média ponderada.
+
+| Critério | Anterior | Atual | Evidência na pasta da skill |
+|---|---|---|---|
+| 2 | 74 | 85 | Ação 1. API pública e toda montagem de comando agy constam na descrição e no roteador. |
+| 4 | 86 | 91 | Ação 3. Navegador em API lê só Paradas, Rota, Fecho e nota do site. Espelhos legados têm condição própria. |
+| 5 | 86 | 90 | Ação 3. SKILL.md não inclui a operação do gate nem a instalação de hook. |
+| 11 | 68 | 80 | Ação 4. navegador.md exige rota explícita só fora do painel. O verificador continua obrigatório. |
+| 12 | 72 | 82 | Ação 4. Saíram exemplos da árvore e recordatórios finais de avaliar.md. Ficaram valores, seletores e exceções de componentes e robô. |
+| 13 | 74 | 87 | Ação 2. Docstring de doc_gate.py concentra o contrato. Stub de diálogo fica no passo 4 de navegador.md. |
+| 14 | 74 | 82 | Ação 5. Datas dos ensaios vão ao NOTICE. plataformas.md condiciona o uso ao método real do host, sem prova em Gemini. |
+| 17 | 92 | 94 | scripts/test_doc_gate.py prova largura, pipe aberto no Windows e pesos com amostra sintética. |
+
+`python3 skills/stevanato-skill-ops/scripts/score.py --fail-below 80 1:80:2 2:85:2 3:86:1 4:91:2 5:90:2 6:64:1 7:88:2 8:90:2 9:92:2 10:90:2 11:80:1 12:82:2 13:87:1 14:82:1 15:62:1 16:NA:1 17:94:1 18:82:1`
+
+`overall = 85.12  ->  grade A`
+
+---
+
 # Skill Evaluation: stevanato-skill-ops
 
 > Evaluated: 2026-11-17
@@ -18,7 +40,8 @@
 
 Conta feita por `python3 scripts/score.py`: `sum(score x weight) = 2118`, `sum(weight) = 26`, `overall = 81.46  ->  grade A`.
 
-Classificação: a árvore de decisão pergunta primeiro se a skill ensina a chamar API, CLI ou SDK. Aqui ela ensina as ferramentas do painel e do Chrome, os 14 snippets, as APIs públicas BR com campos, o `agy` e os 2 scripts, tudo com listas de armadilhas (`references/navegador.md`, `references/snippets.md`, `references/sites.md`, `references/agy.md`). Por isso `library-and-api-reference`.
+Classificação: a árvore de decisão pergunta primeiro se a skill ensina a chamar API, CLI ou SDK. Aqui ela ensina as ferramentas do painel e do Chrome, os 14 snippets, as APIs públicas BR com campos, o `agy` e os 2 scripts, tudo com listas de armadilhas (`references/navegador.md`,
+`references/snippets.md`, `references/sites.md`, `references/agy.md`). Por isso `library-and-api-reference`.
 
 ## Scorecard
 
@@ -97,7 +120,8 @@ Conjunto de regressão, sem execução: as colunas `Triggered` e `Other skills` 
 ### Observations
 
 - Cobertura dos should-not-trigger pelas 3 fontes: o 6 testa a exclusão explícita do `description` (`SKILL.md:7`), o 7 e o 8 testam território de skill irmã (`stevanato-skill-ui-dopamine`, `stevanato-skill-growth-media`), o 9 e o 10 testam pedido genérico que o modelo resolve sem skill.
-- Prompts de maior risco para rodar depois do deploy: o 1 (dado público por API, ramo que o `description` não nomeia: `SKILL.md:4`, `SKILL.md:23`) e o 5 (`agy` com flag de risco, onde `description` e roteador divergem: `SKILL.md:6`, `SKILL.md:21`). O 10 fica na fronteira do ramo NAVEGADOR e mede se "operar site" vaza para pesquisa geral.
+- Prompts de maior risco para rodar depois do deploy: o 1 (dado público por API, ramo que o `description` não nomeia: `SKILL.md:4`, `SKILL.md:23`) e o 5 (`agy` com flag de risco, onde `description` e roteador divergem: `SKILL.md:6`, `SKILL.md:21`). O 10 fica na fronteira do ramo NAVEGADOR e
+  mede se "operar site" vaza para pesquisa geral.
 - Os critérios 1 e 2 foram pontuados só por leitura, sem contagem.
 
 ## Failure Modes Detected
@@ -118,7 +142,8 @@ Conjunto de regressão, sem execução: as colunas `Triggered` e `Other skills` 
 
 **Evidence:** `SKILL.md:4` (NAVEGADOR sem gatilho de dado público e com "raspar dado" e "scrape" renomeando o mesmo gatilho) e `SKILL.md:23`; `SKILL.md:6` (AGY "antes de montar comando") contra `SKILL.md:21` (só com flag de risco).
 
-**Fix:** Em `SKILL.md:4`, trocar "ler página" e "raspar dado" por 1 gatilho de dado público ("dado público de site: CNPJ, cotação, vaga") e manter "scrape" só como termo inglês. Em `SKILL.md:21`, trocar a condição do modo AGY por "monta comando do `agy`", já que `references/agy.md` tem 22 linhas e o passo 1 e o 2 valem para toda chamada.
+**Fix:** Em `SKILL.md:4`, trocar "ler página" e "raspar dado" por 1 gatilho de dado público ("dado público de site: CNPJ, cotação, vaga") e manter "scrape" só como termo inglês. Em `SKILL.md:21`, trocar a condição do modo AGY por "monta comando do `agy`", já que `references/agy.md` tem 22
+linhas e o passo 1 e o 2 valem para toda chamada.
 
 ### 2. Reduzir a fonte única nos arquivos que citam o `doc_gate.py` e o stub de diálogo
 
@@ -130,7 +155,8 @@ Conjunto de regressão, sem execução: as colunas `Triggered` e `Other skills` 
 
 **Evidence:** `SKILL.md:11` (tese única genérica), `SKILL.md:12` (`S`), `SKILL.md:24` (atalho do `doc_gate.py`) e `SKILL.md:27-31` (mapa de `governanca.md` e `hooks.md`): 7 das 31 linhas servem só a CRIAR, AVALIAR e COMPRIMIR.
 
-**Fix:** Mover `S`, o atalho e o mapa para o topo de `references/governanca.md`, e acrescentar nas linhas CRIAR, AVALIAR e COMPRIMIR do roteador (`SKILL.md:18-20`) a condição "leia antes `references/governanca.md`". Trocar a `Tese` por 1 linha de leading word por ramo (NAVEGADOR: `prova` = estado lido de volta; SKILL: `Pronto quando`; AGY: `parada`). Roteador de navegador e `agy` fica com cerca de 24 linhas, sem perder cobertura.
+**Fix:** Mover `S`, o atalho e o mapa para o topo de `references/governanca.md`, e acrescentar nas linhas CRIAR, AVALIAR e COMPRIMIR do roteador (`SKILL.md:18-20`) a condição "leia antes `references/governanca.md`". Trocar a `Tese` por 1 linha de leading word por ramo (NAVEGADOR: `prova` =
+estado lido de volta; SKILL: `Pronto quando`; AGY: `parada`). Roteador de navegador e `agy` fica com cerca de 24 linhas, sem perder cobertura.
 
 ### 4. Apagar os no-ops e a linha `rota:` obrigatória em leitura simples
 
@@ -166,7 +192,8 @@ Conjunto de regressão, sem execução: as colunas `Triggered` e `Other skills` 
 
 ---
 
-*Generated by [skill-evaluation](https://github.com/fabricioctelles/skills) v2.1.0, merging the [Anthropic skill quality framework](https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills) with Matt Pocock's [writing-great-skills](https://www.youtube.com/watch?v=UNzCG3lw6O0) methodology.*
+*Generated by [skill-evaluation](https://github.com/fabricioctelles/skills) v2.1.0, merging the [Anthropic skill quality framework](https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills) with Matt Pocock's
+[writing-great-skills](https://www.youtube.com/watch?v=UNzCG3lw6O0) methodology.*
 
 ## Histórico
 

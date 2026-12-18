@@ -8,7 +8,8 @@
 
 1. MACRO TREND ANALYSIS (5 tendências)
    - Por tendência: nome e definição | visual characteristics (colors, shapes, typography, imagery) | origem (onde começou, early adopters) | fase de adoção atual (emerging/growing/mature) | exemplos (3 marcas que a usam bem) | implicações estratégicas (oportunidades e riscos).
-   - Áreas a cobrir: Visual aesthetics (e.g., neomorphism, brutalism, liquid glass) | Interaction patterns (e.g., gesture-based, voice-first, AI-assisted) | Color trends (e.g., dopamine colors, muted minimalism) | Typography trends (e.g., variable fonts, kinetic type) | Technology influence (e.g., spatial design, generative UI).
+   - Áreas a cobrir: Visual aesthetics (e.g., neomorphism, brutalism, liquid glass) | Interaction patterns (e.g., gesture-based, voice-first, AI-assisted) | Color trends (e.g., dopamine colors, muted minimalism) |
+     Typography trends (e.g., variable fonts, kinetic type) | Technology influence (e.g., spatial design, generative UI).
 2. COMPETITIVE LANDSCAPE MAPPING
    - Mapeie 10 concorrentes numa matriz 2×2 (Innovative <-> Conservative × Minimal <-> Rich) | identifique oportunidades de white space | sinalize padrões saturados a evitar.
 3. USER EXPECTATION SHIFTS

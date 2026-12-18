@@ -21,4 +21,19 @@
 - "sinergia", "holístico" e "virada de chave" em `palavras-banidas.md` (correção r2) | corte sem substituto (kernel, `AGENTS.md:80`) | trocas da origem ("o efeito concreto", "diga o que cobre", "o que mudou e quanto")
 - Leitura de `escrita-limpa.md` no TÉCNICO (correção r2) | todo texto do Modo (origem: "todo texto que você escrever ou reescrever") | só README, guia ou relatório
 - T4 da regressão (redação ambígua da origem) | confere só a preservação; cortar o molde não conta como piora | saída esperada como oráculo literal, molde incluso
-- Leitura de `palavras-banidas.md` e `escrita-limpa.md` no TÉCNICO (troca das decisões 17 e 22, poda pós-avaliação 4) | só README, guia ou relatório; commit, PR e comentário usam `## Lista curta` de `references/tecnico.md` (custo evitado: cerca de 31 mil caracteres por commit) | todo texto do Modo, como na origem
+- Leitura de `palavras-banidas.md` e `escrita-limpa.md` no TÉCNICO (troca das decisões 17 e 22, poda pós-avaliação 4) | só README, guia ou relatório; commit, PR e comentário usam `## Lista curta` de `references/tecnico.md` (custo evitado: cerca de 31 mil caracteres por commit) | todo texto do
+  Modo, como na origem
+
+## Histórico editorial transferido do NOTICE
+- Poda pós-avaliação 4 (sem mudança em scripts/): o Modo TÉCNICO lê só `## Lista curta` de references/tecnico.md em commit, PR e comentário de código; references/palavras-banidas.md e references/escrita-limpa.md (cerca de 18 mil caracteres) ficam para README, guia e relatório. Motivo: a
+  leitura inteira custava cerca de 31 mil caracteres por commit.
+- Troca de "outrossim", "destarte", "no âmbito de", "no que tange a", "otimizar", "viabilizar" e "holístico" fica só em references/palavras-banidas.md (references/padroes-ptbr.md e references/portugues-simplificado.md apontam para lá; "por intermédio de" saiu da lista de marcadores de
+  references/portugues-simplificado.md, onde repetia a lista de locuções); o checklist final fica só em `## Verificação` de references/entrega.md, e os "Pronto quando" de references/autoral.md, references/escrita-limpa.md e references/palavras-banidas.md apontam para ele.
+- assets/regressao.md: saída esperada de T3 e T4 reescrita pela regra atual (PT12 e palavras-banidas.md); a linha de remendo de T4 saiu e entrou uma nota de T3 sobre o perfil Jurídico.
+- Caminho curto para texto curto (menos de 200 palavras, o limite de `## Indicadores` de references/entrega.md, definido em `## Roteador` do SKILL.md): diagnóstico só por acúmulo em references/reescrita.md e verificação só dos itens 1, 2, 10 e 13 em references/entrega.md; os 5 ângulos de
+  references/autoral.md valem só em conceito, gancho, título, nome, metáfora ou abertura.
+- Quatro frases sem efeito saíram (references/autoral.md, references/perfis-voz.md, references/perfis-consumo.md e a frase de quebra de frase longa, que repetia a cadência do SKILL.md); o item 12 de `## Verificação` e o "Pronto quando" de references/escrita-limpa.md trocaram "soa natural" e
+  "cara de ChatGPT" por "nenhuma linha de `## Sinais` com ✓ depois da guarda"; SKILL.md ficou sem linha acima de 300 caracteres.
+- Correções da revisão cruzada: o Modo AUTORAL deixou de cobrir direção visual e motion (references/autoral.md e a linha AUTORAL do `## Roteador` do SKILL.md; direção visual de tela é da ui e motion-ad é da growth, como a `## Fronteiras` já dizia); o texto curto lê só
+  references/palavras-banidas.md e pula references/escrita-limpa.md (references/autoral.md `## 3. Rascunho` e references/reescrita.md); references/tecnico.md roteia skill, kernel e briefing para ops e `CLAUDE.md` ou `AGENTS.md` de repositório para code; assets/regressao.md: saída esperada de
+  T2 e de T5 sem o "ainda" que a regra de modalidade proíbe.

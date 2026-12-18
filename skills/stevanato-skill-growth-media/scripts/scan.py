@@ -5,9 +5,10 @@ Uso:
   scan.py URL [URL ...] [--dir PASTA] [--checks c1,c2] [--agent]
   scan.py --json ARQUIVO [ARQUIVO ...] [--dir PASTA]
   scan.py --check CHAVE [--issue "TEXTO"]
+  scan.py --check CHAVE1,CHAVE2
 
   URL       1 POST por URL (URL sem esquema ganha https://) e 2 s entre requisições; o relatório vai ao stdout.
-  --dir     grava PASTA/<host>.json (resposta crua) e PASTA/<host>.md e imprime 1 linha por alvo.
+  --dir     grava PASTA/<host>.json (resposta crua) e PASTA/<host>.md, relê o relatório e imprime 1 linha por alvo.
   --checks  restringe o scan às chaves listadas (padrão: as 23 chaves com categoria de assets/checks.json).
   --agent   envia "format": "agent" e devolve o Markdown da API sem tocar (com --dir: PASTA/<host>.agent.md).
   --json    monta o mesmo relatório de uma resposta salva (API ou MCP scan_site), sem rede.
@@ -43,7 +44,8 @@ STATUS = {*ICONE, "unableToCheck"}  # invariante: unableToCheck não tem ícone;
 
 def molde(c, issue):
     """Molde de correção de 1 check: Goal, Issue, Fix, Skill (ausente sem sub-skill) e Docs."""
-    partes = [f"Goal: {c['goal']}", f"Issue: {issue}", f"Fix: {c['fix']}"]
+    fix = " ".join(c["fix"]) if isinstance(c["fix"], list) else c["fix"]
+    partes = [f"Goal: {c['goal']}", f"Issue: {issue}", f"Fix: {fix}"]
     if c["skill"]:
         partes.append("Skill: " + SKILL_URL.format(c["skill"]))
     return "\n\n".join(partes + [f"Docs: {c['docs']}"])
@@ -140,19 +142,23 @@ def sai(pasta, nome, texto, linha):
 
 def ficha(dados, chave, issue):
     """Imprime a ficha e o molde de correção de 1 check; chave fora de assets/checks.json lista as chaves e devolve 2."""
-    c = next((c for c in dados["checks"] if c["key"] == chave), None)
-    if not c:
+    moldes = {c["key"]: c for c in dados["checks"]}
+    chaves = dict.fromkeys(chave.split(","))
+    if chaves.keys() - moldes.keys():
         print(f"scan.py: --check pede 1 destas {len(dados['checks'])} chaves:", file=sys.stderr)
         for x in dados["checks"]:
             print(f"  {x['key']}: {x['name']}", file=sys.stderr)
         return 2
-    cat = next((k["name"] for k in dados["categories"] if k["key"] == c["category"]), None)
-    print(f"Check: {c['name']} ({c['key']})")
-    print(f"Categoria: {cat} ({c['category']})" if cat else "Categoria: nenhuma")
-    print(f"Critério: {c['pass']}")
-    print(f"Guia: {c['guide']}")
-    print("Status no scan: " + (f"checks.{c['category']}.{c['key']}.status" if cat else "sem status no scanner: prove com GET"))
-    print(f"\n```\n{molde(c, issue)}\n```")
+    categorias = {k["key"]: k["name"] for k in dados["categories"]}
+    for k in chaves:
+        c = moldes[k]
+        cat = categorias.get(c["category"])
+        print(f"Check: {c['name']} ({c['key']})")
+        print(f"Categoria: {cat} ({c['category']})" if cat else "Categoria: nenhuma")
+        print(f"Critério: {c['pass']}")
+        print(f"Guia: {c['guide']}")
+        print("Status no scan: " + (f"checks.{c['category']}.{c['key']}.status" if cat else "sem status no scanner: prove com GET"))
+        print(f"\n```\n{molde(c, issue)}\n```")
     return 0
 
 
@@ -170,6 +176,8 @@ def main(argv):
     if a.check is not None:
         if a.alvos or a.json or a.agent or a.dir or a.checks:
             p.error("--check só combina com --issue")
+        if a.issue is not None and "," in a.check:
+            p.error("--issue pede uma só chave")
         return ficha(dados, a.check, a.issue or "{issue}")
     if a.issue is not None or not a.alvos or (a.json and (a.agent or a.checks)):
         p.error("uso: URL... [--dir PASTA] [--checks c1,c2] [--agent] | --json ARQUIVO... [--dir PASTA] | --check CHAVE [--issue TEXTO]")
@@ -179,9 +187,15 @@ def main(argv):
 
     def publica(r, host, habilitadas=()):
         itens = deriva(r, dados, habilitadas)
+        sai(pasta, f"{host}.md", relatorio(r, host, dados), f"{host}: Level {r.get('level')} - {r.get('levelName')}")
+        if pasta:
+            md = (pasta / f"{host}.md").read_text(encoding="utf-8")
+            if len(re.findall(r"^\| .+ \| \d+/\d+ \|$", md, re.M)) != 5 or "\n## Next Level\n" not in md:
+                itens.append("confira Summary e Next Level")
+            if len(re.findall(r"^- (❌|⬜) ", md, re.M)) != md.count("\n#### "):
+                itens.append("confira os prompts de fail e neutral")
         if itens:
             print(f"AVISO contrato: {host}: " + "; ".join(itens), file=sys.stderr)
-        sai(pasta, f"{host}.md", relatorio(r, host, dados), f"{host}: Level {r.get('level')} - {r.get('levelName')}")
 
     habilitadas = [c["key"] for c in dados["checks"] if c["category"]]
     if a.json:
@@ -243,6 +257,6 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")  # motivo: o relatório leva ícones; locale sem UTF-8 quebraria a escrita
-    sys.stderr.reconfigure(encoding="utf-8", errors="backslashreplace")
+    for stream in sys.stdout, sys.stderr:
+        stream.reconfigure(encoding="utf-8", errors="backslashreplace")  # motivo: o relatório leva ícones; locale sem UTF-8 quebraria a escrita
     sys.exit(main(sys.argv[1:]))

@@ -50,7 +50,10 @@
       "name": "Link headers",
       "pass": "Homepage includes `Link` headers with agent-useful relations (`service-desc`, `api-catalog`, etc.)",
       "goal": "Include Link response headers for agent discovery (RFC 8288)",
-      "fix": "Add Link response headers to your homepage that point agents to useful resources. For example: Link: </.well-known/api-catalog>; rel=\"api-catalog\" to advertise your API catalog, or Link: </docs/api>; rel=\"service-doc\" for API documentation. See RFC 8288 for the Link header format and IANA Link Relations for registered relation types.",
+      "fix": [
+        "Add Link response headers to your homepage that point agents to useful resources.",
+        "For example: Link: </.well-known/api-catalog>; rel=\"api-catalog\" to advertise your API catalog, or Link: </docs/api>; rel=\"service-doc\" for API documentation. See RFC 8288 for the Link header format and IANA Link Relations for registered relation types."
+      ],
       "skill": "link-headers",
       "docs": "https://www.rfc-editor.org/rfc/rfc8288, https://www.rfc-editor.org/rfc/rfc9727#section-3",
       "guide": "references/guia-descoberta.md"
@@ -61,7 +64,10 @@
       "name": "DNS-AID",
       "pass": "SVCB/HTTPS records found under `_agents` namespace via DNS-over-HTTPS (Cloudflare → Google fallback)",
       "goal": "Publish DNS for AI Discovery (DNS-AID) records for DNS-based agent discovery",
-      "fix": "Publish SVCB or HTTPS records under your domain's _agents namespace (e.g. _a2a._agents.example.com or _index._agents.example.com). Use alpn and port SvcParamKeys with mandatory=alpn,port. Use numeric keyNNNNN names for experimental custom parameters until registered. Sign zones with DNSSEC.",
+      "fix": [
+        "Publish SVCB or HTTPS records under your domain's _agents namespace (e.g. _a2a._agents.example.com or _index._agents.example.com).",
+        "Use alpn and port SvcParamKeys with mandatory=alpn,port. Use numeric keyNNNNN names for experimental custom parameters until registered. Sign zones with DNSSEC."
+      ],
       "skill": "dns-aid",
       "docs": "https://datatracker.ietf.org/doc/draft-mozleywilliams-dnsop-dnsaid/, https://www.rfc-editor.org/info/rfc9460",
       "guide": "references/guia-descoberta.md"
@@ -116,7 +122,10 @@
       "name": "API Catalog",
       "pass": "`/.well-known/api-catalog` returns valid `linkset+json` with API entries",
       "goal": "Publish an API catalog for automated API discovery (RFC 9727)",
-      "fix": "Create /.well-known/api-catalog returning application/linkset+json with a \"linkset\" array. Each entry should include an \"anchor\" URL for the API and link relations for service-desc (OpenAPI spec), service-doc (documentation), and status (health endpoint). See RFC 9727 Appendix A for examples.",
+      "fix": [
+        "Create /.well-known/api-catalog returning application/linkset+json with a \"linkset\" array.",
+        "Each entry should include an \"anchor\" URL for the API and link relations for service-desc (OpenAPI spec), service-doc (documentation), and status (health endpoint). See RFC 9727 Appendix A for examples."
+      ],
       "skill": "api-catalog",
       "docs": "https://www.rfc-editor.org/rfc/rfc9727, https://www.rfc-editor.org/rfc/rfc9264",
       "guide": "references/guia-api-auth.md"
@@ -127,7 +136,10 @@
       "name": "OAuth/OIDC",
       "pass": "`/.well-known/openid-configuration` or `oauth-authorization-server` with valid OAuth metadata",
       "goal": "Publish OAuth/OIDC discovery metadata so agents can authenticate with your APIs",
-      "fix": "If your site has protected APIs, publish /.well-known/openid-configuration (for OpenID Connect) or /.well-known/oauth-authorization-server (for pure OAuth 2.0) with your issuer, authorization_endpoint, token_endpoint, jwks_uri, and grant_types_supported. This allows AI agents to programmatically discover how to authenticate.",
+      "fix": [
+        "If your site has protected APIs, publish /.well-known/openid-configuration (for OpenID Connect) or /.well-known/oauth-authorization-server (for pure OAuth 2.0) with your issuer, authorization_endpoint, token_endpoint, jwks_uri, and grant_types_supported.",
+        "This allows AI agents to programmatically discover how to authenticate."
+      ],
       "skill": "oauth-discovery",
       "docs": "http://openid.net/specs/openid-connect-discovery-1_0.html, https://www.rfc-editor.org/rfc/rfc8414",
       "guide": "references/guia-api-auth.md"
@@ -149,7 +161,12 @@
       "name": "Auth.md",
       "pass": "`/auth.md` exists with valid H1 heading containing \"auth.md\"; optionally PRM + AS metadata",
       "goal": "Publish Auth.md agent registration discovery metadata",
-      "fix": "Serve /auth.md from the site root as Markdown with an H1 heading containing \"auth.md\". Include OAuth Protected Resource Metadata at /.well-known/oauth-protected-resource and Authorization Server metadata. Add an agent_auth block with skill, register_uri, and registration methods. If OAuth is not available, keep /auth.md self-contained with audience, registration endpoints, and credential use.",
+      "fix": [
+        "Serve /auth.md from the site root as Markdown with an H1 heading containing \"auth.md\".",
+        "Include OAuth Protected Resource Metadata at /.well-known/oauth-protected-resource and Authorization Server metadata.",
+        "Add an agent_auth block with skill, register_uri, and registration methods.",
+        "If OAuth is not available, keep /auth.md self-contained with audience, registration endpoints, and credential use."
+      ],
       "skill": "auth-md",
       "docs": "https://auth-md.com",
       "guide": "references/guia-api-auth.md"
@@ -204,7 +221,10 @@
       "name": "ARD",
       "pass": "`/.well-known/ai-catalog.json` with `specVersion`, `host`, and non-empty `entries`",
       "goal": "Publish an ARD capability manifest at /.well-known/ai-catalog.json",
-      "fix": "Serve /.well-known/ai-catalog.json with Content-Type application/json, HTTP 200, and Access-Control-Allow-Origin: *. Include specVersion, a host object (displayName + identifier), and a non-empty entries array. Each entry needs identifier, displayName, type, exactly one of url or data, and 2-5 representativeQueries. Use urn:air:<fqdn>:<namespace>:<name> for entry identifiers.",
+      "fix": [
+        "Serve /.well-known/ai-catalog.json with Content-Type application/json, HTTP 200, and Access-Control-Allow-Origin: *.",
+        "Include specVersion, a host object (displayName + identifier), and a non-empty entries array. Each entry needs identifier, displayName, type, exactly one of url or data, and 2-5 representativeQueries. Use urn:air:<fqdn>:<namespace>:<name> for entry identifiers."
+      ],
       "skill": "ard",
       "docs": "https://agenticresourcediscovery.org/, https://github.com/Agent-Card/ai-catalog",
       "guide": "references/guia-ard-poppy.md"
@@ -215,7 +235,12 @@
       "name": "Personal Agent Protocol (Poppy)",
       "pass": "`/.well-known/poppy.json` (draft 0.1) with valid `organization`/`domain` and interfaces; when auth is declared, a matching OAuth issuer whose metadata lists the domain in `poppy_domains` (informational - does not affect level or score)",
       "goal": "Publish Personal Agent Protocol (Poppy) discovery at /.well-known/poppy.json",
-      "fix": "Publish the manifest and any required RFC 8414 metadata. Website-only declarations can use web: {} without auth. When agent protocols, APIs, or a browser session endpoint are declared, set auth.issuer and publish issuer metadata with a matching issuer, poppy_domains containing organization.domain, and HTTPS token_endpoint and revocation_endpoint. Informational: does not affect level or score.",
+      "fix": [
+        "Publish the manifest and any required RFC 8414 metadata.",
+        "Website-only declarations can use web: {} without auth.",
+        "When agent protocols, APIs, or a browser session endpoint are declared, set auth.issuer and publish issuer metadata with a matching issuer, poppy_domains containing organization.domain, and HTTPS token_endpoint and revocation_endpoint.",
+        "Informational: does not affect level or score."
+      ],
       "skill": "personal-agent-protocol",
       "docs": "https://personalagentprotocol.org/docs/spec#3-discovery",
       "guide": "references/guia-ard-poppy.md"
@@ -226,7 +251,10 @@
       "name": "x402",
       "pass": "API routes return HTTP 402 with valid x402 payment headers",
       "goal": "Support x402 protocol for agent-native HTTP payments",
-      "fix": "Add x402 payment middleware to your API routes to enable AI agents to pay for access via HTTP. Use @x402/express, @x402/hono, or @x402/next middleware with a facilitator URL and wallet address. Protected routes will return HTTP 402 with payment requirements that agents can fulfill automatically.",
+      "fix": [
+        "Add x402 payment middleware to your API routes to enable AI agents to pay for access via HTTP.",
+        "Use @x402/express, @x402/hono, or @x402/next middleware with a facilitator URL and wallet address. Protected routes will return HTTP 402 with payment requirements that agents can fulfill automatically."
+      ],
       "skill": "x402",
       "docs": "https://x402.org, https://github.com/coinbase/x402, https://docs.x402.org",
       "guide": "references/guia-comercio.md"
@@ -237,7 +265,10 @@
       "name": "MPP",
       "pass": "`/openapi.json` with `x-payment-info` extensions on payable operations (Machine Payment Protocol)",
       "goal": "Support MPP (Machine Payment Protocol) for agent-native HTTP payments",
-      "fix": "Serve /openapi.json at the site root with HTTP 200. Include x-payment-info extensions on payable operations declaring intent (charge or session), method (tempo, stripe, lightning, card), and amount. Optionally include currency, description, and top-level x-service-info with categories.",
+      "fix": [
+        "Serve /openapi.json at the site root with HTTP 200.",
+        "Include x-payment-info extensions on payable operations declaring intent (charge or session), method (tempo, stripe, lightning, card), and amount. Optionally include currency, description, and top-level x-service-info with categories."
+      ],
       "skill": "mpp",
       "docs": "https://mpp.dev, https://paymentauth.org/draft-payment-discovery-00.txt",
       "guide": "references/guia-comercio.md"

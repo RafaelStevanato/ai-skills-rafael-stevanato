@@ -41,8 +41,14 @@ inicio=$(git rev-parse --verify --end-of-options "$base^{commit}")
 git merge-base --is-ancestor "$inicio" HEAD || erro 'base fora do histórico de HEAD'
 head=$(git rev-parse HEAD)
 indice=$(git write-tree)
+resumo=
 if [[ $scan == 0 && -n $docs ]]; then
-    "$py" -IB "$scripts/check_doc_budget.py" "$docs"
+    relatorio=$("$py" -IB "$scripts/check_doc_budget.py" "$docs") || {
+        status=$?
+        printf '%s\n' "$relatorio" >&2
+        exit "$status"
+    }
+    resumo=" | $relatorio"
 fi
 
 "$py" -IB -X utf8 - "$inicio" <<'PY'
@@ -85,9 +91,11 @@ for commit in git("rev-list", f"{sys.argv[1]}..HEAD").decode().splitlines():
         sys.exit(f"gate: possível credencial na mensagem de {commit[:12]} (valor oculto)")
     scan(commit[:12], commit + "^", commit)
 scan("índice", "--cached", "HEAD")
-print("segredos: nenhum padrão detectado")
 PY
-(( scan == 0 )) || exit 0
+if (( scan )); then
+    printf 'segredos: nenhum padrão detectado\n'
+    exit 0
+fi
 
 conferir() {
     [[ $(git branch --show-current) == main && $(git rev-parse HEAD) == "$head" && $(git write-tree) == "$indice" ]] || erro 'main, HEAD ou índice mudou'
@@ -99,6 +107,8 @@ conferir() {
 }
 
 conferir
+log=$(mktemp)
+trap 'rm -f -- "$log"' EXIT
 for etapa in lint typecheck test build; do
     [[ ${1-} == "--$etapa" ]] || erro "informe --$etapa COMANDO ou --$etapa N/A MOTIVO"
     if [[ $etapa == build ]]; then inicio_build=$SECONDS; fi
@@ -114,17 +124,22 @@ for etapa in lint typecheck test build; do
         if [[ ${cmd[0]} == N/A ]]; then
             [[ ${#cmd[@]} == 2 && -n ${cmd[1]-} ]] || erro "informe um motivo entre aspas para $etapa"
             [[ $etapa != build || -z $bundle ]] || erro 'bundle exige build'
-            printf '%s: N/A (%s)\n' "$etapa" "${cmd[1]}"
+            resumo+=" | $etapa: N/A (${cmd[1]})"
         else
-            printf 'gate: %s\n' "$etapa"
-            "${cmd[@]}"
-            if [[ $etapa == build ]]; then printf 'build_segundos=%d\n' "$(( SECONDS - inicio_build ))"; fi
+            "${cmd[@]}" >"$log" 2>&1 || {
+                status=$?
+                printf 'gate: %s falhou (exit %d)\n' "$etapa" "$status" >&2
+                tail -n 12 "$log" | cut -c1-300 >&2
+                exit "$status"
+            }
+            if [[ $etapa == build ]]; then tempo=$(( SECONDS - inicio_build )); fi
         fi
     done
 done
 (( $# == 0 )) || erro 'etapas fora de ordem'
+if [[ -n ${tempo-} ]]; then resumo+=" | build_segundos=$tempo"; fi
 if [[ -n $bundle ]]; then
-    "$py" -IB -X utf8 - "$scripts" "$bundle" "$limite" <<'PY'
+    medida=$("$py" -IB -X utf8 - "$scripts" "$bundle" "$limite" <<'PY'
 import sys
 from pathlib import Path
 
@@ -133,12 +148,14 @@ from baseline_metrics import bundle_bytes
 
 try:
     size = bundle_bytes(Path(sys.argv[2]))
-    print(f"bundle_bytes={size} limite={sys.argv[3]}")
     if not 0 < size <= int(sys.argv[3]):
-        sys.exit("gate: bundle vazio ou acima do limite")
+        sys.exit(f"gate: bundle vazio ou acima do limite ({size} de {sys.argv[3]} bytes)")
+    print(f"bundle_bytes={size} limite={sys.argv[3]}")
 except (ValueError, OSError) as exc:
     sys.exit(f"gate: {exc}")
 PY
+    )
+    resumo+=" | $medida"
 fi
 conferir
-printf 'gate: OK HEAD=%s árvore=%s\n' "$head" "$indice"
+printf 'gate: OK HEAD=%s árvore=%s%s\n' "$head" "$indice" "$resumo"

@@ -8,11 +8,12 @@
   - Site na Cloudflare: Agents SDK (https://developers.cloudflare.com/agents/) constrói agente compatível com A2A em Workers.
 - **`agentSkills`:** sirva JSON só em `/.well-known/agent-skills/index.json` (mais estrito que o scanner), com HTTP 200.
   - `$schema` = `https://schemas.agentskills.io/discovery/0.2.0/schema.json`.
-  - Array `skills`; cada entrada com os 5 campos: `name` (identificador: letras minúsculas, dígitos e hífen) | `type` (`"skill-md"` = 1 `SKILL.md`; `"archive"` = pacote) | `description` (breve: o que a skill faz) | `url` (do artefato: o `SKILL.md` ou o pacote) | `digest` (SHA-256 do artefato: `sha256:{hex}`).
-- **`webMcp`:** chame `navigator.modelContext.registerTool()` 1 vez por ferramenta exposta.
-  - Cada ferramenta: `name` | `description` | `inputSchema` (JSON Schema) | callback `execute`.
-  - Exponha as ações principais do site: busca, navegação, consulta de dados.
-  - Remova o registro da ferramenta com o sinal de um `AbortController`.
-  - O script roda no carregamento da página: o scanner detecta a API ao abrir a página em um navegador.
-  - Conflito aberto: o `Critério` do scanner e o molde de correção citam `navigator.modelContext.provideContext()`; este bloco segue o guia da origem (`registerTool()` por ferramenta, com sinal de `AbortController`); a evidência da chamada real (`assets/scan-exemplo.json`, `checks.discovery.webMcp.evidence`) diz "No tools registered via document.modelContext or navigator.modelContext" e não nomeia método.
-  - Implemente por este bloco, mantenha o molde intacto, avise o usuário da divergência e prove pelo passo 3 de `references/implement.md`.
+  - Exija 5 campos por entrada do array `skills`.
+    - `name` (letras minúsculas, dígitos e hífen), `type` (`"skill-md"` para 1 `SKILL.md` ou `"archive"` para pacote) e `description` breve.
+    - `url` do artefato (`SKILL.md` ou pacote) e `digest` com SHA-256 dele (`sha256:{hex}`).
+- **`webMcp`**. Registre cada ferramenta 1 vez com `registerTool()` ao carregar a página. O scanner observa o registro ao abri-la no navegador.
+  - Detecte suporte. No [Chrome](https://developer.chrome.com/docs/ai/webmcp/updates?hl=en), use `document.modelContext.registerTool()`. Só no host legado correspondente use `navigator.modelContext.registerTool()`.
+  - Exponha busca, navegação e consultas com `name`, `description`, `inputSchema` (JSON Schema) e callback `execute`.
+  - Se o host implementar o [rascunho WebMCP](https://webmachinelearning.github.io/webmcp/) via `window.toolManager.registerTool()`, agrupe `description` e `inputSchema` em `naturalLanguageProperties`.
+  - Aguarde o registro e use o sinal de um `AbortController` para removê-lo. Sem API compatível, informe o impedimento.
+  - Mantenha `navigator.modelContext.provideContext()` só no molde e no `Critério` do scanner. Avise da divergência, confira `checks.discovery.webMcp.evidence` e prove pelo passo 3 de `references/implement.md`.

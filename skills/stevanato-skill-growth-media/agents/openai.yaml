@@ -1,4 +1,4 @@
 interface:
   display_name: "Stevanato Growth Media"
-  short_description: "Scan agent ready, GEO, Substack e anúncio motion-ad de 15 s"
-  default_prompt: "Use $stevanato-skill-growth-media para escanear este domínio no isitagentready, corrigir cada check fail e fechar a entrega com o bloco Prova."
+  short_description: "Descoberta, SEO, Substack e motion-ad"
+  default_prompt: "Use $stevanato-skill-growth-media. Audite este domínio, corrija os checks fail e entregue a Prova."

@@ -92,11 +92,8 @@ def cmd_overall(args: list) -> None:
     raw = num / den
     overall = min([raw] + caps)
     capped = f"  (capped from {raw:.2f})" if overall < raw else ""
-    print(f"applicable axes: {len(args) - len(na)}  |  NA: {', '.join(na) or 'none'}")
-    print(f"sum(score x weight) = {num:g}  |  sum(weight) = {den:g}")
-    print(f"overall = {overall:.2f}{capped}")
-    print(f"Slop Index = {100 - overall:.2f}")
-    print(f"grade: {grade(overall)}")
+    print(f"overall = {overall:.2f}{capped} | Slop Index = {100 - overall:.2f} | grade: {grade(overall)}"
+          f" | sum(score x weight) = {num:g}  |  sum(weight) = {den:g} | applicable axes: {len(args) - len(na)}  |  NA: {', '.join(na) or 'none'}")
     if fail_below and overall < fail_below[0]:
         sys.exit(f"FAIL: overall {overall:.2f} below threshold {fail_below[0]:g}")
 

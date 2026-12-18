@@ -9,10 +9,14 @@
 1. NARRATIVE ARCHITECTURE
    - Story arc (hero's journey framework aplicado a negócios) | Opening hook (primeiros 60 segundos) | Key message hierarchy (3 mensagens centrais no máximo) | Closing call-to-action.
 2. SLIDE-BY-SLIDE SPECIFICATIONS (20-30 slides)
-   - Por slide: número e título | layout type (title, content, data, image, split, quote, transition) | visual description (composition, imagery, colors) | copy exato (headlines: 6 palavras no máximo, body: 20 palavras no máximo) | speaker notes (o que o apresentador diz, 60-90 segundos de conteúdo) | animation notes (builds, transitions, timing).
-   - Estrutura: 1 Title slide (impactful, minimal) | 2 Agenda (3 seções no máximo) | 3 The Problem (emotional hook) | 4 Current State (data visualization) | 5 The Opportunity (market size, trend) | 6 Our Solution (product/demo) | 7 How It Works (3-step process) | 8 Key Benefits (3 benefits com icons) | 9 Proof Points (3 case studies/testimonials) | 10 Competitive Landscape (2×2 matrix ou comparison) | 11 Business Model (revenue streams) | 12 Traction (metrics, growth curve) | 13 Roadmap (3 phases) | 14 Team (3 key members) | 15 The Ask (investment/partnership/next steps) | 16 Closing (memorable final thought).
+   - Por slide: número e título | layout type (title, content, data, image, split, quote, transition) | visual description (composition, imagery, colors) | copy exato (headlines: 6 palavras no máximo, body: 20 palavras no máximo) |
+     speaker notes (o que o apresentador diz, 60-90 segundos de conteúdo) | animation notes (builds, transitions, timing).
+   - Estrutura: 1 Title slide (impactful, minimal) | 2 Agenda (3 seções no máximo) | 3 The Problem (emotional hook) | 4 Current State (data visualization) | 5 The Opportunity (market size, trend) | 6 Our Solution (product/demo) | 7 How It Works (3-step process) |
+     8 Key Benefits (3 benefits com icons) | 9 Proof Points (3 case studies/testimonials) | 10 Competitive Landscape (2×2 matrix ou comparison) | 11 Business Model (revenue streams) | 12 Traction (metrics, growth curve) | 13 Roadmap (3 phases) |
+     14 Team (3 key members) | 15 The Ask (investment/partnership/next steps) | 16 Closing (memorable final thought).
 3. VISUAL DESIGN SYSTEM
-   - Color palette (fundo escuro para impacto, ou claro para clareza) | Typography (1 display font, 1 body font, tamanhos de cada nível) | Imagery style (photography vs. illustration vs. abstract) | Data visualization style (chart types, colors, labeling) | Iconography style (line vs. filled, peso consistente).
+   - Color palette (fundo escuro para impacto, ou claro para clareza) | Typography (1 display font, 1 body font, tamanhos de cada nível) | Imagery style (photography vs. illustration vs. abstract) | Data visualization style (chart types, colors, labeling) |
+     Iconography style (line vs. filled, peso consistente).
 4. ASSET SPECIFICATIONS
    - Image requirements (subject, mood, composition, resolution) | Chart data (números exatos, trend lines, comparações) | Icon needs (liste 15 icons necessários) | Video/animation requirements (se aplicável).
 5. PRESENTER GUIDELINES

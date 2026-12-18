@@ -9,7 +9,7 @@
   - Reprovação por nota = stderr começa por `FAIL: overall`; exit 1 sem essa linha = chamada inválida: leia o stderr (passo 8).
   - Chame por `python3`, nunca por `./scripts/score.py` (o arquivo não tem bit de execução).
 ## Passos
-1. **Leia a skill alvo:** `SKILL.md`, o frontmatter (confira `disable-model-invocation`) e todo arquivo da pasta.
+1. **Leia a skill alvo:** `SKILL.md`, o frontmatter (confira `disable-model-invocation` e a política do host) e todo arquivo da pasta.
    - Pronto quando todo arquivo foi lido (a contagem, `LICENSE` incluso, vai ao campo `Files` do molde) e a invocação está anotada (campo `Invocation`): model-invoked ou user-invoked.
 2. **Leia `references/mecanica.md` inteiro** (obrigatório): os eixos 1, 3 e 4 usam o vocabulário e os testes dele; o critério 4 usa o teste da redação de ponteiro.
    - Pronto quando o arquivo foi lido nesta sessão, antes da 1ª nota.
@@ -18,7 +18,7 @@
 4. **Pontue cada critério aplicável** de `references/criterios.md` sob **cite-or-cut**: dê a nota só depois de a justificativa citar evidência específica (arquivo, seção ou linha); sem citação, sem nota.
    - Pronto quando cada critério aplicável tem nota e citação, e cada N/A tem motivo.
 5. **Trigger eval:** siga o 1º ramo que vale.
-   - Skill user-invoked (sem `description` para testar) -> a seção sai `N/A`, com a frase do molde.
+   - Skill user-invoked (sem gatilho implícito para testar) -> a seção sai `N/A`, com a frase do molde.
    - Sem ferramenta para abrir sessão de subagente (CI sem acesso a agente, host sem subagente, ou você já é subagente sem essa ferramenta) -> escreva no scorecard `trigger eval: skipped (no agent access)`.
    - Senão (skill model-invoked, host com subagente) -> siga `references/trigger-eval.md`.
    - Ramo `skipped`: as tabelas Prompts tested e Results saem; os 10 prompts, se gerados, ficam em Observations como conjunto de regressão.
@@ -37,7 +37,3 @@
    - Grave pela armadilha Hook do turnitout de `references/governanca.md`: o scorecard fica fora de pasta de skill.
    - Rótulos do molde ficam em inglês (idioma da origem); notas e justificativas, no idioma do usuário | literal com `|` dentro de célula: cite-o fora da tabela e aponte da célula.
    - Pronto quando o scorecard tem toda seção dos moldes lidos, na ordem, sem placeholder `{...}`, linha `...` por preencher, linha de instrução entre parênteses do molde nem número de exemplo do molde.
-## Armadilhas
-- Skill minúscula (menos de ~50 linhas) enche o scorecard de N/A: pontue o que existe; skill pequena e afiada chega à grade A com poucos critérios.
-- Viés de autoavaliação: se você escreveu a skill, aplique o teste de deleção com ceticismo redobrado.
-- Reescrita nova ainda carrega `Duplication`: `Sediment` precisa de tempo, `Duplication` não.

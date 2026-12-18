@@ -1,3 +1,24 @@
+# Revisão de ui-dopamine (18/12/2026)
+
+Revisão incremental das ações prioritárias. Mantive categoria, pesos e notas dos critérios não listados. A avaliação original segue abaixo.
+As notas refletem leitura técnica. Não houve medição de disparo automático em uma instalação nova. O script calcula a média ponderada.
+
+| Critério | Anterior | Atual | Evidência na pasta da skill |
+|---|---|---|---|
+| 4 | 88 | 91 | Ação 5. build.md distingue componente isolado e revisão completa. rcd.md aponta a busca por título. |
+| 5 | 70 | 86 | Ação 5. Contrato visual em build.md. SKILL.md mantém veto e seis regras absolutas. O caminho de tela nova ainda é longo. |
+| 8 | 86 | 91 | Ação 4. botoes.md atribui ao revisor a prova de família. slop_scan.py reprova disabled nativo salvo BRIEF. |
+| 12 | 78 | 85 | Ação 2. fases.md remete aos resultados da sonda. premium.md separa testes de alma de receitas. |
+| 13 | 62 | 88 | Ação 1. assets/fases/fases.js fornece os tempos. scripts/fase_probe.test.html compara os mínimos da sonda. |
+| 14 | 74 | 85 | Ação 3. build.md distingue navegação e filtro. dopamina.md separa superfície de fase. interacao.md aponta a regra de exclusão. |
+| 17 | 92 | 95 | scripts/test_slop_scan.py cobre recusa de ação e consulta RCD. A condição sem navegador permanece não verificada. |
+
+`python3 skills/stevanato-skill-ops/scripts/score.py --fail-below 80 1:84:2 2:80:2 3:80:1 4:91:2 5:86:2 6:70:1 7:90:2 8:91:2 9:94:2 10:88:2 11:62:1 12:85:2 13:88:1 14:85:1 15:NA:1 16:78:1 17:95:1 18:86:1`
+
+`overall = 85.46  ->  grade A`
+
+---
+
 # Skill Evaluation: stevanato-skill-ui-dopamine
 
 > Evaluated: 2026-11-20
@@ -16,17 +37,22 @@
 | Files | 63 (SKILL.md, LICENSE-APACHE, LICENSE-RCD, NOTICE, 2 moldes de relatório, 3 em assets/fases/, 44 .md em references/ incluindo 10 papéis, 8 em scripts/ incluindo 2 testes HTML) |
 | Criteria scored / N/A | 17 scored, 1 N/A |
 
-Contagem de linhas (teto da casa, menos de 100): SKILL.md 73 (9.425 bytes; base 65) | maior .md de references/ 90 | novos: fases.md 61, botoes.md 30, fases-armadilhas.md 24. `doc_gate.py` sobre a pasta: `63 arquivos | FALHA 0`. A nota fica 1,54 ponto acima do corte de 80: qualquer regressão de duplicação a derruba.
+Contagem de linhas (teto da casa, menos de 100): SKILL.md 73 (9.425 bytes; base 65) | maior .md de references/ 90 | novos: fases.md 61, botoes.md 30, fases-armadilhas.md 24. `doc_gate.py` sobre a pasta: `63 arquivos | FALHA 0`. A nota fica 1,54 ponto acima do corte de 80: qualquer regressão de
+duplicação a derruba.
 
-Esta avaliação é da versão com fases do botão, família de ação, veto a botão apagado e card de atrito na exclusão, lida contra a cópia de antes da mudança (diff: SKILL.md, build.md, copy.md, dopamina.md, interacao.md, system.md, visual.md, tells-l-m-x.md, papeis/03 e 05, NOTICE, slop_scan.py, test_slop_scan.py, mais os arquivos novos e assets/fases/ e fase_probe). Escopo, critérios 6 e 11: o dono tornou obrigatórias em toda interface as fases, a família de ação, o veto a botão apagado e o card de atrito; a válvula é `BRIEF:` (SKILL.md:10) e o módulo de fases que o projeto já tem (fases.md:17). A obrigatoriedade em si não foi punida; só a prescrição que a válvula não alcança.
+Esta avaliação é da versão com fases do botão, família de ação, veto a botão apagado e card de atrito na exclusão, lida contra a cópia de antes da mudança (diff: SKILL.md, build.md, copy.md, dopamina.md, interacao.md, system.md, visual.md, tells-l-m-x.md, papeis/03 e 05, NOTICE, slop_scan.py,
+test_slop_scan.py, mais os arquivos novos e assets/fases/ e fase_probe). Escopo, critérios 6 e 11: o dono tornou obrigatórias em toda interface as fases, a família de ação, o veto a botão apagado e o card de atrito; a válvula é `BRIEF:` (SKILL.md:10) e o módulo de fases que o projeto já tem
+(fases.md:17). A obrigatoriedade em si não foi punida; só a prescrição que a válvula não alcança.
 
-Delta contra a avaliação anterior desta skill (79,77, B): a contradição sobre `espera` sumiu (SKILL.md:42 e fases.md:13 agora dizem "`espera` antes só quando a ação abre superfície"); papeis/03:17 e 05:17 pedem família e fases na origem e system.md:52-53 não sobrepõe mais exceção; a linha off-topic de blob saiu de fases-armadilhas.md; build.md:5 só manda ler fases e botões "com botão de ação"; as linhas de SKILL.md:41-48 caíram abaixo de 280 caracteres; interacao.md, visual.md e dopamina.md passaram a apontar para botoes.md e fases.md em vez de repetir a regra.
+Delta contra a avaliação anterior desta skill (79,77, B): a contradição sobre `espera` sumiu (SKILL.md:42 e fases.md:13 agora dizem "`espera` antes só quando a ação abre superfície"); papeis/03:17 e 05:17 pedem família e fases na origem e system.md:52-53 não sobrepõe mais exceção; a linha
+off-topic de blob saiu de fases-armadilhas.md; build.md:5 só manda ler fases e botões "com botão de ação"; as linhas de SKILL.md:41-48 caíram abaixo de 280 caracteres; interacao.md, visual.md e dopamina.md passaram a apontar para botoes.md e fases.md em vez de repetir a regra.
 
 ### Categoria (árvore de `references/categorias.md`)
 
 - Perguntas 1 a 4: não. Não ensina API, não verifica produto, não consulta dado, não automatiza rotina de time.
 - Pergunta 5 (gera arquivo de molde): em parte. `assets/fases/` é molde de copiar (fases.md:55), mas a saída do BUILD nasce sob restrição, não de boilerplate.
-- Pergunta 6 (impõe qualidade): dominante. O usuário recebe UI sob gate (PRE-FLIGHT e SELF-CHECK, build.md:7-12 e 28-38), `slop_scan.py` com modo hook, 3 sondas de navegador e nota de slop. Categoria: `code-quality-and-review`. Aplicam-se 17 e 18; 15 fica fora (sem setup: design-md.md proíbe instalar a CLI); 16 pontuado por override (CONVERSÃO tem memória: rcd.md:11 e 16).
+- Pergunta 6 (impõe qualidade): dominante. O usuário recebe UI sob gate (PRE-FLIGHT e SELF-CHECK, build.md:7-12 e 28-38), `slop_scan.py` com modo hook, 3 sondas de navegador e nota de slop. Categoria: `code-quality-and-review`. Aplicam-se 17 e 18; 15 fica fora (sem setup: design-md.md proíbe
+  instalar a CLI); 16 pontuado por override (CONVERSÃO tem memória: rcd.md:11 e 16).
 
 ## Evidência primária executada (critério 17)
 
@@ -131,7 +157,8 @@ Conjunto de regressão (gerado, não executado):
 
 **Evidence:** fases.md:7-12 e 52; assets/fases/fases.js:5-7; scripts/fase_probe.js:15-17.
 
-**Fix:** Declarar em fases.md:16 que `fases.js` é a fonte dos tempos para CSS e sonda, pôr em `fase_probe.js` um comentário de origem e fazer o `fase_probe.test.html` comparar `MIN` com as constantes do molde. Efeito: mudar um tempo não deixa 2 cópias velhas; o ganho de SSoT (critério 13) é o maior da lista.
+**Fix:** Declarar em fases.md:16 que `fases.js` é a fonte dos tempos para CSS e sonda, pôr em `fase_probe.js` um comentário de origem e fazer o `fase_probe.test.html` comparar `MIN` com as constantes do molde. Efeito: mudar um tempo não deixa 2 cópias velhas; o ganho de SSoT (critério 13) é o
+maior da lista.
 
 ### 2. Apagar os no-ops e as réplicas de cabeçalho do probe
 
@@ -179,4 +206,5 @@ Conjunto de regressão (gerado, não executado):
 
 ---
 
-*Generated by stevanato-skill-ops AVALIAR (derived from [skill-evaluation](https://github.com/fabricioctelles/skills) v2.1.0), merging the [Anthropic skill quality framework](https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills) with Matt Pocock's [writing-great-skills](https://www.youtube.com/watch?v=UNzCG3lw6O0) methodology.*
+*Generated by stevanato-skill-ops AVALIAR (derived from [skill-evaluation](https://github.com/fabricioctelles/skills) v2.1.0), merging the [Anthropic skill quality framework](https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills) with Matt Pocock's
+[writing-great-skills](https://www.youtube.com/watch?v=UNzCG3lw6O0) methodology.*

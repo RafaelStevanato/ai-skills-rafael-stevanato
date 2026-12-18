@@ -1,4 +1,4 @@
 interface:
   display_name: "Stevanato UI Dopamine"
   short_description: "UI mobile-first com progresso, toque, foco e tema OLED"
-  default_prompt: "Use $stevanato-skill-ui-dopamine para adaptar a interface ao celular e ao desktop. Destaque o próximo passo, preserve o conteúdo original e confira toque, hover, teclado e contraste."
+  default_prompt: "Use $stevanato-skill-ui-dopamine para adaptar a interface ao celular e ao desktop com mocks e controles fixos. Destaque o próximo passo, preserve o conteúdo original e confira fases, toque, hover, teclado e contraste."

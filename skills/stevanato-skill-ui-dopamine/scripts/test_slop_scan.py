@@ -21,7 +21,7 @@ CTA, SPRING, STAG = "REVISE CTA gen\u00e9rico", "REVISE mola fora de 350-450 / 2
 HEX, BOXST, COMP = "REVISE hex fora do arquivo de token", "REVISE controle muda de caixa por estado", "REVISE compress\u00e3o fora de 0.97"
 LAYANIM, MOCK = "REVISE layout animado", "REVISE mock gen\u00e9rico"
 APAG = "FALHA bot\u00e3o apagado"
-NATIVO = "REVISE disabled nativo (use aria-disabled + nega, references/fases.md)"
+NATIVO = "FALHA disabled nativo (use aria-disabled + nega, references/fases.md)"
 SPIN = "REVISE spinner solto (use o aro das fases, references/fases.md)"
 done = 0
 
@@ -38,8 +38,8 @@ def hit(path, lines):
 
 
 def run(args, stdin=None, cwd=None, env=None):
-    return subprocess.run([sys.executable, *args], input=stdin, cwd=cwd, capture_output=True, text=True,
-                          env={**os.environ, **(env or {})})
+    return subprocess.run([sys.executable, *args], input=stdin, cwd=cwd, capture_output=True, encoding="utf-8",
+                          env={**os.environ, "PYTHONIOENCODING": "utf-8", **(env or {})})
 
 
 CASES = [
@@ -297,7 +297,7 @@ CASES = [
     ("nativo: variante disabled em classe passa", "a.tsx", ['<button className="disabled:cursor-not-allowed" aria-disabled>Ver</button>'], []),
     ("nativo: input passa", "a.tsx", ["<input disabled />"], []),
     ("nativo: BRIEF isenta", "a.tsx", ["<button disabled> {/* BRIEF: x */}"], []),
-    ("nativo: motivo isenta", "a.tsx", ["<button disabled> {/* motivo: x */}"], []),
+    ("nativo: motivo nao isenta", "a.tsx", ["<button disabled> {/* motivo: x */}"], [NATIVO]),
     ("spinner: animate-spin", "a.tsx", ['<Loader2 className="size-4 animate-spin" />'], [SPIN]),
     ("spinner: animate-spinner passa", "a.tsx", ['<i className="animate-spinner" />'], []),
     ("spinner: BRIEF isenta", "a.tsx", ['<Loader2 className="animate-spin" /> {/* BRIEF: x */}'], []),
@@ -347,9 +347,9 @@ with tempfile.TemporaryDirectory() as repo:
     with open(Path(repo, "b.tsx"), "a") as f:
         f.write("export const D = () => <button disabled>Ver</button>;\nexport const E = () => (\n  <button\n    className=\"p-4\"\n    disabled\n  >Ver</button>\n);\n")
     r = run([str(gate)], cwd=repo)
-    check(r.returncode == 0 and r.stdout.split("\n")[0] == "slop_scan: 1 arquivos | FALHA 0 | REVISE 2" and not r.stderr, "modo git: tag de botao de 1 e de varias linhas", r)
+    check(r.returncode == 1 and r.stdout.split("\n")[0] == "slop_scan: 1 arquivos | FALHA 2 | REVISE 0" and not r.stderr, "modo git: tag de botao de 1 e de varias linhas", r)
     r = hook(Path(repo, "b.tsx"))
-    check(r.returncode == 0 and not r.stderr, "hook: tag de botao de varias linhas", r)
+    check(r.returncode == 2 and "FALHA 2 | REVISE 0" in r.stderr, "hook: tag de botao de varias linhas", r)
     Path(repo, "b.tsx").write_text("export const X = 1;\nexport const F = () => (\n  <button\n    className=\"p-4\"\n  >Ver</button>\n);\n")
     git("add", ".")
     git("commit", "-qm", "limpa")
@@ -383,6 +383,9 @@ with tempfile.TemporaryDirectory() as pasta:
     Path(pasta, "u.tsx").write_text("<p>\u2014 x</p>\n", encoding="utf-8")
     r = run([str(gate), str(Path(pasta, "u.tsx"))], env={"PYTHONUTF8": "0", "LC_ALL": "C", "PYTHONCOERCECLOCALE": "0"})
     check(r.returncode == 1, "leitura em utf-8 sob locale C", r)
+    Path(pasta, "a.tsx").write_text('<i className="animate-spin"/>')
+    r = run([str(gate), str(Path(pasta, "a.tsx"))])
+    check(r.returncode == 0 and r.stdout.splitlines() == ["slop_scan: 1 arquivos | FALHA 0 | REVISE 1"] and "REVISE spinner" in r.stderr, "revisao preservada", r)
 with tempfile.TemporaryDirectory() as vazia:
     Path(vazia, "x.py").write_text("x = 1\n")
     check(run([str(gate), vazia]).returncode == 2, "pasta sem arquivo de UI e erro de uso")
@@ -405,10 +408,13 @@ with tempfile.TemporaryDirectory() as tmp:
     check(run([str(gate), str(Path(tmp, "p.tsx"))]).returncode == 0 and time.time() - t0 < 3, "desempenho: transition sem ponto e virgula")
 here = Path(__file__).parent
 with tempfile.TemporaryDirectory() as vazio:
-    sib = lambda *a: subprocess.run([sys.executable, str(here / a[0]), *a[1:]], capture_output=True, text=True, stdin=subprocess.DEVNULL, cwd=vazio)
+    sib = lambda *a: run([str(here / a[0]), *a[1:]], stdin="", cwd=vazio)
     check("axis score = 25" in sib("score.py", "axis", "1", "2", "3").stdout, "score axis")
     check("overall = 59.00" in sib("score.py", "overall", "--cap", "59", "1:80:2", "2:65:2", "7:NA:3").stdout, "score overall")
     check("13,914" in sib("revenue_math.py", "sample-size", "--baseline", "0.03", "--mde", "0.20").stdout, "revenue_math")
+    r = sib("rcd.py", "conversao", "CTA microcopy", "5-second test")
+    check(r.returncode == 0 and r.stdout.count("## ") == 3 and r.stdout.count("[fonte]") == 3 and "richardrx" in r.stdout, "consulta por titulo em dois arquivos", r)
+    check(sib("rcd.py", "preco", "middle plan", "ausente").returncode != 0, "consulta incompleta")
     check(sib("check_usage_boundary.py", "tela de pedidos de pizzaria").returncode == 0, "boundary limpo")
     check(sib("check_usage_boundary.py", "landing de cassino").returncode == 2, "boundary cassino")
 print("ok", done)

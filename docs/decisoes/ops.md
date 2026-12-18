@@ -1,5 +1,7 @@
 <!-- turnitout: off -->
-# Decisões que só o usuário toma (padrão conservador aplicado pelo integrador, 2026-11-17)
+# Histórico de decisões que só o usuário toma (padrão conservador aplicado pelo integrador, 2026-11-17)
+- Para o layout atual, siga [como instalar](../../como-instalar.md). As escolhas de diretórios abaixo pertencem à implantação anterior.
+
 regra de JS do navegador | 1 regra com 3 exceções nomeadas (upload do snippet 7 no painel, mouseleave de exit intent, ação em instante exato no polling do snippet 4) | 2 exceções e tirar a ação em instante exato (perde HB:154)
 instalação Codex | só em ~/.codex/skills (mesmo nome em ~/.agents/skills vira 2 entradas) | instalar em ~/.agents/skills
 instalação Gemini | só staging em R/Gemini | instalar em ~/.gemini/config/skills

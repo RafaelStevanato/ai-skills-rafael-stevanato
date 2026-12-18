@@ -1,22 +1,14 @@
 # Governança de doc de instrução: fonte única, camadas, gate e espelho (leia antes de gravar em pasta de skill, kernel, espelho ou instalação)
 - **Fonte única:** 1 fonte por regra entre kernel, skills e arquivos da skill: quem precisa da regra aponta a dona pelo nome, nunca copia nem resume.
 - **Camadas:** kernel (`CLAUDE.md` e `AGENTS.md` globais: só o que vale em 100% das sessões) | `SKILL.md` (roteador) | referência (sob demanda) | `assets/` e `scripts/` (dado bruto: catálogo, template, JSON, snippet).
-- **Gate:** `python3 "S/scripts/doc_gate.py" [--kernel] [--invariantes ARQ] ALVO...` acusa teto, caractere proibido, codificação e invariante ausente; só acusa, nunca altera arquivo. Motivo: em pasta de skill só o gate acha caractere proibido (Armadilhas, abaixo).
-  - Saída: 1ª linha `doc_gate: N arquivos | FALHA n`, depois 1 linha `FALHA <arquivo>:<linha> <motivo>` por achado | exit: 0 sem `FALHA` | 1 com `FALHA` | 2 uso inválido, alvo inexistente ou erro inesperado.
-  - Contrato de cada checagem (contagem do teto, `--kernel`, arquivos de licença, casamento do invariante) e dos modos `--literais` e `--hook` (`references/hooks.md`): docstring de `scripts/doc_gate.py`.
-  - Leia a docstring (o comando sem `ALVO` a imprime) quando um achado ou uma contagem não bate com o esperado.
-  - Teste dos scripts desta skill (`doc_gate.py` e `score.py`), depois de mexer em `scripts/`: `python3 -B "S/scripts/test_doc_gate.py"` imprime `ok N`.
-- **Fonte e cópias**. Identifique a estrutura na raiz do projeto indicado pelo usuário antes de gravar uma regra, lição ou nota de site.
-  - No repositório com `scripts/instalar.py` e `como-instalar.md`, edite `skills/<skill>/`. Mantenha os modelos de instruções globais em `kernel/`.
-  - Mantenha `agents/openai.yaml` na fonte conforme `skills/stevanato-skill-code/agents/openai.yaml`.
-  - Em `interface`, defina `display_name`, `short_description` e `default_prompt`. Cite `$<skill>` no prompt.
-  - Rode o gate na fonte. Para conferir a distribuição sem gravar, siga o passo 2 de `como-instalar.md`.
-  - Instale só a pedido. Siga `como-instalar.md` para escolher a plataforma, conferir o kernel e validar a carga.
-  - Preserve as instalações em `~/.claude/skills`, `~/.agents/skills`, `~/.codex/skills` e `~/.gemini/config/skills`. Se faltar a fonte, prepare uma cópia de trabalho.
-  - Nunca instale em `~/.claude/skills/synced/` nem duplique a mesma skill nos dois diretórios do Codex.
-  - Use o fluxo de espelhos apenas se o usuário indicar a estrutura legada com `Claude/`, `Codex/` e `Gemini/`.
-  - Nessa estrutura, edite `Claude/<skill>/` e regenere os espelhos com `cp -a`. Preserve `agents/openai.yaml` exclusivo de `Codex/<skill>/`.
-  - Confira cada espelho com `diff -rq "<fonte>" "<cópia>"`. Aceite apenas a diferença de `agents/` no Codex.
+- `S` = pasta absoluta desta skill, sempre entre aspas. Só teto e bytes, rode `python3 "S/scripts/doc_gate.py" ALVO...` sem modo.
+- **Gate:** `python3 "S/scripts/doc_gate.py" [--kernel] [--invariantes ARQ] ALVO...`. Acrescente `--largura` na poda. Para uso, saídas, escapes e limites, consulte a docstring de `scripts/doc_gate.py` (rode sem `ALVO`).
+- Hook aprovado, siga `references/hooks.md`. Alterou scripts, rode `python3 -B "S/scripts/test_doc_gate.py"` e exija `ok N`.
+- **Fonte e cópias**. Identifique a estrutura antes de gravar regras, lições ou notas de site. Sem fonte autorizada, entregue a linha e o destino.
+  - Com `scripts/instalar.py` e `como-instalar.md` na raiz, edite `skills/<nome>/` e `kernel/`. Preserve as instalações. Nunca grave em `~/.claude/skills/synced/` nem duplique a skill nas duas pastas do Codex.
+  - Mantenha `agents/openai.yaml` na fonte conforme `skills/stevanato-skill-code/agents/openai.yaml`. Defina `display_name`, `short_description` e `default_prompt` com `$<skill>` em `interface`.
+  - Rode o gate na fonte e simule a distribuição pelo passo 2 de `como-instalar.md`. Só instale a pedido. Siga o guia para conferir plataforma, kernel e carga.
+  - Só com a estrutura legada `Claude/`, `Codex/` e `Gemini/` indicada pelo usuário, siga `references/espelhos.md`.
 - **Limites (parada):** kernel global, `settings.json`, `hooks.json` e skill de terceiro só mudam com aprovação do usuário: sem aprovação -> cópia de trabalho + caminho entregue | com aprovação -> edite o alvo.
 - **Ponteiro:** conteúdo de arquivo de instrução de repositório -> `stevanato-skill-code`.
 

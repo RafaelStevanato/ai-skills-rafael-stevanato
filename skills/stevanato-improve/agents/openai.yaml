@@ -1,4 +1,0 @@
-interface:
-  display_name: "Stevanato Improve"
-  short_description: "Melhorias, validação e publicação direto na main"
-  default_prompt: "Use $stevanato-improve e confirme o escopo da rodada."

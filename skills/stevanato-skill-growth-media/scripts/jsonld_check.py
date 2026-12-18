@@ -7,7 +7,7 @@ Uso: jsonld_check.py ARQUIVO [ARQUIVO ...]
 FALHA: JSON não parseia | `@context` sem URL de host schema.org | FAQPage sem `mainEntity` ou com item que não é Question com
   `name` e `acceptedAnswer.text` (lista de Answer: `text` em cada) | Product sem `name` | sobra de marcador {{...}} | arquivo sem bloco JSON-LD.
   `@type` vale como termo (`FAQPage`) ou IRI (`https://schema.org/FAQPage`, `schema:FAQPage`).
-Saída: 1 linha de resumo "jsonld_check: N documento(s), M FALHA" e 1 linha "FALHA <arquivo>: <motivo>" por achado.
+Saída: 1 linha de resumo "jsonld_check: N documento(s), M FALHA" e até 40 achados "FALHA <arquivo>:<linha inicial>: <motivo>".
 Exit: 0 sem FALHA | 1 com FALHA | 2 uso ou arquivo ilegível. Nunca lê stdin.
 """
 import json
@@ -85,20 +85,23 @@ def main(argv):
             print(f"jsonld_check: arquivo ilegível: {arq}: {e}", file=sys.stderr)
             return 2
         if Path(arq).suffix.lower() in (".json", ".jsonld"):
-            blocos = [("", texto)]
+            blocos = [(1, "", texto)]
         else:
-            blocos = [(f"bloco {i}: ", b) for i, b in enumerate(BLOCO.findall(texto), 1)]
+            blocos = [(texto.count("\n", 0, b.start()) + 1, f"bloco {i}: ", b.group(1)) for i, b in enumerate(BLOCO.finditer(texto), 1)]
             if not blocos:
-                falhas.append(f'FALHA {arq}: nenhum bloco <script type="application/ld+json">')
+                falhas.append(f'FALHA {arq}:1: nenhum bloco <script type="application/ld+json">')
         docs += len(blocos)
-        falhas += [f"FALHA {arq}: {onde}{m}" for onde, b in blocos for m in motivos(b)]
+        falhas += [f"FALHA {arq}:{linha}: {onde}{m}" for linha, onde, b in blocos for m in motivos(b)]
     print(f"jsonld_check: {docs} documento(s), {len(falhas)} FALHA")
-    for f in falhas:
-        print(f)
+    for f in falhas[:40]:
+        f = " ".join(f.splitlines())
+        print(f if len(f) <= 300 else f[:297] + "...")
+    if len(falhas) > 40:
+        print(f"+{len(falhas) - 40} -> corrija os listados e repita.")
     return 1 if falhas else 0
 
 
 if __name__ == "__main__":
-    sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")  # motivo: caminho e marcador com acento quebrariam a escrita em locale sem UTF-8
-    sys.stderr.reconfigure(encoding="utf-8", errors="backslashreplace")
+    for stream in sys.stdout, sys.stderr:
+        stream.reconfigure(encoding="utf-8", errors="backslashreplace")  # motivo: caminho e marcador com acento quebrariam a escrita em locale sem UTF-8
     sys.exit(main(sys.argv[1:]))

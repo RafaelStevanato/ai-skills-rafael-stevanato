@@ -4,7 +4,8 @@ Uso: injete este arquivo -> __fase.grava('<seletor das superficies>') -> exercit
 confere() devolve { resumo: "fase: N botoes | FALHA k | REVISE r", achados: ["FALHA <quem> <regra>: <medida>", ...] }.
 Regras: ordem | cadencia | retangulo | salto | peca surgiu inteira | peca sumiu inteira | busy | disabled | surgiu | sumiu | troca com salto | repouso | clique sem fase (REVISE). Sem fase vista: FALHA 1.
 retangulo: o repouso de uma fase e a ultima medida do botao antes dela (amostra por quadro); empurrao de conteudo de fora em repouso e assunto do anchor_probe, nao da fase. Escala pura de 0,95 a 1 passa so no quadro em que o botao casa :active; fora dele, escala diferente de 1 e retangulo mudado.
-peca surgiu/sumiu inteira: descendente do botao que passa a ser desenhado (display) com opacity efetiva dentro do botao de 0,9 ou mais, ou que deixa de ser desenhado com a ultima amostra em 0,9 ou mais; entrada por @starting-style e saida com allow-discrete (opacity baixa) passam. Pula com movimento reduzido.
+peca surgiu/sumiu inteira: descendente do botao que passa a ser desenhado (display) com opacity efetiva dentro do botao de 0,9 ou mais, ou que deixa de ser desenhado com a ultima amostra em 0,9 ou mais;
+entrada por @starting-style e saida com allow-discrete (opacity baixa) passam. Pula com movimento reduzido.
 disabled: qualquer quadro de botao gravado com o atributo disabled (padrao disabled={ocupado}) e FALHA, mesmo que volte antes do confere(); use aria-disabled="true".
 repouso: so animacao viva conta (playState running ou paused; a infinita pausada segue acusada); a terminada com forwards (brilho de hover de 1 volta) passa. Animacao com alvo no proprio botao passa (halo) so sem pseudo-elemento; animacao em ::before ou ::after do botao em repouso e achado.
 troca: vigia que some e outro que surge no mesmo quadro (ou no seguinte), retangulos cobrindo 50% do menor, e troca no lugar: nao acusa surgiu nem sumiu; acusa troca com salto se a opacidade efetiva pula mais de 0,5. */
@@ -15,6 +16,7 @@ troca: vigia que some e outro que surge no mesmo quadro (ou no seguinte), retang
   };
   // motivo: so o fim pelo caminho natural conta cadencia; carga ou espera depois de feito, erro, assenta ou nega e corte por clique novo
   const NATURAL = { carga: ["feito", "erro", "espera"], feito: ["assenta"], erro: ["assenta"], assenta: ["parado"], nega: ["parado"] };
+  // motivo: a prova roda isolada. fase_probe.test.html confere os limites com assets/fases/fases.js, descontada a tolerancia de amostragem.
   const MIN = { carga: [1150, 450], feito: [1350, 950], erro: [1750, 1750], assenta: [550, 550], nega: [300, 300] }; // [normal, curta] em ms
   const MIN_REDUZ = { carga: [350, 130], feito: [850, 850], erro: [1750, 1750] };
   const TOL_RETANGULO = 0.5, TOL_SALTO = 0.5, TOL_TROCA = 0.5, COBRE_TROCA = 0.5, OPACO = 0.9, VISIVEL = 0.01;
@@ -241,7 +243,9 @@ troca: vigia que some e outro que surge no mesmo quadro (ou no seguinte), retang
       if (b.c && !vazia(c)) {
         const dx = c.cx - b.c.cx, dy = c.cy - b.c.cy, dw = c.w - b.c.w, dh = c.h - b.c.h, d = Math.max(Math.abs(dx), Math.abs(dy), Math.abs(dw), Math.abs(dh));
         if (d > TOL_RETANGULO || c.tf) {
-          acha("FALHA", r.quem, "retangulo", "dx=" + arred(dx) + " dy=" + arred(dy) + " dw=" + arred(dw) + " dh=" + arred(dh) + (c.tf ? " transform " + c.tf : "") + (r.fase === "parado" ? " depois do repouso" : " na fase " + r.fase) + " (repouso centro " + arred(b.c.cx) + "," + arred(b.c.cy) + " " + arred(b.c.w) + "x" + arred(b.c.h) + ")", d + (c.tf ? 1000 : 0));
+          acha("FALHA", r.quem, "retangulo",
+            "dx=" + arred(dx) + " dy=" + arred(dy) + " dw=" + arred(dw) + " dh=" + arred(dh)
+            + (c.tf ? " transform " + c.tf : "") + (r.fase === "parado" ? " depois do repouso" : " na fase " + r.fase) + " (repouso centro " + arred(b.c.cx) + "," + arred(b.c.cy) + " " + arred(b.c.w) + "x" + arred(b.c.h) + ")", d + (c.tf ? 1000 : 0));
         }
       }
       if (r.fase === "carga" && r.el.getAttribute("aria-busy") !== "true") acha("FALHA", r.quem, "busy", 'fase carga sem aria-busy="true"');
@@ -323,5 +327,5 @@ troca: vigia que some e outro que surge no mesmo quadro (ou no seguinte), retang
     return { resumo: "fase: " + quantos() + " botoes | FALHA " + f.length + " | REVISE " + rv.length, achados: [...f, ...rv].map((a) => a.linha) };
   }
 
-  window.__fase = { grava, confere };
+  window.__fase = { grava, confere, MIN, MIN_REDUZ };
 })();

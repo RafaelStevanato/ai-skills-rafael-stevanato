@@ -8,8 +8,7 @@
 - **Armadilha (ensaio):** a paráfrase da docstring `instead of estimating` ganhou "de cabeça" no README e no commit; paráfrase de docstring, mensagem ou log não ganha modo, causa nem qualificador.
 
 ## 2. Forma por tipo
-- **Comentário de código:** quando comentar, formato de 1 linha e prefixo -> `stevanato-skill-code`; aqui, só a prosa do comentário.
-  - Porquês típicos: decisão de arquitetura | restrição de concorrência | contorno de bug de terceiro | complexidade de algoritmo.
+- **Comentário de código:** quando comentar, formato de 1 linha e prefixo -> kernel e `stevanato-skill-code`; aqui, só a prosa do comentário.
 - **Commit e PR**. Nomeie a mudança pelo efeito que o diff comprova. No corpo, explique o motivo se ele não couber no título. Informe só verificações executadas.
 - **Doc, README e texto de referência:** descreva o comportamento atual; o contraste com um passado que o leitor não conhece transforma o texto em changelog. Padrão **Documentação da versão anterior** (vale também para comentário de código):
   - gatilhos: "Diferentemente da versão anterior..." | "Substitui o antigo método X, que..." | "Antes era necessário Y; agora basta Z" fora de guia de migração.
@@ -18,30 +17,23 @@
   - exceções: documento que é sobre mudança mantém o histórico (changelog, nota de versão, guia de migração, post-mortem, ADR) | o contraste que explica uma decisão que o leitor precisa entender para não repetir o erro não se apaga: mova-o para uma nota separada.
 - Pronto quando nenhuma frase de doc ou de comentário cita o comportamento anterior fora das 2 exceções.
 
-## 3. Precisão e registro
+## 3. Precisão
 - Antes de redigir, leia só o que a condição pede:
-  - leitor leigo (manual de produto, FAQ, texto institucional) -> `references/portugues-simplificado.md` | tutorial -> perfil Didático em `references/perfis-voz.md`
-  - texto que o leitor usa para decidir, agir ou acompanhar (briefing, resposta técnica curta, status) -> `references/perfis-consumo.md`.
-  - README, guia ou relatório -> leia também `references/palavras-banidas.md` e `references/escrita-limpa.md`.
-  - commit, PR, comentário de código e demais textos do Modo -> não leia esses 2 catálogos; use só `## Lista curta` abaixo.
+  - leitor leigo (manual de produto, FAQ, texto institucional) -> `references/portugues-simplificado.md` | tutorial -> perfil Didático em `references/perfis-voz.md` | texto que o leitor usa para decidir, agir ou acompanhar (briefing, resposta técnica curta, status) -> `references/perfis-consumo.md`.
+  - README, guia ou relatório -> leia `references/escrita-limpa.md`. Use o catálogo completo via `## Fecho` do `SKILL.md`.
+  - commit, PR, comentário de código e demais textos do Modo -> não abra os catálogos inteiros; use só `## Lista curta` abaixo.
   - skill, kernel global e briefing de skill -> `stevanato-skill-ops`; `CLAUDE.md` ou `AGENTS.md` de repositório -> `stevanato-skill-code`.
 - Troque o termo genérico pelo dado do material: nome do arquivo ou do símbolo | comando | valor medido com unidade | linha de erro literal.
 - Pronto quando cada parágrafo ou item de lista traz ao menos 1 dado do material.
 
-## Lista curta (commit, PR, comentário de código e demais textos do Modo fora de README, guia e relatório)
-- Comece pelo fato. Aplique a lista de aberturas de `## Marcas banidas` do `SKILL.md`.
-- Vocabulário inflado: "crucial", "fundamental", "essencial", "robusto", "inovador", "poderoso" | "alavancar", "potencializar", "impulsionar", "otimizar", "viabilizar", "endereçar" | "solução" para qualquer produto, "de ponta", "sem fricção" -> o dado, o nome do recurso ou o verbo simples.
-- Intensificador sem número: "extremamente", "significativamente", "altamente" -> corte ou dê o número medido.
-- Verbo de ligação inflado: "configura-se como", "constitui", "representa", "serve como", "atua como" -> o verbo simples.
-- Fórmula: "Não é X, é Y" | gerúndio final ("..., garantindo / contribuindo para") -> frase nova com sujeito.
-- Fecho de chatbot: "Espero ter ajudado", "Fique à vontade", "Se quiser, posso", "Aqui está", "Segue abaixo" -> corte e entregue.
-- Cortes sem substituto, travessão (`U+2014`), meia-risca (`U+2013`) e invisíveis: `## Marcas banidas` do `SKILL.md`.
-- Troca por item e item fora desta lista: `references/palavras-banidas.md`, só em caso de dúvida.
-- Pronto quando nenhuma frase do rascunho traz item desta lista; o item 13 de `## Verificação` de `references/entrega.md` vale para ela.
+## Lista curta
+- Em commit, PR, comentário e demais textos fora de README, guia e relatório, aplique só as aberturas e trocas de `scripts/rules_ptbr.json`, cortes sem substituto e itens em negrito de `references/palavras-banidas.md`.
+- Confira `## Marcas banidas` do `SKILL.md` para pontuação, invisíveis e cadência. Use `--catalogo` no fecho. Leia só linhas sinalizadas. Sem Python, busque `**"` e `corte sem substituto` na tabela.
+- Pronto quando nenhuma frase gerada contém item ativo (item 13 de `## Verificação` de `references/entrega.md`).
 
 ## 4. Fecho
-- Texto em arquivo (doc, README, comentário): laço de `## Fecho` do `SKILL.md`.
-- Em commit ou PR, grave a mensagem em `.txt` ou `.md` temporário fora do repositório. Aplique o mesmo fecho e use `git commit -F <arquivo>` ou `gh pr create --body-file <arquivo>`.
-- Evite pasta excluída (`## Proteções e exclusões` de `references/filtro.md`). No ensaio, `.claude/msg.txt` sujo passou em `0`.
+- Em arquivo, siga `## Fecho` do `SKILL.md`. Em código, rode a cadência e o catálogo sobre a cópia dos comentários gerados, sem as strings ou o código.
+- Em commit e PR, grave `.txt` ou `.md` temporário fora do repo e rode nele o mesmo laço. Se autorizado, use `git commit -F <arquivo>` ou `gh pr create --body-file <arquivo>`.
+  - Nunca ponha o temporário em pasta excluída (`## Proteções e exclusões` de `references/filtro.md`): no ensaio, `.claude/msg.txt` sujo passou em `0`.
 - Candidata que falha num Pronto quando = 1 tentativa; teto do `## Roteador` do `SKILL.md` esgotado -> `## Tentativas` de `references/entrega.md`.
-- Pronto quando o laço fechou com `--check` em `0` no arquivo ou no temporário.
+- Pronto quando `--check` sai `0` no arquivo ou temporário, salvo as isenções do passo 2 de `references/filtro.md`.

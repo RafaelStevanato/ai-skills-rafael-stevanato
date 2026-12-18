@@ -178,6 +178,16 @@ with tempfile.TemporaryDirectory() as tmp:
     check([chama(["example.com"], [], tmp / "arquivo")[0], roda("scan.py", "--json", ASSETS / "scan-exemplo.json", "--dir", tmp / "arquivo").returncode] == [2, 2],
           "--dir que aponta para arquivo: exit 2 antes da rede")
 
+    r = roda("scan.py", "--check", "linkHeaders")
+    check(r.returncode == 0 and "resources. For example: Link: </.well-known/api-catalog>" in r.stdout, "recompõe o Fix em uma linha", r)
+    r = roda("scan.py", "--check", "robotsTxt,sitemap")
+    check(r.returncode == 0 and re.findall(r"^Status no scan: (.*)$", r.stdout, re.M) ==
+          ["checks.discoverability.robotsTxt.status", "checks.discoverability.sitemap.status"], "--check em lote mantém a ordem", r)
+    check(roda("scan.py", "--check", "robotsTxt,sitemap", "--issue", "erro").returncode == 2, "não reutiliza a mesma mensagem em outro check")
+    exemplo["checks"]["discovery"]["novoCheck"] = {"status": "fail", "message": "x"}
+    (tmp / "novo.json").write_text(json.dumps(exemplo), encoding="utf-8")
+    r = roda("scan.py", "--json", tmp / "novo.json", "--dir", tmp / "novo")
+    check(r.returncode == 0 and "confira os prompts de fail e neutral" in r.stderr, "relatório gravado sem molde para fail novo gera AVISO contrato", r)
     r = roda("scan.py", "--check", "webMcp")
     check(r.returncode == 0 and "navigator.modelContext.provideContext()" in r.stdout and "\nGuia: references/guia-mcp-agentes.md\n" in r.stdout
           and "\nStatus no scan: checks.discovery.webMcp.status\n" in r.stdout, "--check webMcp: ficha e molde", r)
@@ -201,15 +211,16 @@ with tempfile.TemporaryDirectory() as tmp:
     sem_resposta["mainEntity"][0]["acceptedAnswer"]["text"] = " "
     (tmp / "sem-nome.json").write_text(json.dumps(sem_nome), encoding="utf-8")
     r = roda("jsonld_check.py", tmp / "sem-nome.json")
-    check(r.returncode == 1 and r.stdout.endswith(f"FALHA {tmp / 'sem-nome.json'}: `Product` sem `name`\n"), "Product sem name reprova", r)
+    check(r.returncode == 1 and r.stdout.endswith(f"FALHA {tmp / 'sem-nome.json'}:1: `Product` sem `name`\n"), "Product sem name reprova", r)
     (tmp / "duas.html").write_text("<head>" + SCRIPT % cheio[faq] + SCRIPT.replace('"', "'") % cheio[produto] + "</head>", encoding="utf-8")
-    (tmp / "ruim.html").write_text("<head>" + SCRIPT % cheio[faq] + SCRIPT % json.dumps(sem_resposta) + "</head>", encoding="utf-8")
+    (tmp / "ruim.html").write_text("<head>" + SCRIPT % cheio[faq] + "\n" + SCRIPT % json.dumps(sem_resposta) + "</head>", encoding="utf-8")
     (tmp / "vazia.html").write_text("<head><script>var a = 1;</script></head>", encoding="utf-8")
     (tmp / "quebrado.json").write_text('{"@context": "https://schema.org", ', encoding="utf-8")
     (tmp / "contexto.json").write_text('{"@context": "https://example.org", "@type": "Thing"}', encoding="utf-8")
     check(roda("jsonld_check.py", tmp / "duas.html").stdout == "jsonld_check: 2 documento(s), 0 FALHA\n", "HTML com 2 blocos válidos passa")
+    linha = cheio[faq].count("\n") + 2
     r = roda("jsonld_check.py", tmp / "ruim.html")
-    check(r.returncode == 1 and r.stdout == "jsonld_check: 2 documento(s), 1 FALHA\n" + f"FALHA {tmp / 'ruim.html'}: bloco 2: `FAQPage`: item 1 de `mainEntity` "
+    check(r.returncode == 1 and r.stdout == "jsonld_check: 2 documento(s), 1 FALHA\n" + f"FALHA {tmp / 'ruim.html'}:{linha}: bloco 2: `FAQPage`: item 1 de `mainEntity` "
           "não é `Question` com `name` e `acceptedAnswer.text`\n", "HTML com 2 blocos: acusa o bloco 2", r)
     r = roda("jsonld_check.py", tmp / "vazia.html")
     check(r.returncode == 1 and r.stdout.startswith("jsonld_check: 0 documento(s), 1 FALHA\n"), "HTML sem bloco reprova", r)
@@ -224,7 +235,10 @@ with tempfile.TemporaryDirectory() as tmp:
     for n, txt in casos.items():
         (tmp / n).write_text(txt, encoding="utf-8")
     saidas = [roda("jsonld_check.py", tmp / n).stdout.splitlines()[1:] for n in casos]
-    check(saidas == [[f"FALHA {tmp / 'iri.json'}: `FAQPage` sem `mainEntity`"], [f"FALHA {tmp / 'vocab.json'}: `@context` sem `schema.org`"], [],
-                    [f"FALHA {tmp / 'texto.json'}: `FAQPage`: item 1 de `mainEntity` não é `Question` com `name` e `acceptedAnswer.text`"]],
+    check(saidas == [[f"FALHA {tmp / 'iri.json'}:1: `FAQPage` sem `mainEntity`"], [f"FALHA {tmp / 'vocab.json'}:1: `@context` sem `schema.org`"], [],
+                    [f"FALHA {tmp / 'texto.json'}:1: `FAQPage`: item 1 de `mainEntity` não é `Question` com `name` e `acceptedAnswer.text`"]],
           "@type em IRI, host do @context, acceptedAnswer em lista e item de mainEntity que não é objeto", saidas)
+    (tmp / "muitos.html").write_text((SCRIPT % json.dumps(sem_resposta) + "\n") * 41, encoding="utf-8")
+    r = roda("jsonld_check.py", tmp / "muitos.html")
+    check(r.returncode == 1 and "41 FALHA" in r.stdout and len(r.stdout.splitlines()) == 42 and "+1 ->" in r.stdout, "avisa o corte sem ocultar falha", r)
 print("ok", done)

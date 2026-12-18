@@ -8,14 +8,16 @@ LONG_MAX = 32
 UNIFORM = (15, 22)
 RUN = 3
 
-HELP = """uso: python3 cadencia.py [--max N] ARQUIVO...
+HELP = """uso: python3 cadencia.py [--max N] [--catalogo] ARQUIVO...
 
 Lê cada ARQUIVO (UTF-8) e lista, com o número da linha:
   - frase acima de N palavras (padrão 32; Português simplificado: --max 25);
   - série de 3 ou mais frases seguidas entre 15 e 22 palavras (comprimento uniforme);
   - 3 ou mais frases seguidas com o mesmo número de palavras.
 Ignora front matter YAML no topo, bloco de código, linha de tabela e título;
-código entre crases e URL contam 1 palavra. Imprime o ASL (palavras por frase) de cada arquivo.
+código entre crases e URL contam 1 palavra. Imprime o ASL (palavras por frase) na ordem dos arquivos, no sucesso ou com --max.
+--catalogo também sinaliza os literais de palavras-banidas.md em prosa, sem decidir o sentido.
+Revise as exceções e flexões à mão. A saída mostra até 40 achados por chamada.
 
 Saída: 0 = nada listado | 1 = há frase listada | 2 = uso inválido ou arquivo ilegível.
 Não grava nada."""
@@ -119,14 +121,57 @@ def check(text, long_max=LONG_MAX):
                 found.append((line, f"{n} palavras (acima de {long_max})"))
         for r in runs(seq, lambda it: lo <= it[1] <= hi):
             found.append((r[0][0], f"{len(r)} frases seguidas entre {lo} e {hi} palavras: "
-                                   + ", ".join(str(y[1]) for y in r)))
+                                   + ", ".join(str(y[1]) for y in r[:8]) + ("..." if len(r) > 8 else "")))
         for r in runs(seq, lambda it: it[1]):
             found.append((r[0][0], f"{len(r)} frases seguidas com {r[0][1]} palavras cada"))
     found.sort()
     return found, (total / count if count else 0.0)
 
 
+def catalog():
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "references" / "palavras-banidas.md"
+    terms, ids = {}, set()
+    for n, row in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if not row.startswith("| ") or row.startswith("| ID "):
+            continue
+        _, code, group, _, _ = row.split("|")
+        ids.add(code.strip())
+        items = re.findall(r'"([^"]+)"', group)
+        if not items:
+            raise ValueError(f"{path}:{n}: grupo vazio")
+        for item in items:
+            term = item.partition("...")[0].rstrip(".").lower()
+            terms.setdefault(term, n)
+    if ids != set("1 2 3 4 5 6 7 8 9 10 11 EN".split()):
+        raise ValueError(f"{path}: confira os grupos 1 a 11 e EN")
+    choices = "|".join(map(re.escape, sorted(terms, key=len, reverse=True)))
+    return re.compile(r"(?<!\w)(?:" + choices.replace(r"\ ", r"\s+") + r")(?!\w)"), terms
+
+
+def alerts(text, rx, terms):
+    from bisect import bisect_right
+    from turnitout_ptbr import PROTECTED_RE
+
+    # invariante: mascarar código, fórmulas e citações sem deslocar linhas nem unir termos
+    body = PROTECTED_RE.sub(lambda m: "\0" + "\n" * m[0].count("\n"), text).lower()
+    ends = [m.start() for m in re.finditer("\n", body)]
+    contrast = re.compile(r"[^.!?\n]+[.,:]\s*é\b")
+    seen = set()
+    for m in rx.finditer(body):
+        line = bisect_right(ends, m.start()) + 1
+        term = " ".join(m[0].split())
+        # motivo: em T5, "não é possível afirmar com certeza" protege a modalidade
+        if term == "não é" and not contrast.match(body, m.end()):
+            continue
+        if (line, term) not in seen:
+            yield line, f"léxico {term} -> confira palavras-banidas.md:{terms[term]}"
+            seen.add((line, term))
+
+
 def main(argv):
+    scan = False
     long_max, files = LONG_MAX, []
     it = iter(argv)
     for a in it:
@@ -139,6 +184,8 @@ def main(argv):
                 print("cadencia.py: --max pede um inteiro positivo", file=sys.stderr)
                 return 2
             long_max = int(v)
+        elif a == "--catalogo":
+            scan = True
         elif a.startswith("-"):
             print(f"cadencia.py: opção desconhecida: {a}. Rode com --help.", file=sys.stderr)
             return 2
@@ -147,22 +194,38 @@ def main(argv):
     if not files:
         print("cadencia.py: informe ao menos 1 ARQUIVO. Rode com --help.", file=sys.stderr)
         return 2
-    rc = 0
-    for name in files:
-        try:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+    count, averages = 0, []
+    name = "palavras-banidas.md"
+    try:
+        if scan:
+            patterns = catalog()
+        for name in files:
             with open(name, encoding="utf-8") as f:
                 text = f.read()
-        except (OSError, UnicodeDecodeError) as e:
-            print(f"cadencia.py: erro: {name}: {e}", file=sys.stderr)
-            return 2
-        found, asl = check(text, long_max)
-        for line, msg in found:
-            print(f"{name}:{line}: {msg}")
-        print(f"{name}: ASL {asl:.1f} palavras por frase")
-        if found:
-            rc = 1
-    return rc
+            found, asl = check(text, long_max)
+            if scan:
+                found.extend(alerts(text, *patterns))
+            for line, msg in sorted(found):
+                if count < 40:
+                    print(f"{name}:{line}: {msg}" + ("" if " -> " in msg else " -> ajuste a cadência ou confira isenção"))
+                count += 1
+            averages.append(f"{asl:.1f}")
+    except (OSError, ValueError) as e:
+        print(f"cadencia.py: erro: {name}: {e}", file=sys.stderr)
+        return 2
+    if count > 40:
+        print(f"+{count - 40} achados -> confira em lotes menores")
+    if not count or "--max" in argv:
+        if len(files) == 1:
+            print(f"{name}: ASL {asl:.1f} palavras por frase")
+        else:
+            print(f"cadencia: {len(files)} arquivos | ASL " + " ".join(averages))
+    return int(bool(count))
 
 
 if __name__ == "__main__":
+    sys.dont_write_bytecode = True
     sys.exit(main(sys.argv[1:]))

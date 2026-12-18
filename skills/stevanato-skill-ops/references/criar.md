@@ -23,12 +23,12 @@ Ramos: skill nova ou reescrita -> passos 1 a 8 | correção vinda de scorecard (
 6. **Scripts.** De origem: `cp` com o mesmo nome (nunca pelo `Write`), final de linha LF, comando sem caminho absoluto (na skill nova, 1 nome de pasta definido 1 vez no `SKILL.md` dela); mude código só onde um defeito provado exige. Novo: `stevanato-skill-code` rege o código.
    - Pronto quando o teste imprime `ok N`, 1 caso real de cada script devolveu a saída esperada e a fonte não tem `__pycache__` (teste que importa módulo da skill roda com `python3 -B`).
 7. **Poda.** Aplique à skill inteira as defesas de `No-ops`, `Duplication` e `Sediment` (seção Modos de falha de `references/mecanica.md`).
-   - Pronto quando o relato lista cada no-op, duplicata e sedimento achado com o destino (`apagado` | `fundido em <arquivo:linha>` | `NOTICE`) e nenhum histórico de decisão ficou fora do `NOTICE`.
+   - Pronto quando o relato lista cada no-op, duplicata e sedimento achado com o destino (`apagado` | `fundido em <arquivo:linha>` | `NOTICE`) e o `NOTICE` preserva as atribuições, licenças e mudanças exigidas. Registre histórico editorial em `docs/decisoes/` quando houver.
 8. **Fecho.** Nesta ordem: gate -> nota -> cópias.
-   - Gate: `python3 "S/scripts/doc_gate.py" [--invariantes inventario.txt] <fonte>` até exit 0 (cada `FALHA`: passo 4 de `references/comprimir.md`).
-   - Nota: AVALIAR (`references/avaliar.md`), com `--fail-below 80` no `score.py` do passo 8 dele; corrija as Prioritized Actions e reavalie até sair 0.
+   - Gate: `python3 "S/scripts/doc_gate.py" [--invariantes inventario.txt] <fonte>` com `--largura` até exit 0. Para cada `FALHA`, siga o passo 4 de `references/comprimir.md` e seu limite de tentativas.
+   - Nota: AVALIAR (`references/avaliar.md`), com `--fail-below 80` no `score.py` do passo 8 dele; corrija as Prioritized Actions e reavalie até sair 0. Sem avanço em 2 rodadas, devolva evidências e pare sem aprovar.
    - Confira a distribuição conforme Fonte e cópias em `references/governanca.md`.
-   - Pronto quando o relato traz a 1ª linha do gate com `FALHA 0`, a linha `overall` do `score.py` com 80 ou mais e o resultado da conferência aplicável.
+   - Pronto quando o relato traz, literais, a 1ª linha do gate com `FALHA 0` e a linha `overall` do `score.py` com 80 ou mais, e a simulação ou a prova do espelho autorizado conferiu.
 ## Armadilhas
 - `SKILL.md` que resume regra de referência, ou checklist final que repete os passos, é `Duplication`: valeu nota 62 no critério 13 a uma skill da casa.
 - Gatilho que depende de memória que a sessão não guarda ("No 1º uso em cada projeto") é `Weak steering`: o agente não sabe se já rodou (conserto aceito: "antes da 1ª edição de UI da sessão, em cada raiz de projeto").

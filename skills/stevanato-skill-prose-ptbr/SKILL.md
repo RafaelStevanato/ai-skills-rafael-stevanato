@@ -1,44 +1,40 @@
 ---
 name: stevanato-skill-prose-ptbr
 description: >-
-  Texto em PT-BR ou inglês para escrever, reescrever, simplificar ou revisar.
-  Use em roteiro, copy, legenda, post, artigo, nome, conceito, e-mail, WhatsApp, Slack e conversa delicada.
-  Inclui doc, README, commit, PR, comentário de código, relatório e pedidos como "tirar cara de IA", "humanizar",
-  "cortar clichês", "linguagem simples", "make this sound human" e "rodar o turnitout".
-  Exclua resposta comum de chat, tela, SEO, criação de skill, tradução literal bilíngue e reescrita normativa ou de segurança crítica.
+  Texto PT-BR ou inglês. Crie texto técnico (doc, commit, PR), autoral ou interpessoal.
+  Reescreva, simplifique ou audite texto ("cortar clichês", "linguagem simples", "humanizar", "tirar cara de IA", "make this sound human"). Use para "rodar o turnitout".
+  Exclua tom do chat, microcopy de tela, SEO, skills, tradução literal e reescrita normativa ou de segurança crítica.
 license: Apache-2.0 na parte derivada de anti-ai-slop-escrita-ptbr (LICENSE-APACHE); turnitout-ptbr sem licença declarada; origens e mudanças em NOTICE
 ---
 # Prosa PT-BR
-Escreva na voz de quem assina. Reserve o estilo telegráfico destas regras para as instruções.
-- Substitua `S` pelo caminho absoluto desta pasta, entre aspas duplas. Use Python 3.8+ com biblioteca padrão (`python` no Windows). Git é opcional.
+Preserve o que o material sustenta na voz de quem assina. Nunca leve o estilo telegráfico destas regras ao texto.
 
 ## Roteador
-Escolha 1 Modo pelo trabalho pedido. Leia o arquivo indicado antes de agir. O número entre parênteses limita as tentativas.
-| Modo | Quando | Regime | Leia |
-|---|---|---|---|
-| FILTRO | Rodar o turnitout, usar `--check` ou higienizar arquivo sem reescrita editorial | sem tentativa | `references/filtro.md` |
-| REESCRITA | Mudar ou auditar texto-fonte de qualquer gênero, inclusive técnico | `modo_completo` (3, padrão), `modo_direto` (1) ou `modo_revisão` (3) | `references/reescrita.md` |
-| TÉCNICO | Criar doc, README, guia, commit, PR, comentário, mensagem de log ou de CLI, relatório de teste | `modo_criacao` (2) | `references/tecnico.md` |
-| AUTORAL | Criar roteiro, copy, post, legenda, narrativa, nome, conceito, mensagem, microcopy avulsa ou outro texto autoral | `modo_criacao` (2) | `references/autoral.md` |
-- Notas para criar uma peça nova -> criação. Pedido de revisar a redação das próprias notas -> REESCRITA.
-- Opinião ou crítica criativa sem edição -> interação em AUTORAL. Auditoria de padrões -> REESCRITA.
-- Texto curto = menos de 200 palavras. Aplique os atalhos do Modo e de `references/entrega.md` sem dispensar a revisão de clichês.
-- Trecho em inglês -> leia também `references/modo-ingles.md`.
-- **Fronteiras**
-  - Forma da resposta de chat ou do retorno ao orquestrador (Caveman) e regra de código -> `stevanato-skill-code`. Reserve o perfil Enxuto ao texto para outro leitor.
-  - Microcopy e direção visual em tarefa de tela -> `stevanato-skill-ui-dopamine`.
-  - Título, slug e meta description de SEO, formatação de Substack e produção de motion-ad -> `stevanato-skill-growth-media`.
-  - Criar, avaliar ou comprimir skill e `.md` de instrução -> `stevanato-skill-ops`.
+Escolha a primeira linha aplicável. Leia só o modo indicado e as seções acionadas.
+| Modo | Pedido | Leia |
+|---|---|---|
+| FILTRO | Só higienizar arquivo, turnitout ou `--check` | `references/filtro.md` |
+| REESCRITA | Mudar ou auditar texto-fonte de qualquer gênero | `references/reescrita.md` |
+| TÉCNICO | Criar doc, README, commit, PR, comentário, relatório, log ou mensagem de CLI | `references/tecnico.md` |
+| AUTORAL | Criar roteiro, copy, legenda, post, narrativa, nome, conceito, microcopy fora de tela ou mensagem. Opinar ou responder sobre texto autoral | `references/autoral.md` |
+- Notas para nova peça -> criação. Revisão das próprias notas ou auditoria de padrões -> REESCRITA. Opinião ou crítica sem editar -> interação em AUTORAL.
+- Criação (`modo_criacao`, até 2 tentativas) exige tema, gênero e fatos. Pedido completo já confirma os três.
+- Texto curto = menos de 200 palavras. Use o caminho curto só nas condições do modo. Na dúvida ou a partir de 200, use o completo.
+- Segmento em inglês -> `references/modo-ingles.md`. Pipeline ou saída estruturada -> `assets/contrato-saida.md`.
+- Tela -> `stevanato-skill-ui-dopamine`. SEO (título, slug, meta description), Substack e vídeo motion-ad -> `stevanato-skill-growth-media`.
+- Skill ou `.md` de instrução -> `stevanato-skill-ops`. Código -> `stevanato-skill-code`. Caveman do kernel rege o chat e os subagentes. Enxuto só para outro leitor.
+- Preserve autoria, falas, emoções e termos aprovados. Não transforme proposta em promessa nem sequência em causa. A amostra nunca fornece fatos novos.
 
-## Trava factual
-- Use como material o texto-fonte, os dados fornecidos ou verificados e as adições aprovadas. Mantenha o original intacto para comparar.
-- Preserve nomes, números, datas, exemplos, fontes, responsáveis, compromissos, prazos, condições, exceções e avisos ao condensar ou reorganizar.
-- Preserve intenção, argumento, autoria, causa, tempo e modalidade. Não transforme proposta em compromisso nem sequência em causa.
-- Mantenha literais os termos aprovados, citações, código, fórmulas, notação e trechos normativos. Mude conteúdo protegido só com autorização explícita.
-- Nunca invente experiência, fala, cliente, estatística, exemplo, emoção, dor, benefício, promessa ou desculpa. Sinalize a ficção quando pedida.
-- Sem dado, mantenha só o que o material sustenta. Indique a lacuna fora da peça ou peça o dado se ele impede a entrega. Sem interlocutor, só indique a lacuna.
-- Em arquivo, informe a lacuna na resposta final. Use `[DADO OU EXEMPLO REAL NECESSÁRIO]` só em rascunho de trabalho pedido.
-- Simplifique a redação sem empobrecer o raciocínio. A amostra de voz orienta a forma, nunca fornece fatos novos.
+## Trava factual (todo Modo; falha invalida a entrega)
+- Material = texto-fonte, adição aprovada e o que o usuário forneceu ou você verificou.
+- O texto-fonte é imutável: condense, reorganize e reformule, mas nunca acrescente, retire nem altere **conteúdo protegido** sem autorização explícita do usuário.
+  - Conteúdo protegido, dado: nomes | números | datas | citações | fontes | exemplos | responsáveis | compromissos | prazos | condições | exceções | avisos | código e notação.
+  - Conteúdo protegido, sentido: relações causais | modalidade (certeza, dúvida, obrigação, possibilidade) | estado temporal | argumento | intenção.
+- Nunca invente vivência, anedota, número, estatística, fonte, exemplo, cliente, depoimento, dor, benefício, prazo, promessa ou pedido de desculpas | nunca eleve a certeza do material | ficção só quando pedida e sinalizada como fictícia.
+- Em criação, nunca tape lacuna com número plausível, data aproximada ou fonte que soa certa: mantenha a formulação geral e peça o dado ou nomeie a lacuna fora do texto publicável.
+  - Entrega em arquivo: a lacuna vai na resposta final | sem canal de pergunta (subagente): só nomeie | `[DADO OU EXEMPLO REAL NECESSÁRIO]` só em rascunho de trabalho pedido.
+- **Argumento preservado:** posição e conclusão do autor ficam, mesmo que você discorde | **registro preservado:** nunca force informalidade, 1ª pessoa, humor ou opinião; o perfil de voz orienta a forma, nunca autoriza conteúdo novo.
+- **Precisão antes de estilo:** código, fórmula, citação e trecho normativo ficam integrais; em contexto crítico, aceite texto menos solto para não criar ambiguidade | **sem infantilização:** simplificar a forma nunca simplifica o raciocínio.
 
 ## Clichês de IA
 - Não escreva iscas de atenção. Corte até uma ocorrência isolada, inclusive no meio do texto ou entre cortes. Julgue a função da passagem inteira, mesmo que as palavras mudem.
@@ -48,33 +44,22 @@ Escolha 1 Modo pelo trabalho pedido. Leia o arquivo indicado antes de agir. O n�
 - Preserve instrução útil, dado de alcance comprovado e citação literal. Se a alegação for a própria tese, aplique a trava factual.
 
 ## Marcas banidas
-- Confira `strip_starters` (nenhuma em início de frase) e `lexical_replacements` de `scripts/rules_ptbr.json`. Em trecho do autor, aplique a guarda de `references/diagnostico.md`.
-- Corte sem substituto e refaça a frase quando encontrar estes clichês, mesmo que o filtro ofereça termo neutro.
-  - "uma rica tapeçaria de" | "holístico" | "sinergia" | "paradigma transformador" | "cenário em constante evolução"
-  - "isso é sobre" | "no final do dia" | "a verdade é que" | "aqui está o ponto" | "jornada" (figurativo) | "virar a chave"
-- Reescreva apartes com ponto, vírgula, parênteses, `:` ou ` - `. Elimine travessão (`U+2014`), meia-risca (`U+2013`) e ` -- `.
-- Preserve diálogo no início da linha em ficção pedida, travessão da amostra do autor na mesma frequência, citação, título de obra e exemplo em discussão.
-- Nunca emita `U+00AD`. Use `U+200D` só dentro de emoji composto.
-- **Cadência** após a redação
-  - Mire 4 a 8 palavras na urgência e 20 a 32 na reflexão. Divida acima de 32, salvo trecho protegido. Consulte isenções em `## Limites por perfil` de `references/escrita-limpa.md`.
-  - Quebre séries uniformes de 15 a 22 palavras e trios de mesmo tamanho ou estrutura. Confira a sintaxe à mão.
-  - Rode `python3 "S/scripts/cadencia.py" ARQUIVO...` (`--max N` troca o teto). O script só lê. Saída `0` sem alertas, `1` com frases para revisar, `2` em uso inválido.
-  - Pronto quando cada alerta foi corrigido ou tem isenção aplicável.
+- Frase nova sem itens de `references/palavras-banidas.md` (TÉCNICO segue seu alcance). Preserve uso literal ou técnico, citação, nome próprio, título de obra, termo aprovado, exemplo em discussão e conector jurídico exigido. No original use a guarda do caminho escolhido.
+- Aplique `strip_starters` (20 aberturas, nem 1 isolada no início da frase) e `lexical_replacements` de `scripts/rules_ptbr.json`. Corte antes do filtro o que exige reescrita sem substituto.
+- Revise à mão flexões, calques, tríade artificial, falsa faixa, pergunta autorrespondida ou retórica na abertura, negação encenada e gerúndio final. Retire generalidades com "mundo", "cenário" ou "era". Preserve "Era terça-feira".
+- Troque adjetivo decorativo por dado real ou corte. Preserve a avaliação atribuída, a opinião, o sentido técnico, o contraste real, a pergunta útil e o pedido intencional.
+- Zere travessão (`U+2014`), meia-risca (`U+2013`) e ` -- ` de aparte. Reescreva com vírgula, `:`, `()`, ` - ` ou ponto. Nunca emita `U+00AD`. Use `U+200D` só em emoji composto.
+- Preserve fala em início de linha na ficção pedida, travessão da amostra na mesma frequência e menção em citação, título ou exemplo em discussão.
+- Só no rascunho pronto, confira a cadência. Use 4 a 8 palavras na urgência e 20 a 32 na reflexão. Quebre acima de 32, salvo trecho protegido. Quebre sequência uniforme de 15 a 22. Nunca repita comprimento nem estrutura sintática 3 vezes seguidas.
+- Em dúvida ou desvio de cadência consulte as isenções do perfil em `## Limites por perfil` de `references/escrita-limpa.md`.
 
 ## Fecho
-- No Claude Code, confira o hook por `references/hook.md` antes de gravar. Em arquivo com texto antigo do usuário, escolha o alcance no passo 1 de `references/filtro.md`.
-- Em texto para chat ou mensagem, use um `.txt` temporário fora das exclusões de `references/filtro.md`. Sem shell, confira o JSON e a cadência à mão e dispense os comandos.
-- Para só conferir ou preservar marcas do autor, siga `references/filtro.md` sem gravar.
-- Após a última edição autorizada, rode `python3 "S/scripts/turnitout_ptbr.py" [--all] ARQUIVO...`. Pule saída literal de comando. O filtro grava e imprime `higienizado: <caminho>` por arquivo alterado.
-- Confira com `python3 "S/scripts/turnitout_ptbr.py" --check [--all] ARQUIVO...`. Em `1`, repita nos listados. Em `2`, corrija caminho, opção ou instalação (`erro:` no stderr).
-- Releia cada linha alterada. Pronto quando `--check` sai `0` e a revisão editorial passou. Na conferência sem gravação, vale o critério de `references/filtro.md`.
-- **Armadilha observada**. `O NPS caiu 12 pontos. Não obstante, a receita cresceu 8%.` saiu `O NPS caiu 12 pontos. A receita cresceu 8%.` O contraste sumiu.
-  - Preserve a relação antes de gravar com PT3 ou PT10 de `references/padroes-ptbr.md`.
-
-## Apoio sob demanda
-| Quando | Leia ou rode |
-|---|---|
-| Pipeline ou saída estruturada | `assets/contrato-saida.md` |
-| Mudança de regra | `assets/regressao.md` |
-| Instalar, reapontar ou remover hook com aprovação | `references/hook.md` antes de `scripts/install_hooks.py` |
-| Mudança em script ou JSON | Rode só o teste afetado. Use `python3 -B "S/scripts/test_turnitout_ptbr.py"`, `python3 -B "S/scripts/test_install_hooks.py"` ou `python3 -B "S/scripts/test_cadencia.py"`. Confira `ok N`. |
+- Só auditoria do filtro -> pare no resultado de `--check` pelo passo 2 de `references/filtro.md`. As correções abaixo só valem para redação ou edição autorizada.
+- `S` = pasta absoluta desta skill entre aspas duplas. Python 3.8+ stdlib (Windows `python`), git opcional.
+- Em 1 lote por candidata, rode `python3 "S/scripts/cadencia.py" --catalogo ARQUIVO...` antes de filtrar. `--max N` troca o teto. Leia só as linhas sinalizadas nas 11 seções e equivalentes. Os achados são pistas, nunca prova de autoria nem ordem de troca.
+- Pule saída literal de comando.
+- Antes de gravar, siga `references/filtro.md`. Sem arquivo, use `.txt` temporário UTF-8 até 2.000.000 bytes fora de git, skills e pastas `.claude`, `.codex`, `.gemini`, `.agents`. Verifique sem gravar com `python3 "S/scripts/turnitout_ptbr.py" --check [--all] ARQUIVO...`.
+- `0` limpo, `1` achados, `2` erro de uso, arquivo ou instalação. Nunca aplique troca sem conferir sentido. Revalide só o alterado. Sem shell, em exclusão (`turnitout: off`) ou saída cortada, confira JSON, catálogo e cadência à mão. Nunca declare execução sem prova.
+- Pronto quando cada achado foi corrigido ou tem isenção demonstrável e a candidata passou pela trava factual. Em falha, respeite o teto do regime.
+- Instalar, reapontar ou remover hook (só com aprovação), ou conferir se está ativo -> `references/hook.md`.
+- Manutenção (`python3 "S/scripts/<nome>"`). Mudou regra -> `assets/regressao.md`. Script ou JSON -> rode só o teste afetado, `python3 -B "S/scripts/test_turnitout_ptbr.py"`, `python3 -B "S/scripts/test_install_hooks.py"` ou `python3 -B "S/scripts/test_cadencia.py"`. Espere `ok N`.

@@ -1,6 +1,6 @@
 # EVALUATE Scoring (leia quando calcular nota de eixo, gate, overall, Slop Index, grade ou gate de CI)
 
-Rode toda aritmética de EVALUATE por `python3 S/scripts/score.py` (a média dos eixos 7 e 8 sai do one-liner da seção Axes 7-8) | nunca calcule à mão.
+Use `python3 S/scripts/score.py` (`score.py axis|overall`) e, para as médias de 7 e 8, o comando de Axes 7-8. Nunca calcule à mão.
 
 ## Axes and weights
 
