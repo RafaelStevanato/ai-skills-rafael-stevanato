@@ -74,6 +74,7 @@
 - Completo: confira os 98 tells. Com EVALUATE, faça uma só varredura com prova para os dois modos. Sempre rode os 8 testes de `references/premium.md` (`rg "^Teste de alma:"`). Em falha, leia o eixo de Adding Soul. Zero tell com S1-S7 fracos ainda é slop.
 - Confira PRE-FLIGHT, fixtures, aprovação antes de backend, foco visível de volta ao alvo, temas, 1 próximo passo por viewport, halo só se útil, fim de fluxo com resultado e próxima ação, contrato e 6 regras absolutas.
 - Corrija cada falha e repita só a prova afetada. Após 2 tentativas sem avanço, pare e informe as linhas e provas pendentes. Nunca aprove estado não exercitado.
+- Após os testes, siga a política de publicação do `AGENTS.md` do projeto até a verificação em produção. Não reconfirme uma publicação já autorizada.
 - Feche com `SELF-CHECK: pass` + a linha de resumo do gate + o estado da prova de âncora e da prova de fases, ou com as linhas que falharam.
 
 ## Armadilhas (vistas em ensaio desta skill)
