@@ -75,11 +75,11 @@ def scan(label, *revs):
     diff = ("diff", "--no-ext-diff", "--no-textconv", "--no-renames", "--diff-filter=AMT", *revs)
     for raw in git(*diff, "--name-only", "-z", "--").split(b"\0"):
         name = Path(os.fsdecode(raw)).name.lower()
-        if name == ".env.example":
+        if name in {".env.example", ".dev.vars.example"}:
             template = git("show", ("" if revs[0] == "--cached" else revs[-1]) + ":" + os.fsdecode(raw))
             if pattern.search(template) or re.search(rb"(?im)^[ \t#]*[\w.-]*(?:token|secret|password|passwd|key|credential)[\w.-]*[ \t]*=[ \t]*\S", template):
                 sys.exit(f"gate: modelo com possível credencial em {label}")
-        elif name == ".env" or name.startswith(".env.") or name.endswith((".p12", ".pfx", ".key")):
+        elif name in {".env", ".dev.vars"} or name.startswith((".env.", ".dev.vars.")) or name.endswith((".p12", ".pfx", ".key")):
             sys.exit(f"gate: arquivo sensível em {label}: {name!r}")
     patch = git(*diff, "--no-color", "--text", "--output-indicator-new=+", "-U0", "--")
     if any(pattern.search(line[1:]) for line in patch.split(b"\n") if line.startswith(b"+")):

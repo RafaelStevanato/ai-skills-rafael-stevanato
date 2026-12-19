@@ -9,7 +9,7 @@ Use a tabela por pacote. Vincule cada remoção a uma busca reproduzível e cada
 | Arquivo acima de 300 linhas | Localize as funções com mais decisões, aninhamento e motivos diferentes de mudança. Extraia só uma fronteira coesa com entradas e saídas conhecidas. |
 | Camadas, wrappers e cópias | Remova delegação sem decisão. Una regras que mudam juntas. Preserve diferenças de autorização, erro, concorrência e efeito colateral. |
 | `any`, cast ou entrada externa | Rastreie a entrada até o primeiro efeito. Valide formato, tamanho e autorização na fronteira. Preserve a resposta de erro do contrato. |
-| XSS, injeção ou credencial | Confira escape por contexto, parâmetros de consulta, escopo de acesso, headers e logs. Mascare valores nos relatos. Encaminhe exposição existente para rotação pelo processo do projeto. |
+| XSS, injeção, auth, headers ou credencial | Fonte única em `references/audit-security.md`. Em `--scope=code`, corrija se tocado pela mudança ou registre o risco no relato. |
 | Erro silencioso, corrida ou vazamento | Rastreie falha, cancelamento, repetição e resposta fora de ordem. Garanta liberação de conexão, timer e listener no encerramento. |
 | N+1, renderização repetida ou asset pesado | Reproduza com a mesma entrada. Conte consultas, renders, bytes e latência antes e depois. Rejeite o ganho que quebre cache, ordenação ou acessibilidade. |
 | API, rota, evento ou dado persistido | Compare assinatura, status, cabeçalhos, schema, efeitos e leitores antigos. Mantenha retrocompatibilidade e migrações aditivas, idempotentes e reversíveis. |
