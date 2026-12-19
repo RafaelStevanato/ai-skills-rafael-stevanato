@@ -10,11 +10,11 @@
 
 | Metric | Value |
 |--------|-------|
-| Overall Score | 90.04/100 |
+| Overall Score | 91.52/100 |
 | Grade | A |
 | Category | code-quality-and-review |
 | Invocation | user-invoked |
-| Files | 14 |
+| Files | 15 |
 | Criteria scored / N/A | 16 scored, 2 N/A |
 
 ## Scorecard
@@ -30,28 +30,28 @@
 
 | # | Criterion | Weight | Score | Notes |
 |---|-----------|--------|-------|-------|
-| 3 | Steps vs. reference clarity | 1x | 90/100 | Fases ordenadas `0 -> 7` em `SKILL.md` e `references/deploy-and-rollback.md`; superfícies de auditoria co-locadas em `references/audit-*.md`. |
-| 4 | Branch-aware disclosure & pointers | 2x | 92/100 | Tabela em `SKILL.md:49-56` liga cada ramo (`--scope=code`, `security`, `cloudflare`, `ai`, `docs`, `ui`, `--all`) à referência exata; `deploy-and-rollback.md` só entra fora de `--dry-run` (`SKILL.md:39,68`). |
-| 5 | Conciseness | 2x | 90/100 | `SKILL.md` em 75 linhas; 14 arquivos passam `doc_gate.py --largura` com `FALHA 0`; `deploy-and-rollback.md` está no limite de 99 linhas. |
-| 6 | Coherent scope | 1x | 76/100 | Orquestrador amplo na `main`, contido por escopo explícito obrigatório (`SKILL.md:13-32`) e delegação às skills da casa (`SKILL.md:49-56`). |
+| 3 | Steps vs. reference clarity | 1x | 92/100 | Fases ordenadas `0 -> 7` em `SKILL.md` e `references/deploy-and-rollback.md`; protocolo de profundidade em `references/deep-discovery.md` e superfícies co-locadas em `references/audit-*.md`. |
+| 4 | Branch-aware disclosure & pointers | 2x | 94/100 | Tabela em `SKILL.md:49-56` liga cada ramo à referência exata; `references/deep-discovery.md` entra na fase 1 (`SKILL.md:58`) e `deploy-and-rollback.md` só fora de `--dry-run`. |
+| 5 | Conciseness | 2x | 90/100 | `SKILL.md` em 76 linhas; 15 arquivos passam `doc_gate.py --largura` com `FALHA 0`; `deploy-and-rollback.md` segue no limite de 99 linhas. |
+| 6 | Coherent scope | 1x | 78/100 | Orquestrador amplo na `main`, contido por escopo explícito (`SKILL.md:13-32`), `honest-stop` (`deep-discovery.md:32-34`) e delegação às skills da casa. |
 
 ### Axis 3: Steering
 
 | # | Criterion | Weight | Score | Notes |
 |---|-----------|--------|-------|-------|
-| 7 | Leading words | 2x | 85/100 | Termos repetidos `fail-closed`, `least-privilege` (`audit-security.md:2`), `static-first`, `cache-safe` (`audit-cloudflare-quota.md:2,16,32`), `--dry-run` e `main` (`SKILL.md:7,26`); referências antigas usam menos termos âncora. |
-| 8 | Completion criteria & legwork | 2x | 94/100 | Toda fase de `SKILL.md` (`:32,:44,:58,:64,:75`) e todo passo de `audit-security.md`, `audit-cloudflare-quota.md`, `audit-ui-desktop-mobile.md`, `audit-ai-readiness.md`, `audit-code-and-arch.md` e `deploy-and-rollback.md` fecha em `Pronto quando`. |
-| 9 | Gotchas section | 2x | 92/100 | `Armadilhas` com falhas concretas em `deploy-and-rollback.md:71-74`, `audit-security.md:31-35` e `audit-cloudflare-quota.md:38-43`; `audit-code-and-arch.md` e `audit-ui-desktop-mobile.md` não têm seção dedicada. |
-| 10 | Grounded in expertise | 2x | 94/100 | Tetos reais do plano Free Cloudflare (`100k` req/dia, `1k` KV writes/dia, `5M` D1 rows/dia, `_headers` ignorado em Pages Functions, `caches.default` no-op em `workers.dev`, `run_worker_first: true` -> `429`, WAF Free sem regex) e vetores reais de AppSec (`audit-security.md:6-14,31-35`). |
-| 11 | Avoids railroading | 1x | 84/100 | Comandos derivados de manifestos e CI (`deploy-and-rollback.md:17-23,53`) e eixos não aplicáveis marcados `N/A`; pergunta fixa em `SKILL.md:14` justificada pela trava de escopo. |
+| 7 | Leading words | 2x | 90/100 | Termos repetidos `N1 -> N2 -> N3`, `4 Travas`, `zero-bloat`, `honest-stop`, `fail-closed`, `least-privilege`, `static-first`, `cache-safe`, `--dry-run` e `main`. |
+| 8 | Completion criteria & legwork | 2x | 95/100 | Toda fase de `SKILL.md` e todo passo de `deep-discovery.md`, `audit-*.md` e `deploy-and-rollback.md` fecha em `Pronto quando`. |
+| 9 | Gotchas section | 2x | 94/100 | `Armadilhas` com falhas concretas em `deep-discovery.md:36-39`, `deploy-and-rollback.md:71-74`, `audit-security.md:32-36` e `audit-cloudflare-quota.md:39-44`. |
+| 10 | Grounded in expertise | 2x | 95/100 | Escalonamento anti-saturação (`N1 -> N2 -> N3`), trade-offs reais entre frentes (polling vs 100k/dia, cache vs cookie, docs cumulativos vs contexto), tetos Cloudflare Free e vetores AppSec. |
+| 11 | Avoids railroading | 1x | 88/100 | Comandos derivados de manifestos/CI, eixos `N/A` e `honest-stop` explícito para 0 edições quando não há ganho líquido. |
 
 ### Axis 4: Pruning
 
 | # | Criterion | Weight | Score | Notes |
 |---|-----------|--------|-------|-------|
-| 12 | No-ops (deletion test) | 2x | 88/100 | Regras testáveis com sinal, ação e prova; leve generalidade residual em `audit-code-and-arch.md:13` e `audit-ui-desktop-mobile.md:10`. |
-| 13 | Single source of truth | 1x | 93/100 | `audit-code-and-arch.md:12` aponta cibersegurança para `references/audit-security.md`; franquia Cloudflare vive só em `references/audit-cloudflare-quota.md`. |
-| 14 | Relevance & sediment | 1x | 92/100 | Sem ponteiro morto nem histórico legado; `references/audit-ai-readiness.md` mantém fim de linha CRLF (`CR=31`). |
+| 12 | No-ops (deletion test) | 2x | 89/100 | Regras testáveis com sinal, ação e trava; leve generalidade residual em `audit-code-and-arch.md:14` e `audit-ui-desktop-mobile.md:11`. |
+| 13 | Single source of truth | 1x | 94/100 | `deep-discovery.md` centraliza `N1 -> N2 -> N3`, `4 Travas` e `honest-stop`; cada `audit-*.md` acrescenta só 1 linha específica do domínio. |
+| 14 | Relevance & sediment | 1x | 96/100 | Sem ponteiro morto, sem log cumulativo no repo alvo e `audit-ai-readiness.md` normalizado para LF (`CR=0` nos 15 arquivos). |
 
 ### Conditional criteria
 
@@ -71,8 +71,7 @@ N/A: user-invoked skill, no description to test.
 | Mode | Evidence | Root cause | Defense |
 |------|----------|------------|---------|
 | Sprawl (borderline) | `references/deploy-and-rollback.md:99` | Arquivo no teto exato de 99 linhas; qualquer adição futura estoura o gate | Empurrar tabela de descoberta ou recuperação para referência atrás de ponteiro se precisar crescer |
-| Sediment (line endings) | `references/audit-ai-readiness.md:1-31` | Arquivo antigo com 31 quebras CRLF | Normalizar para LF quando tocar o arquivo |
-| Weak steering (minor) | `references/audit-code-and-arch.md:1-27` | Sem seção `Armadilhas` dedicada e menos leading words que as referências novas | Adicionar 2-3 armadilhas observadas de refatoração/contrato na próxima revisão |
+| Weak steering (minor) | `references/audit-code-and-arch.md:1-28` | Sem seção `Armadilhas` dedicada | Adicionar 2-3 armadilhas observadas de refatoração/contrato na próxima revisão |
 
 ## Prioritized Actions
 
@@ -82,15 +81,9 @@ N/A: user-invoked skill, no description to test.
 
 **Fix:** Extrair a subseção de recuperação ou a tabela de descoberta para trás de ponteiro se o arquivo precisar de novas regras.
 
-### 2. Normalizar LF em `references/audit-ai-readiness.md`
+### 2. Alinhar seção `Armadilhas` nas referências legadas
 
-**Evidence:** `references/audit-ai-readiness.md` tem `CR=31` contra `CR=0` nos demais 13 arquivos.
-
-**Fix:** Converter CRLF para LF em rodada futura de manutenção.
-
-### 3. Alinhar seção `Armadilhas` nas referências legadas
-
-**Evidence:** `references/audit-code-and-arch.md` e `references/audit-ui-desktop-mobile.md` não trazem `## Armadilhas`, ao contrário de `audit-security.md`, `audit-cloudflare-quota.md` e `deploy-and-rollback.md`.
+**Evidence:** `references/audit-code-and-arch.md` e `references/audit-ui-desktop-mobile.md` não trazem `## Armadilhas`, ao contrário de `deep-discovery.md`, `audit-security.md`, `audit-cloudflare-quota.md` e `deploy-and-rollback.md`.
 
 **Fix:** Registrar falhas observadas de contrato e layout ao atualizar esses eixos.
 
