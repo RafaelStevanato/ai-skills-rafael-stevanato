@@ -12,7 +12,7 @@
 2. OPERABLE
    - Toda a funcionalidade por teclado | sem keyboard traps | skip links para conteúdo repetitivo | page titles descritivos e únicos | focus order lógico e previsível | propósito do link claro pelo contexto |
      múltiplas formas de achar páginas (search, navigation, sitemap) | headings e labels descritivos | focus visible (outline mínimo de 2px, contraste 3:1) | pointer gestures com alternativa de ponteiro único |
-     animação de movimento desativável (prefers-reduced-motion) | sem áudio com autoplay | alvo de ponteiro mínimo 24×24 CSS pixels (WCAG 2.5.8 AA) e meta de 44×44 CSS pixels em ponteiro grosso.
+     verifique se o usuário pode desativar animação por interação e reporte a limitação se faltar essa opção (WCAG 2.3.3 AAA) | sem áudio com autoplay | alvo de ponteiro mínimo 24×24 CSS pixels (WCAG 2.5.8 AA) e meta de 44×44 CSS pixels em ponteiro grosso.
 3. UNDERSTANDABLE
    - Idioma da página identificado | idioma das partes identificado | componentes de mesma função identificados de forma consistente | error identification clara | error suggestions fornecidas | error prevention para legal/financial/data (confirmations/reversible) | contextual help disponível.
 4. ROBUST

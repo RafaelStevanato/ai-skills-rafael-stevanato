@@ -43,7 +43,7 @@
 <div class="slot"><button id="anim">Anim<span class="gira">o</span></button></div>
 <div class="slot"><button data-acao="halo">Halo</button></div>
 <div class="slot"><button id="semfase">Sem fase</button></div>
-<div class="slot"><button id="red-ok">Red ok</button></div>
+<div class="slot"><button id="sem-barra">Sem barra</button></div>
 <div class="slot"><button id="red-curta">Red curta</button></div>
 <div class="slot"><button id="red-salto">Red salto<span id="peca2" style="opacity:0">p</span></button></div>
 <div class="slot"><button id="escala-solta">Escala solta</button></div>
@@ -93,6 +93,8 @@
     i = i || 0;
     if (i >= seq.length) return;
     seta(b, seq[i][0]);
+    if (seq[i][0] === "carga" && b.id !== "sem-barra") b.setAttribute("data-completa", "true");
+    else b.removeAttribute("data-completa");
     if (seq[i][2]) seq[i][2]();
     setTimeout(function () { ciclo(b, seq, i + 1); }, seq[i][1]);
   }
@@ -104,7 +106,7 @@
   function achados(res) {
     var por = {};
     res.achados.forEach(function (a) {
-      var m = /^(FALHA|REVISE) (\S+) (ordem|cadencia|retangulo|salto|busy|disabled|surgiu|sumiu|troca com salto|peca surgiu inteira|peca sumiu inteira|repouso|clique sem fase):/.exec(a);
+      var m = /^(FALHA|REVISE) (\S+) (ordem|barra|cadencia|retangulo|salto|busy|disabled|surgiu|sumiu|troca com salto|peca surgiu inteira|peca sumiu inteira|repouso|clique sem fase):/.exec(a);
       if (!m) { confirma("linha fora do formato: " + a, false); return; }
       (por[m[2]] = por[m[2]] || []).push(m[3]);
     });
@@ -116,20 +118,19 @@
     });
   }
 
-  function confereTempos(limites, reduzido) {
+  function confereTempos(limites) {
     var r = fases.ritmo();
     var esperado = {
-      carga: [r.carga - 50, r.curta - (reduzido ? 20 : 50)],
+      carga: [r.carga - 50, r.curta - 50],
       feito: [r.feito - 50, r.feitoCurto - 50],
       erro: [r.erro - 50, r.erro - 50],
     };
-    if (!reduzido) {
-      esperado.assenta = [r.assenta - 50, r.assenta - 50];
-      esperado.nega = [r.nega - 60, r.nega - 60];
-    }
+    confirma("1 s nos dois ritmos", [r.carga, r.curta, r.feito, r.feitoCurto].every(function (n) { return n === 1000; }));
+    esperado.assenta = [r.assenta - 50, r.assenta - 50];
+    esperado.nega = [r.nega - 60, r.nega - 60];
     igual(limites, esperado, "minimos do molde");
   }
-  confereTempos(F.MIN, false);
+  confereTempos(F.MIN);
 
   // 0) nenhuma fase vista reprova
   F.grava();
@@ -139,7 +140,7 @@
   // 1) gravacao principal: cada botao com 1 defeito, os certos sem achado
   F.grava(".vig");
   var curto = document.querySelector('[data-acao="ok-curto"]');
-  curto.addEventListener("click", function () { ciclo(this, [["carga", 500], ["feito", 1000], ["assenta", 600], ["parado", 0]]); });
+  curto.addEventListener("click", function () { ciclo(this, [["carga", 1000], ["feito", 1000], ["assenta", 600], ["parado", 0]]); });
   curto.click();
   $("semfase").click();
   setTimeout(function () {
@@ -200,22 +201,22 @@
     confirma("brilho terminado com forwards esta em getAnimations e passa", document.getAnimations().some(function (a) { return a.playState === "finished" && a.effect.target === $("brilho-fim"); }));
     confirma("resumo principal", res.resumo === "fase: 19 botoes | FALHA 15 | REVISE 1");
 
-    // 2) movimento reduzido: carga de 400 ms e feito -> parado valem, salto e peca por display nao sao medidos, carga de 200 ms ainda reprova
+    // invariante: a preferência do aparelho não muda o ritmo nem desliga a prova
     var mm = window.matchMedia;
     window.matchMedia = function (q) { return /reduced-motion/.test(q) ? { matches: true, media: q } : mm.call(window, q); };
-    confereTempos(F.MIN_REDUZ, true);
+    confereTempos(F.MIN);
     F.grava();
-    ciclo($("red-ok"), [["carga", 400], ["feito", 900], ["parado", 0]]);
-    ciclo($("red-curta"), [["carga", 200], ["feito", 900], ["parado", 0]]);
-    ciclo($("red-surge"), [["carga", 400], ["feito", 900, function () { $("red-surge").firstElementChild.style.display = "inline"; }], ["parado", 0]]);
-    ciclo($("red-salto"), [["carga", 400], ["feito", 900, function () { $("peca2").style.opacity = 1; }], ["parado", 0]]);
+    cheio("sem-barra", 1050);
+    cheio("red-curta", 500);
+    cheio("red-surge", 1050, function (s) { s[1].push(function () { $("red-surge").firstElementChild.style.display = "inline"; }); });
+    cheio("red-salto", 1050, function (s) { s[1].push(function () { $("peca2").style.opacity = 1; }); });
     setTimeout(function () {
       var r2 = F.confere();
       window.matchMedia = mm;
-      igual(achados(r2), { "red-curta": ["cadencia"], "desabilitado": ["disabled"] }, "reduzido");
-      confirma("resumo reduzido", r2.resumo === "fase: 4 botoes | FALHA 2 | REVISE 0");
+      igual(achados(r2), { "sem-barra": ["barra"], "red-surge": ["peca surgiu inteira"], "red-salto": ["salto"], "red-curta": ["cadencia"], "desabilitado": ["disabled"] }, "reduzido");
+      confirma("resumo reduzido", r2.resumo === "fase: 4 botoes | FALHA 5 | REVISE 0");
       fase3();
-    }, 2200);
+    }, 3900);
   }, 5300);
 
   // 3) botao empurrado por conteudo de fora em repouso nao acusa; empurrado dentro da fase acusa; troca no lugar so acusa salto de opacidade

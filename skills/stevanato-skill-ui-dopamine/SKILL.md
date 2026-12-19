@@ -26,10 +26,13 @@ license: Apache-2.0 (LICENSE-APACHE) e fonte disponível RCD com veto a apostas 
 - Após BUILD, EVALUATE é opcional com render ou código. Volte ao BUILD para corrigir. Reuse a prova só se alvo, versão, estado e viewport conferirem.
 - Instale hook do gate ou veto só com aprovação e `references/hooks.md`.
 
-## Seis regras absolutas em todo modo (falha = tell crítico e reprova a entrega)
+## Regras inegociáveis em todo modo (falha = tell crítico e reprova a entrega)
 1. Mostre conteúdo disponível no primeiro quadro, sem depender de JS, rolagem ou animação de entrada (M1).
 2. Preserve texto, glifos e controles inteiros em toda largura, inclusive com clip, notch, overflow ou altura fixa. Reserve reticências a metadado secundário de uma linha (X2, X11).
 3. Alinhamento paralelo (X3): linha de base comum entre colunas comparáveis; botões ancorados.
 4. Confira o centro geométrico e o óptico de cada símbolo (X1).
 5. Meça contraste a cada mudança de cor, por estado e tema. Exija WCAG 2.2 AA, 4.5:1 em texto normal e 3:1 em texto grande, foco e controles (X5).
 6. Faça cada controle responder por toque, mouse e teclado quando aplicável (M8). Mantenha ação essencial acessível sem hover.
+7. Aplique hover e troca de abas fluidos, elásticos e lúdicos. Use só movimento normal em todo projeto. Prove `references/dopamina.md` (hover e §5), inclusive em ajustes curtos.
+8. Transforme cada botão de conclusão em barra contextual lisa por no mínimo 1 s. Complete a barra antes de confirmar o sucesso por 1 s. Siga `references/fases.md`.
+9. Quando houver lateral, permita recolher até os ícones e expandir com fluidez. Persista a escolha e prove a restauração conforme `references/produto.md` §§2 e 4.

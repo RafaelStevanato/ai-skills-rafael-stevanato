@@ -11,6 +11,7 @@
     --bg: #000; /* motivo: fundo OLED */
     --painel: #201610; --ink: #f9f0e5; --suave: #baa494; --linha: #604333; --tinta: #1c100a;
     --t: 250ms; --t-rapida: 150ms; --saida: cubic-bezier(.16, 1, .3, 1); --dur-hover: 520ms;
+    --elastico: .68s linear(0, .28 7%, .78 16%, 1.12 26%, 1.19 32%, 1.03 46%, .95 57%, 1.015 78%, 1);
     scrollbar-gutter: stable;
   }
   * { box-sizing: border-box; }
@@ -24,11 +25,10 @@
   /* 5 famílias de exemplo: cor cheia, tinta escura, gesto do ícone no hover */
   .btn { --fase-halo: var(--cor); --relevo: color-mix(in srgb, var(--cor) 56%, var(--bg)); display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 16px; border: 0; border-radius: 16px; touch-action: manipulation;
     background: var(--cor); color: var(--tinta); font: 700 14px system-ui, sans-serif; cursor: pointer; box-shadow: 0 4px 0 var(--relevo);
-    transition: transform var(--t-rapida), --halo-forca var(--fase-rolo) linear; }
+    transition: background-color var(--dur-hover) var(--saida), box-shadow var(--dur-hover) var(--saida), transform .2s ease-out, --halo-forca var(--fase-rolo) linear; }
   @media (hover: hover) and (pointer: fine) {
     .btn:not([aria-disabled='true'], [data-fase]):hover { background-color: var(--hov); }
   }
-  .btn:not([aria-disabled='true']):active { box-shadow: 0 1px 0 var(--relevo); transition-duration: var(--t-rapida); }
   .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   .btn > svg, .btn .fase-glifo > svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .btn.mini { width: 44px; min-height: 44px; padding: 0; }
@@ -54,22 +54,22 @@
   .card input { width: 100%; margin-top: 12px; padding: 8px 10px; border: 1px solid var(--linha); border-radius: 6px; background: var(--bg); color: var(--ink); font: inherit; }
   .card .erro { height: 1.4em; margin: 6px 0 12px; color: #ff8a8c; font-size: 13px; }
   .card .botoes { display: flex; justify-content: space-between; gap: 8px; }
-  @media (prefers-reduced-motion: no-preference) {
-    .btn:not([aria-disabled='true']):active { transform: scale(.97); }
-    @media (hover: hover) and (pointer: fine) {
-      .btn { transition: background-color var(--dur-hover) var(--saida), box-shadow var(--dur-hover) var(--saida), transform var(--t-rapida), --halo-forca var(--fase-rolo) linear; }
-      .btn .fase-glifo > svg { transition: transform var(--dur-hover) var(--saida); }
-      .fam-gravar:not([aria-disabled='true'], [data-fase]):hover:not(:active) .fase-glifo > svg, .fam-ler:not([aria-disabled='true'], [data-fase]):hover:not(:active) .fase-glifo > svg { transform: scale(1.1); }
-      .fam-arquivo:not([aria-disabled='true'], [data-fase]):hover:not(:active) .fase-glifo > svg { transform: translateY(2px); }
-      .fam-andar:not([aria-disabled='true'], [data-fase]):hover:not(:active) .fase-glifo > svg { transform: translateX(2px); }
-      .fam-andar[data-sentido='volta']:not([aria-disabled='true'], [data-fase]):hover:not(:active) .fase-glifo > svg { transform: translateX(-2px); }
-      .fam-excluir:not([aria-disabled='true'], [data-fase]):hover:not(:active) .fase-glifo > svg { transform: rotate(-12deg); }
-    }
-    .faixa span:not(.sai) { animation: entra var(--t) var(--saida) 120ms backwards; }
-    #lista li { transition: opacity var(--t) var(--saida); }
-    #lista li.some { opacity: 0; }
-    @starting-style { #lista li { opacity: 0; } }
+  .btn:not([aria-disabled='true'], [data-fase]):active { transform: scale(.97); box-shadow: 0 1px 0 var(--relevo); transition-duration: var(--t-rapida); }
+  .btn .fase-glifo > svg { transition: transform var(--elastico); }
+  .fam-gravar { --gesto: rotate(90deg) scale(1.1); }
+  .fam-ler { --gesto: translate(2px, -2px) rotate(6deg); }
+  .fam-arquivo { --gesto: translateY(3px); }
+  .fam-andar { --gesto: translateX(3px); }
+  .fam-andar[data-sentido='volta'] { --gesto: translateX(-3px); }
+  .fam-excluir { --gesto: rotate(-12deg); }
+  .btn:not([aria-disabled='true'], [data-fase]):focus-visible:not(:active) .fase-glifo > svg { transform: var(--gesto); }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:not([aria-disabled='true'], [data-fase]):hover:not(:active) .fase-glifo > svg { transform: var(--gesto); }
   }
+  .faixa span:not(.sai) { animation: entra var(--t) var(--saida) 120ms backwards; }
+  #lista li { transition: opacity var(--t) var(--saida); }
+  #lista li.some { opacity: 0; }
+  @starting-style { #lista li { opacity: 0; } }
   @keyframes entra { from { opacity: 0; } }
 </style>
 </head>
@@ -89,7 +89,7 @@
   <div class="grade">
     <div class="item"><span class="dica">grava (fantasma no clique)</span><button id="grava" class="btn fam-gravar"><svg width="14" height="14"><use href="#i-mais"/></svg>Gravar item</button></div>
     <div class="item"><span class="dica">lê ou baixa (cai com o visto)</span><button id="baixa" class="btn fam-arquivo"><svg width="14" height="14"><use href="#i-baixa"/></svg>Baixar arquivo</button></div>
-    <div class="item"><span class="dica">instantânea (curta, clique seguido)</span><button id="copia" class="btn fam-ler"><svg width="14" height="14"><use href="#i-copia"/></svg>Copiar valor</button></div>
+    <div class="item"><span class="dica">cópia com confirmação</span><button id="copia" class="btn fam-ler"><svg width="14" height="14"><use href="#i-copia"/></svg>Copiar valor</button></div>
     <div class="item"><span class="dica">abre superfície (card de atrito)</span><button id="exclui" class="btn fam-excluir"><svg width="14" height="14"><use href="#i-lixo"/></svg>Excluir item</button></div>
     <div class="item"><span class="dica">ação que não vale agora</span><button id="volta" class="btn fam-andar" data-sentido="volta" aria-disabled="true" title="Ainda não há passo anterior."><svg width="14" height="14"><use href="#i-volta"/></svg>Voltar</button></div>
     <div class="item"><span class="dica">próximo passo (halo)</span><button id="vai" class="btn fam-andar" data-proximo><svg width="14" height="14"><use href="#i-vai"/></svg>Avançar</button></div>
@@ -116,7 +116,7 @@
 <script>
   var $ = function (s) { return document.querySelector(s); };
   var dormir = function (ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); };
-  var reduz = function () { return matchMedia('(prefers-reduced-motion: reduce)').matches; };
+
   var NOMES = ['Recibo de fevereiro', 'Recibo de março', 'Recibo de abril', 'Recibo de maio', 'Recibo de junho', 'Recibo de julho', 'Recibo de agosto', 'Recibo de setembro', 'Recibo de outubro', 'Recibo de novembro'];
   var faixa = $('#faixa'), lista = $('#lista'), card = $('#card'), itens = 2, passo = 1;
   var mk = function (id, rotulos) { fases.montar($(id), { rotulos: rotulos }); return fases.criar($(id)); };
@@ -142,7 +142,7 @@
     var li = lista.firstElementChild;
     if (!li) return;
     li.classList.add('some');
-    setTimeout(function () { li.remove(); }, reduz() ? 0 : 260);
+    setTimeout(function () { li.remove(); }, 260);
     $('#contador').textContent = --itens + (itens === 1 ? ' item' : ' itens');
   }
 
@@ -162,15 +162,14 @@
       { aoRevelar: function (nome) { dizer('Arquivo ' + nome + ' pronto.'); } });
   });
 
-  // instantânea: o efeito roda no clique, a carga é curta e o clique seguido não trava
   var copia = mk('#copia', { carga: 'Copiando', feito: 'Copiado' });
   var mini = mk('#mini');
   [[copia, '#copia', 'Valor copiado.'], [mini, '#mini', 'Lista copiada.']].forEach(function (c) {
-    $(c[1]).addEventListener('click', function () { c[0].rodar(function () { dizer(c[2]); }, { curta: true, livre: true }); });
+    $(c[1]).addEventListener('click', function () { c[0].rodar(function () { return c[2]; }, { curta: true, aoRevelar: dizer }); });
   });
 
-  var vai = mk('#vai', { carga: 'Indo', feito: 'Feito' });
-  $('#vai').addEventListener('click', function () { vai.rodar(function () { dizer('Passo ' + ++passo + '.'); }, { curta: true, livre: true }); });
+  mk('#vai');
+  $('#vai').addEventListener('click', function () { dizer('Passo ' + ++passo + '.'); });
 
   var volta = mk('#volta');
   $('#volta').addEventListener('click', function () { volta.negar(); dizer('Voltar não vale agora: ainda não há passo anterior.'); });

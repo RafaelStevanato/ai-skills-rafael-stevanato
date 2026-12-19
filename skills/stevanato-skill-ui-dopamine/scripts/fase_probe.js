@@ -2,29 +2,27 @@
 Uso: injete este arquivo -> __fase.grava('<seletor das superficies>') -> exercite a tela (1 ciclo de cada acao, cancelar, erro, recusa, clique seguido)
 -> espere tudo voltar ao repouso -> __fase.confere(). Regra: fases.md; limiares nas constantes abaixo.
 confere() devolve { resumo: "fase: N botoes | FALHA k | REVISE r", achados: ["FALHA <quem> <regra>: <medida>", ...] }.
-Regras: ordem | cadencia | retangulo | salto | peca surgiu inteira | peca sumiu inteira | busy | disabled | surgiu | sumiu | troca com salto | repouso | clique sem fase (REVISE). Sem fase vista: FALHA 1.
+Regras: ordem | barra | cadencia | retangulo | salto | peca surgiu inteira | peca sumiu inteira | busy | disabled | surgiu | sumiu | troca com salto | repouso | clique sem fase (REVISE). Sem fase vista: FALHA 1.
 retangulo: o repouso de uma fase e a ultima medida do botao antes dela (amostra por quadro); empurrao de conteudo de fora em repouso e assunto do anchor_probe, nao da fase. Escala pura de 0,95 a 1 passa so no quadro em que o botao casa :active; fora dele, escala diferente de 1 e retangulo mudado.
 peca surgiu/sumiu inteira: descendente do botao que passa a ser desenhado (display) com opacity efetiva dentro do botao de 0,9 ou mais, ou que deixa de ser desenhado com a ultima amostra em 0,9 ou mais;
-entrada por @starting-style e saida com allow-discrete (opacity baixa) passam. Pula com movimento reduzido.
+entrada por @starting-style e saida com allow-discrete (opacity baixa) passam.
 disabled: qualquer quadro de botao gravado com o atributo disabled (padrao disabled={ocupado}) e FALHA, mesmo que volte antes do confere(); use aria-disabled="true".
 repouso: so animacao viva conta (playState running ou paused; a infinita pausada segue acusada); a terminada com forwards (brilho de hover de 1 volta) passa. Animacao com alvo no proprio botao passa (halo) so sem pseudo-elemento; animacao em ::before ou ::after do botao em repouso e achado.
 troca: vigia que some e outro que surge no mesmo quadro (ou no seguinte), retangulos cobrindo 50% do menor, e troca no lugar: nao acusa surgiu nem sumiu; acusa troca com salto se a opacidade efetiva pula mais de 0,5. */
 (function () {
   const ORDEM = {
     parado: ["espera", "carga", "nega"], espera: ["carga", "parado", "erro"], carga: ["feito", "erro", "espera"],
-    feito: ["assenta", "carga", "espera"], erro: ["assenta", "carga", "espera"], assenta: ["parado", "espera", "carga"], nega: ["parado", "espera", "carga"],
+    feito: ["assenta"], erro: ["assenta", "carga", "espera"], assenta: ["parado", "espera", "carga"], nega: ["parado", "espera", "carga"],
   };
-  // motivo: so o fim pelo caminho natural conta cadencia; carga ou espera depois de feito, erro, assenta ou nega e corte por clique novo
+  // motivo: so o fim pelo caminho natural conta cadencia; carga ou espera depois de erro, assenta ou nega e corte por clique novo
   const NATURAL = { carga: ["feito", "erro", "espera"], feito: ["assenta"], erro: ["assenta"], assenta: ["parado"], nega: ["parado"] };
   // motivo: a prova roda isolada. fase_probe.test.html confere os limites com assets/fases/fases.js, descontada a tolerancia de amostragem.
-  const MIN = { carga: [1150, 450], feito: [1350, 950], erro: [1750, 1750], assenta: [550, 550], nega: [300, 300] }; // [normal, curta] em ms
-  const MIN_REDUZ = { carga: [350, 130], feito: [850, 850], erro: [1750, 1750] };
+  const MIN = { carga: [950, 950], feito: [950, 950], erro: [1750, 1750], assenta: [550, 550], nega: [300, 300] }; // [normal, curta] em ms
   const TOL_RETANGULO = 0.5, TOL_SALTO = 0.5, TOL_TROCA = 0.5, COBRE_TROCA = 0.5, OPACO = 0.9, VISIVEL = 0.01;
   const QUADRO_MAX_MS = 40, POS_REPOUSO_MS = 700, CLIQUE_MS = 150, MAX_DISABLED = 10;
   const BOTOES = 'button, [role="button"], .fase, [data-fase]';
   let g = null;
 
-  const reduz = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const agora = () => performance.now();
   const arred = (v) => Math.round(v * 100) / 100;
   const faseDe = (el) => el.getAttribute("data-fase") || "parado";
@@ -56,8 +54,11 @@ troca: vigia que some e outro que surge no mesmo quadro (ou no seguinte), retang
   // retangulo = centro em coordenada de documento (a rolagem da pagina nao conta) + tamanho de layout + transform fora da compressao
   function caixa(el) {
     const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+    const volta = cs.transform !== "none" && el.getAnimations().some((a) =>
+      a.transitionProperty === "transform" && a.effect.getTiming().duration <= 200 &&
+      ["none", "scale(1)", "matrix(1, 0, 0, 1, 0, 0)"].includes(a.effect.getKeyframes().at(-1).transform));
     return {
-      cx: r.x + r.width / 2 + window.scrollX, cy: r.y + r.height / 2 + window.scrollY, tf: transformado(cs, el.matches(":active")),
+      cx: r.x + r.width / 2 + window.scrollX, cy: r.y + r.height / 2 + window.scrollY, tf: transformado(cs, el.matches(":active") || volta),
       w: tam(cs, "width", ["paddingLeft", "paddingRight", "borderLeftWidth", "borderRightWidth"]) ?? r.width,
       h: tam(cs, "height", ["paddingTop", "paddingBottom", "borderTopWidth", "borderBottomWidth"]) ?? r.height,
     };
@@ -88,18 +89,20 @@ troca: vigia que some e outro que surge no mesmo quadro (ou no seguinte), retang
   }
 
   function troca(r, para, t) {
-    const de = r.fase, rd = reduz();
+    const de = r.fase;
     const prox = ORDEM[de];
     if (!ORDEM[para]) acha("FALHA", r.quem, "ordem", 'fase desconhecida "' + para + '"');
-    else if (prox && !prox.includes(para) && !(rd && para === "parado" && (de === "feito" || de === "erro"))) {
+    else if (prox && !prox.includes(para)) {
       acha("FALHA", r.quem, "ordem", de + " -> " + para + " (de " + de + " so vai a " + prox.join(", ") + ")");
     }
-    const natural = (NATURAL[de] || []).includes(para) || (rd && para === "parado" && (de === "feito" || de === "erro"));
-    const min = (rd ? MIN_REDUZ : MIN)[de];
+    const natural = (NATURAL[de] || []).includes(para);
+    const min = MIN[de];
     if (natural && min && r.t !== null) {
       const lim = min[r.el.dataset.ritmo === "curta" ? 1 : 0], dt = t - r.t;
       if (dt < lim) acha("FALHA", r.quem, "cadencia", de + " -> " + para + " em " + Math.round(dt) + " ms (minimo " + lim + ")");
     }
+    if (de === "carga" && para === "feito" && !r.cheia) acha("FALHA", r.quem, "barra", "confirmacao antes de um quadro com a barra cheia");
+    if (para === "carga") r.cheia = false;
     r.fase = para;
     r.t = t;
     r.ate = para === "parado" ? t + POS_REPOUSO_MS : Infinity;
@@ -191,10 +194,10 @@ troca: vigia que some e outro que surge no mesmo quadro (ou no seguinte), retang
     const w = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), h = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y), menor = Math.min(a.w * a.h, b.w * b.h);
     return w > 0 && h > 0 && menor > 0 && w * h >= COBRE_TROCA * menor;
   }
-  const sumiu = (s, rd) => { if (!rd && s.o >= OPACO) acha("FALHA", s.v.quem, "sumiu", "sumiu inteiro: ultima amostra com opacidade efetiva " + arred(s.o) + " (tem de baixar antes)"); };
+  const sumiu = (s) => { if (s.o >= OPACO) acha("FALHA", s.v.quem, "sumiu", "sumiu inteiro: ultima amostra com opacidade efetiva " + arred(s.o) + " (tem de baixar antes)"); };
 
   // motivo: o que sai espera 1 quadro por quem entra no seguinte; par que se cobre e troca no lugar (continuidade), nao surgiu nem sumiu
-  function vigias(rd) {
+  function vigias() {
     if (!g.sel) return;
     for (const el of document.querySelectorAll(g.sel)) if (!g.vig.has(el)) g.vig.set(el, { quem: nome(el), vis: false, ult: 0, r: null });
     const saiu = [], entrou = [];
@@ -211,14 +214,14 @@ troca: vigia que some e outro que surge no mesmo quadro (ou no seguinte), retang
     for (const e of entrou) {
       const i = fila.findIndex((s) => s.r && cobre(s.r, e.r));
       if (i < 0) {
-        if (!rd && e.o >= OPACO) acha("FALHA", e.v.quem, "surgiu", "surgiu inteiro: 1a amostra com opacidade efetiva " + arred(e.o) + " (de 0 a " + OPACO + " tem de subir)");
+        if (e.o >= OPACO) acha("FALHA", e.v.quem, "surgiu", "surgiu inteiro: 1a amostra com opacidade efetiva " + arred(e.o) + " (de 0 a " + OPACO + " tem de subir)");
         continue;
       }
       const s = fila.splice(i, 1)[0], d = Math.abs(e.o - s.o);
-      if (!rd && d > TOL_TROCA) acha("FALHA", e.v.quem, "troca com salto", "saiu " + s.v.quem + " com opacidade efetiva " + arred(s.o) + " e entrou com " + arred(e.o) + " (diferenca maxima " + TOL_TROCA + ")", d);
+      if (d > TOL_TROCA) acha("FALHA", e.v.quem, "troca com salto", "saiu " + s.v.quem + " com opacidade efetiva " + arred(s.o) + " e entrou com " + arred(e.o) + " (diferenca maxima " + TOL_TROCA + ")", d);
     }
     for (const s of fila) {
-      if (s.velho) sumiu(s, rd);
+      if (s.velho) sumiu(s);
       else { s.velho = true; g.pend.push(s); }
     }
   }
@@ -235,7 +238,7 @@ troca: vigia que some e outro que surge no mesmo quadro (ou no seguinte), retang
 
   function quadro() {
     if (!g) return;
-    const t = agora(), rd = reduz();
+    const t = agora();
     repouso(t);
     for (const r of g.recs.values()) {
       if (t > r.ate || !r.el.isConnected) continue;
@@ -249,11 +252,20 @@ troca: vigia que some e outro que surge no mesmo quadro (ou no seguinte), retang
         }
       }
       if (r.fase === "carga" && r.el.getAttribute("aria-busy") !== "true") acha("FALHA", r.quem, "busy", 'fase carga sem aria-busy="true"');
+      if (r.fase === "carga" && r.el.hasAttribute("data-completa")) {
+        const barra = r.el.querySelector(".fase-trilho");
+        if (!barra) r.cheia = !r.el.classList.contains("fase");
+        else {
+          const faixa = barra.getBoundingClientRect(), alvo = r.el.getBoundingClientRect();
+          r.cheia = faixa.width > 0 && Math.abs(faixa.height - r.el.clientHeight) < 1 && getComputedStyle(barra).opacity === "1"
+            && Math.abs(faixa.right - alvo.right + r.el.clientLeft) < 1 && Math.abs(faixa.left - alvo.left - r.el.clientLeft) < 1;
+        }
+      }
       // motivo: disabled={ocupado} volta ao normal antes do confere(); so a amostra por quadro pega
       if (r.el.matches("[disabled]") || r.el.querySelector("button[disabled]")) acha("FALHA", r.quem, "disabled", "atributo disabled na fase " + r.fase + " (use aria-disabled=\"true\" e title com o motivo)", 1);
-      if (!rd) salto(r, t);
+      salto(r, t);
     }
-    vigias(rd);
+    vigias();
     g.raf = requestAnimationFrame(quadro);
   }
 
@@ -293,7 +305,7 @@ troca: vigia que some e outro que surge no mesmo quadro (ou no seguinte), retang
     processa(g.obs.takeRecords());
     para();
     const t = agora();
-    for (const s of g.pend) sumiu(s, reduz());
+    for (const s of g.pend) sumiu(s);
     if (!g.recs.size) return { resumo: "fase: 0 botoes | FALHA 1", achados: ["FALHA tela fases: nenhuma fase vista entre grava e confere"] };
 
     for (const r of g.recs.values()) {
@@ -316,8 +328,6 @@ troca: vigia que some e outro que surge no mesmo quadro (ou no seguinte), retang
     // motivo: clique de menos de 150 ms ainda nao teve tempo de ganhar fase; fica fora em vez de acusar a toa
     for (const c of g.cliques) {
       if (t - c.t < CLIQUE_MS) continue;
-      // motivo: com movimento reduzido `nega` sai (references/fases.md, secao 5), entao clique em aria-disabled nao ganha fase
-      if (reduz() && c.el.closest("[aria-disabled='true']")) continue;
       const ganhou = g.ganhos.some((x) => x.t >= c.t && x.t <= c.t + CLIQUE_MS && (x.el === c.el || x.quem === c.quem || c.el.contains(x.el) || x.el.contains(c.el)));
       if (!ganhou) acha("REVISE", c.quem, "clique sem fase", "clique sem data-fase em " + CLIQUE_MS + " ms (botao de dispensa passa)");
     }
@@ -327,5 +337,5 @@ troca: vigia que some e outro que surge no mesmo quadro (ou no seguinte), retang
     return { resumo: "fase: " + quantos() + " botoes | FALHA " + f.length + " | REVISE " + rv.length, achados: [...f, ...rv].map((a) => a.linha) };
   }
 
-  window.__fase = { grava, confere, MIN, MIN_REDUZ };
+  window.__fase = { grava, confere, MIN };
 })();

@@ -1,5 +1,5 @@
 # Visual: hierarquia, borda, cor, ícone, sombra e assinatura (leia quando criar ou mudar a aparência de uma tela)
-Vale além do Contrato de `references/build.md` e das regras absolutas do `SKILL.md`. Tag entre parênteses = ID de tell (`references/tells-c-t-w-k.md`, `references/tells-l-m-x.md`).
+Vale além do Contrato de `references/build.md` e das regras inegociáveis do `SKILL.md`. Tag entre parênteses = ID de tell (`references/tells-c-t-w-k.md`, `references/tells-l-m-x.md`).
 
 ## Hierarquia e layout (flat-first: espaço, peso e cor antes de caixa, borda ou sombra)
 - Componha a tarefa principal no fundo da página. Use espaço e tipografia para agrupar conteúdo de leitura contínua.

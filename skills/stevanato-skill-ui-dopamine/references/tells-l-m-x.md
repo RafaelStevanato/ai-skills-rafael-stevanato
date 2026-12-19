@@ -39,7 +39,7 @@ Limite o eixo 4 a 40 quando este grupo tiver ≥3 tells major (teto composto: `r
 | M7 | Dead page | major | Nav estática, sem resposta a scroll ou hover. "Boring/static" reprova. Admita calma com resposta autoral em hover, foco, clique ou carga. Nunca conte ausência de movimento decorativo (teste de corte de `references/dopamina.md`). |
 | M8 | Dead controls / fake interactivity | crit | Abas, acordeões, toggles ou botões que parecem vivos e não fazem nada ao clicar, ou props vestidos de controles (regra absoluta 6); verifique com um clique real. |
 ## X - Execution & Craft (Axis 6)
-Família "broken, not designed" | X1, X2, X3, X5, X11, M1 e M8 são as regras absolutas do `SKILL.md`.
+Família "broken, not designed" | X1, X2, X3, X5, X11, M1 e M8 correspondem às seis primeiras regras inegociáveis do `SKILL.md`.
 | ID | Tell | Sev | Como reconhecer |
 |---|---|---|---|
 | X1 | Nothing actually centered | crit | Números flutuando no alto de círculos, glifos baixos em tiles, labels fora de eixo em pills; armadilhas de SVG: `text-anchor: middle` sem `dominant-baseline`, centro óptico vs bounding-box; dê zoom e verifique. |

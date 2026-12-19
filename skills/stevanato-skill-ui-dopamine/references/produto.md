@@ -18,7 +18,12 @@
 - Barra inferior persistente com 3 a 5 destinos essenciais, ícone próprio e rótulo curto. Diferencie o atual por forma e cor. Reserve "Mais" para destinos secundários quando necessário.
 - Preserve `env(safe-area-inset-bottom)`, espaço real da barra e área do teclado virtual. O último item deve rolar por inteiro para fora dessas áreas.
 - Abra o detalhe solicitado em ficha inferior no celular e diálogo central em tela larga. Dê título, contexto, progresso, ação e saída. Aceite fechar por botão e Escape, mesmo se houver gesto de arrastar.
-- No desktop, leve os mesmos destinos para a lateral esquerda. Use a direita para o resumo recolhido no celular quando ele ajudar a decidir. Preserve a ordem, as URLs e o estado ao redimensionar.
+- No desktop, disponha os destinos na lateral esquerda. Preserve ordem, URL e seleção ao redimensionar.
+- Quando houver lateral, ofereça recolher e expandir por botão de 44 px com nome acessível, `aria-controls`, `aria-expanded` e foco visível.
+- Parta de 248 px aberta e 84 px recolhida. Ajuste ao conteúdo. Recolha em 360 ms com `cubic-bezier(.22, 1, .36, 1)` e devolva o espaço ao painel.
+- Ao recolher, deixe só os ícones centrados, nomes acessíveis e indicação da seleção. Preserve acesso por teclado, identificação por foco e mensagens de erro.
+- Salve a escolha localmente e leia antes da primeira pintura. Se o armazenamento falhar, mantenha a escolha em memória.
+- No celular, preserve os rótulos e a navegação móvel. Não sobrescreva a preferência do desktop.
 - Mantenha uma navegação global ativa por vez. Use a largura onde o conteúdo deixa de caber como ponto de troca. No Exams, a troca ocorre em 960 px.
 - Pronto quando a próxima ação cabe na primeira tela, a última fica alcançável e nenhum controle concorre com uma cópia em outra barra.
 
@@ -34,5 +39,6 @@
 
 ## 4. Confira o percurso
 - Em 390 × 844, entre, consulte uma etapa ou item, execute a ação e volte. Repita em tela larga. Use 320 px para conferir nome longo, zoom e sobreposição junto às bordas.
-- Alterne tema e orientação com uma seleção feita. Confira o retorno após recarregar e o uso com movimento reduzido.
+- Alterne tema e orientação com uma seleção feita. Recarregue nas duas posições e confira o retorno sem piscar.
+- Teste teclado, armazenamento bloqueado e ida ao celular e volta ao desktop com a lateral recolhida.
 - Pronto quando posição, escolha, foco e progresso permanecem coerentes, sem esconder o último item, perder o contexto ou acrescentar uma espera à navegação.

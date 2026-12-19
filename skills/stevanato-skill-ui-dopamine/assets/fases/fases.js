@@ -1,12 +1,10 @@
 /* Fases do botão: máquina de fases, peças e saída de diálogo. Regra: references/fases.md. Pareia com fases.css (mesmos atributos e variáveis).
-Uso: fases.montar(botao, { rotulos: { espera, carga, feito, erro } }); const f = fases.criar(botao); f.rodar(() => trabalho(), { curta, livre, desfecho, aoRevelar }). */
+Uso: fases.montar(botao, { rotulos: { espera, carga, feito, erro } }); const f = fases.criar(botao); f.rodar(() => trabalho(), { curta, desfecho, aoRevelar }). */
 var fases = (function () {
   'use strict';
-  var NORMAL = { carga: 1200, curta: 500, feito: 1400, feitoCurto: 1000, erro: 1800, assenta: 600, nega: 360, saida: 150 };
-  // motivo: com movimento reduzido não há giro nem pulso: as fases trocam na hora pelos estados finais, então o tempo de ler fica e o resto encolhe
-  var REDUZIDO = { carga: 400, curta: 150, feito: 900, feitoCurto: 900, erro: 1800, assenta: 0, nega: 0, saida: 0 };
+  var NORMAL = { carga: 1000, curta: 1000, feito: 1000, feitoCurto: 1000, erro: 1800, assenta: 600, nega: 360, saida: 150 };
   // motivo: durações de CSS da troca de fase; o CSS não guarda ms crus, lê estas variáveis do botão
-  var CSS_MS = { rolo: 320, selo: 220, aro: 320, visto: 360, atraso: 220, folego: 1600, orbita: 3200, giro: 1400, tinta: 480, 'halo-ciclo': 1200 };
+  var CSS_MS = { preencher: 160, rolo: 320, selo: 220, aro: 320, visto: 360, atraso: 220, folego: 1600, orbita: 3200, giro: 1400, tinta: 480, 'halo-ciclo': 1200 };
   var COM_ROTULO = ['espera', 'carga', 'feito', 'erro'];
   var SELO = '<span class="fase-orbita"><span class="fase-giro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
     '<circle class="aro-trilha" cx="12" cy="12" r="9" pathLength="100" stroke-linecap="butt"/>' +
@@ -14,9 +12,8 @@ var fases = (function () {
     '<svg class="fase-marca" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
     '<path class="marca-visto" d="m9 12 2 2 4-4" pathLength="100"/><path class="marca-falha" d="m9 9 6 6m0-6-6 6" pathLength="100"/></svg>';
 
-  // motivo: lê a preferência a cada chamada; o operador pode ligá-la com a tela aberta
   function ritmo() {
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? REDUZIDO : NORMAL;
+    return NORMAL;
   }
 
   function pausa(ms) {
@@ -85,7 +82,7 @@ var fases = (function () {
   function criar(botao) {
     var p = { fase: 'parado', curta: false, desfecho: null };
     // invariante: cada rodada tem um número; relógio e continuação de rodada velha não mexem na fase
-    var geracao = 0, naCarga = false;
+    var geracao = 0;
 
     function marcar(nome, valor) {
       if (valor) botao.setAttribute(nome, valor === true ? 'true' : valor);
@@ -99,19 +96,22 @@ var fases = (function () {
       p = { fase: fase, curta: curta, desfecho: desfecho };
       gravar(botao, curta);
       medir(botao);
+      marcar('data-completa', false);
       marcar('data-fase', fase !== 'parado' && fase);
       marcar('data-ritmo', curta && 'curta');
       marcar('data-desfecho', desfecho);
       marcar('aria-busy', fase === 'carga');
       var lista = botao.querySelector('.fase-rotulos');
-      if (lista) lista.setAttribute('data-vivo', COM_ROTULO.indexOf(fase) >= 0 && lista.querySelector('[data-rotulo="' + fase + '"]') ? fase : 'parado');
+      if (lista) {
+        var vivo = lista.querySelector('[data-rotulo="' + fase + '"]') ? fase : 'parado';
+        lista.setAttribute('data-vivo', vivo);
+        for (var item of lista.children) item.setAttribute('aria-hidden', String(item.dataset.rotulo !== vivo));
+      }
     }
 
-    // motivo: passo de 0 ms é pulado (movimento reduzido), senão a fase piscaria por 1 quadro; o fim sempre volta a `parado`
     async function andar(gen, curta, passos) {
       for (var i = 0; i < passos.length; i++) {
         if (gen !== geracao) return;
-        if (passos[i][1] === 0) continue;
         aplicar(passos[i][0], curta, passos[i][2]);
         await pausa(passos[i][1]);
       }
@@ -125,41 +125,46 @@ var fases = (function () {
 
     async function rodar(trabalho, o) {
       o = o || {};
-      if (naCarga && !o.livre) return undefined;
+      if (p.fase === 'carga' || p.fase === 'feito') return undefined;
       var gen = ++geracao, curta = o.curta === true;
-      naCarga = true;
       aplicar('carga', curta);
       var feitoOTrabalho;
       try { feitoOTrabalho = Promise.resolve(trabalho()); } catch (e) { feitoOTrabalho = Promise.reject(e); }
       var r = ritmo();
       var res = (await Promise.allSettled([feitoOTrabalho, pausa(curta ? r.curta : r.carga)]))[0];
-      var atual = gen === geracao;
-      if (atual) naCarga = false;
+      if (gen !== geracao) return;
       if (res.status === 'rejected') {
-        if (atual) andar(gen, curta, erroPassos());
-        return undefined;
+        andar(gen, curta, erroPassos());
+        return;
       }
-      // invariante: `aoRevelar` e a fase nova saem no mesmo bloco síncrono; roda também com rodada mais nova
       var desfecho;
       try {
         desfecho = (o.desfecho && o.desfecho(res.value)) || 'feito';
+        if (desfecho === 'feito') {
+          marcar('data-completa', true);
+          var trilho = botao.querySelector('.fase-trilho');
+          if (trilho) {
+            await Promise.allSettled(trilho.getAnimations().map(function (a) { return a.finished; }));
+            // motivo: o fim da transição pode anteceder a pintura do último quadro
+            await new Promise(function (ok) { requestAnimationFrame(function () { requestAnimationFrame(ok); }); });
+          }
+          if (gen !== geracao) return;
+        }
         if (o.aoRevelar) o.aoRevelar(res.value);
       } catch (e) {
         desfecho = 'erro';
       }
-      if (atual) {
-        var d = ritmo();
-        if (desfecho === 'espera') aplicar('espera');
-        else if (desfecho === 'erro') andar(gen, curta, erroPassos());
-        else andar(gen, curta, [['feito', curta ? d.feitoCurto : d.feito], ['assenta', d.assenta, 'feito']]);
-      }
+      if (gen !== geracao) return;
+      if (desfecho === 'espera') aplicar('espera');
+      else if (desfecho === 'feito') andar(gen, curta, [['feito', curta ? r.feitoCurto : r.feito], ['assenta', r.assenta, 'feito']]);
+      else andar(gen, curta, erroPassos());
       return res.value;
     }
 
     return {
       fase: function () { return p.fase; },
       esperar: function () {
-        if (p.fase === 'carga') return;
+        if (p.fase === 'carga' || p.fase === 'feito') return;
         geracao++;
         aplicar('espera');
       },
@@ -174,18 +179,15 @@ var fases = (function () {
       },
       falhar: function () {
         var gen = ++geracao;
-        naCarga = false;
         andar(gen, false, erroPassos());
       },
       rodar: rodar,
     };
   }
 
-  // motivo: a saída é por opacidade (`[data-saindo]` em fases.css); com movimento reduzido fecha na hora
   async function fecharComSaida(d) {
     if (!d || d.hasAttribute('data-saindo')) return;
     var ms = ritmo().saida;
-    if (ms === 0) { d.close(); return; }
     d.style.setProperty('--fase-fecha', ms + 'ms');
     d.setAttribute('data-saindo', '');
     await pausa(ms);

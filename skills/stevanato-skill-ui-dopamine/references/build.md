@@ -6,7 +6,7 @@
 - Vete metadado falso, métrica inventada, pontuação final decorativa em título, travessão (`U+2014`) e meia-risca (`U+2013`) em título ou corpo.
 - Bana Unleash, Unlock, Supercharge, Elevate, Seamless, Seamlessly, Leverage, Dive In, Tapestry, Next-generation e Next-level em placeholder, título e descrição de feature.
 - Responda no mesmo quadro (`< 16ms`). Antecipe só o que puder reverter. Em erro, restaure a escolha. Reserve a carga fantasma no destino desde o 1º paint sem dado. Nunca abra spinner de tela inteira, toast, modal, popover ou tooltip por conta do sistema.
-- Anime `transform` e `opacity`, nunca o layout. Aceite transição em cor, fundo, borda e sombra. Use mola e compressão tátil `scale(0.97)` apenas em `:active`. Respeite `prefers-reduced-motion` e o ajuste do produto.
+- Anime transformações e opacidade. Aceite transições de cor, fundo, borda e sombra. Preserve o layout, exceto ao recolher a lateral conforme `references/produto.md`.
 - Nada em 1 quadro: entre e saia por `opacity` em tempo de token, nunca por montagem, `display` ou corte. Navegação e filtro trocam a visão no mesmo frame.
 - Reprove botão que muda X, Y ou Z na mesma rolagem, perde cor ou ícone da família ou falha nas fases. Preserve atalhos por coordenada fixa. No EVALUATE isso não muda a nota.
 - Diferencie prévia, navegação e operação. Nunca atrase a rota. Só a operação usa `carga -> feito -> assenta` no botão, com `espera` antes se abrir superfície. Dentro dele admita `clip-path`, traço do aro e contorno do pulso.
@@ -27,7 +27,7 @@
 | `nav` e `anchors` | Destinos no celular e desktop, retorno e regiões fixas ou vãos que ancoram controles |
 | `signature` | Artefato S1 que orienta a ação ou identifica a marca. Defina ponto de vista e referência fora do nicho |
 | `ghost` e `peak` | Regiões sem dados e momento em que o avanço se confirma |
-| `families` e `phases` | Cor, ícone e resposta de cada ação local ou operação, ritmo curto ou longo e destino do efeito |
+| `families` e `phases` | Cor, ícone e resposta de cada ação local ou operação, duração, preenchimento e destino do efeito |
 | `original` | O que precisa continuar fiel à fonte durante a tarefa |
 
 - Pronto quando cada campo aplicável orienta uma decisão e o usuário consegue chegar ao objetivo e voltar.
@@ -58,7 +58,7 @@
 - Desenhe a versão estreita, depois a larga. Preserve a semântica da ação. Para percursos, implemente a matriz de gestos de `references/trilha.md`.
 - Derive componente do domínio e da tarefa, nunca de template. Nomeie por substantivo de domínio ou tarefa (`InvoiceRow`, `UsageMeter`, `InviteMemberForm`), nunca por forma (`FeatureCard`, `StatCard`, `InfoBox`).
 - Leia antes os tokens e componentes do repo (`globals.css`, `tailwind.config.*`, `components/ui/`) e estenda-os; nunca crie conjunto paralelo. Token novo ou alterado: `references/tokens.md`.
-- Aplique `references/dopamina.md` aos controles de toda a área alterada. Defina foco, toque, hover, pressão e movimento reduzido no mesmo lugar.
+- Implemente os gestos de `references/dopamina.md` na raiz compartilhada. Inclua foco, toque, pressão e retorno.
 - Em tela nova, decida o artefato de assinatura antes das seções (seção Assinatura de `references/visual.md`).
 - Pronto quando cada ação chega ao destino, o conteúdo preserva `original` e todo token e componente estende o padrão do projeto.
 
@@ -72,7 +72,7 @@
 - Prove as fases das operações no mesmo ciclo (`references/fases.md` §6). Em prévia, confira o estado visível sem navegar. Sem navegador, declare "âncora não verificada" e "fases não verificadas" onde couber.
 - Varra C/T/W/K em `references/tells-c-t-w-k.md` e L/M/X em `references/tells-l-m-x.md`. Curto: filtre todos os eixos afetados, incluindo M e X para estado de ação (`rg '^\| (M|X)[0-9]+ '`). Amplie ao primeiro efeito colateral.
 - Completo: confira os 98 tells. Com EVALUATE, faça uma só varredura com prova para os dois modos. Sempre rode os 8 testes de `references/premium.md` (`rg "^Teste de alma:"`). Em falha, leia o eixo de Adding Soul. Zero tell com S1-S7 fracos ainda é slop.
-- Confira PRE-FLIGHT, fixtures, aprovação antes de backend, foco visível de volta ao alvo, temas, 1 próximo passo por viewport, halo só se útil, fim de fluxo com resultado e próxima ação, contrato e 6 regras absolutas.
+- Confira PRE-FLIGHT, fixtures, aprovação antes de backend, foco, temas e próxima ação. Reprove a entrega sem as provas aplicáveis das regras inegociáveis de `SKILL.md`.
 - Corrija cada falha e repita só a prova afetada. Após 2 tentativas sem avanço, pare e informe as linhas e provas pendentes. Nunca aprove estado não exercitado.
 - Após os testes, siga a política de publicação do `AGENTS.md` do projeto até a verificação em produção. Não reconfirme uma publicação já autorizada.
 - Feche com `SELF-CHECK: pass` + a linha de resumo do gate + o estado da prova de âncora e da prova de fases, ou com as linhas que falharam.

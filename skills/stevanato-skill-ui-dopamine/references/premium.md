@@ -34,7 +34,7 @@ Gradient | slop: wash liso com banding (C14) | premium: grain/noise com dither e
 App window | slop: mock genérico vazio com traffic lights (K7) | premium: UI de produto detalhada, totalmente populada, com cara real, flutuando com profundidade, cortada na borda; só quando existe UI de produto de fato
 Footer wordmark | slop: texto colado grande: descentralizado, cortado, sem tratamento (L20) | premium: ancorado rente ao fundo, acima da textura, caixa e espaçamento deliberados, bleed intencional
 Motion | slop: entrance reveals que bloqueiam conteúdo (M1); boops e underline fills (M2/M3) | premium: motion autoral de scroll sobre elementos já visíveis, micro-interações autorais ajustadas a 1 elemento,
-atrás de prefers-reduced-motion (só o que passa no teste de corte de `references/dopamina.md`; scroll move só indicador de progresso real, nunca parallax)
+conforme o teste de corte de `references/dopamina.md` (scroll move só indicador de progresso real, nunca parallax)
 Inset island | slop: o painel de CTA final padrão toda vez (L8) | premium: seção flutuante com margem em todos os lados, em superfície própria + grain, usada 1 vez onde o destacamento significa algo
 Noise | slop: folha de grain sobre texto e controles (K26, grain over content) | premium: grain no substrato com opacidade muito baixa: sentido, não visto; 1 palavra display mascarada pode carregar grain como movimento escolhido
 ## Notas de campo que vencem tudo

@@ -35,7 +35,7 @@ Roteie por tipo de `target` | termine toda rota com o inventário de evidência.
 3. Role do topo ao fim | tire 2ª captura full-page | compare as 2 mentalmente para achar conteúdo preso a reveal, seams (C11, X13) e fold ownership (L16).
 4. Passe o mouse no CTA e nos demais controles (M2 a M4). Confira foco, teclado e ações reversíveis (M8 e X14). Nunca confirme operação real para testar uma interface.
    - Em apps, confira o percurso de `references/produto.md`. Com prévia, use entrada de toque de verdade ou emulada e verifique a matriz de `references/trilha.md`.
-   - Confira contraste em cada tema disponível, movimento reduzido e retorno do foco. Em simulados, compare a questão ao original como em `references/interacao.md`.
+   - Confira contraste, retorno do foco e os gestos de `references/dopamina.md` nos dois ajustes de movimento do aparelho. Em simulados, confira o original conforme `references/interacao.md`.
 5. Tire zoom crops em 2x de: tudo perto de borda cortada (X2) | números e ícones em círculo ou tile (X1) | colunas de pricing lado a lado (X3) | rótulos de botão (X5).
 6. Puxe as fontes renderizadas para os greps de código: nomes de fonte do painel de rede ou de `<link>`/`@font-face` | valores hex computados das stylesheets.
 - Sem automação de navegador: busque HTML/CSS (`curl`) e rode o canal de código nele | peça ao usuário prints full-page de desktop + mobile.
@@ -53,8 +53,8 @@ Roteie por tipo de `target` | termine toda rota com o inventário de evidência.
 2. Varra os eixos 1-6 grupo a grupo | cite-or-cut: registre tell só com evidência concreta (valor hex, nome de fonte, `file:line` ou região do screenshot).
    - Cheque a nota de premium pair de cada candidato | nunca registre a versão bem-feita de um padrão como tell.
    - Pronto quando todo grupo do catálogo foi varrido e todo tell registrado tem citação.
-3. Rode a checagem das 6 regras absolutas (listadas no `SKILL.md`) | marque cada regra pass, fail ou unverifiable, com evidência | reporte como `references/pontuacao.md` descreve.
-   - Pronto quando as 6 regras têm status e evidência.
+3. Rode a checagem das regras inegociáveis (listadas no `SKILL.md`) | marque cada regra pass, fail ou unverifiable, com evidência | reporte como `references/pontuacao.md` descreve.
+   - Pronto quando todas as regras têm status e evidência.
 4. Pontue os eixos 7-8 com `references/premium.md`: 7 elementos de signature (S1-S7) e 4 checagens de cohesion (H1-H4) em 0, 50 ou 100.
    - Escreva justificativa de 1 linha em cada | pronto quando os 11 itens têm score e justificativa.
 5. Calcule `python3 S/scripts/score.py axis CRIT MAJOR MINOR` por eixo contado por tells.
@@ -71,7 +71,7 @@ Roteie por tipo de `target` | termine toda rota com o inventário de evidência.
 - Peça o brief quando o design claramente seguiu um | anote cada tell excluído no relatório com tag de justificativa: `BRIEF:`, `motivo: DESIGN DECISION:`, `motivo: CONTEXT:` ou `motivo: PREMIUM PAIR:` | tell sem tag conta (ver `references/exclusoes.md`).
 - Contexto inverte tell: mono em dado real está correto | janela de produto populada e verossímil é signature, não o tell de fake-window | micro-grid denso com textura é premium; graph paper de página inteira é slop | cheque sempre o premium pair antes de registrar.
 - Não premie o clean miss: zero tells com signature fraca é a falha mais comum de designs que *tentaram* evitar slop | aplique o signature gate sem clemência.
-- Severity discipline: reserve Critical para *broken* (as 6 regras absolutas) | classifique blue-purple gradient como major (é barulhento, mas não quebrado).
+- Severity discipline: reserve Critical para *broken* (as regras inegociáveis) | classifique blue-purple gradient como major (é barulhento, mas não quebrado).
 - One-axis bleed: alguns tells poderiam cair em 2 eixos (cut-off glow é cor e execução) | o catálogo atribui cada tell a exatamente 1 eixo | conte o tell só lá.
 - Portfolio tells: L19 (reciclar o próprio estilo de casa) exige trabalho anterior do mesmo autor para verificar | marque L19 Unverifiable sem esse trabalho | nunca chute.
 - Falha de coleta: tente 1 vez a alternativa do canal. Sem prova, registre Unverifiable. Após 2 revisões sem avanço, relate pendências e não aprove o relatório.

@@ -63,7 +63,7 @@ Catálogo: 98 tells | este arquivo cobre os eixos 1 a 3 (C 15, T 10, W 3, K 27 =
 | K16 | Fake code-snippet window | major | Painel escuro arredondado, traffic lights, aba `quickstart.ts`, chamada de SDK de brinquedo, paleta keyword roxa/string verde em JetBrains Mono. |
 | K17 | Floating tag pinned to an image | minor | Chip de info pequeno ("28°C & clear") colado no canto superior esquerdo de imagem ou caixa gradiente. |
 | K18 | Inner-glow box / pulsing live dot | minor | Chip com borda iluminado por dentro; ponto de status com anel de glow que expande. Status vivo real (sessão ao vivo, sincronização em curso) pode ter pulso sutil de opacidade (`references/dopamina.md`). |
-| K19 | Dot under the active nav item | minor | Ponto solitário como estado ativo; premium pair: mudança de peso/cor no tipo, ou indicador de aba deslizante genuíno (na troca de tab ele muda de lugar no mesmo frame, sem animação: `references/dopamina.md`). |
+| K19 | Dot under the active nav item | minor | Ponto solitário como estado ativo. Mude peso, forma e cor no mesmo quadro e anime a troca conforme `references/dopamina.md` §5. |
 | K20 | Eyebrow tick | minor | Hairline de ~30px (em geral com fade gradiente) ao lado do label kicker para parecer "designed". |
 | K21 | Unrounded hairline rules as decoration | minor | Linhas de ponta quadrada fingindo estrutura: divisores ao lado de parágrafos, trilhos ao longo de listas. |
 | K22 | Metadata as tinted pill chips, everywhere | minor | Toda categoria/status/tag embrulhada em pill colorida: kit de componente de dashboard, não marca. |

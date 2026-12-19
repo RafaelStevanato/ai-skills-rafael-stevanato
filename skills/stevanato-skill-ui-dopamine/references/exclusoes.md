@@ -74,7 +74,7 @@ Exclusion checks:
 - [ ] Exclusion count reasonable: reconfira cada exclusão acima de 5 | exclusão em massa indica brief ignorado, não tell inaplicável.
 Post-sweep:
 - [ ] All unverifiable checks marked: nunca passe nem pule check em silêncio.
-- [ ] All 6 absolute rules reported: reporte pass/fail/unverifiable com evidência.
+- [ ] Para cada regra inegociável do `SKILL.md`, reporte pass/fail/unverifiable com evidência.
 - [ ] All 11 signature/cohesion items scored: pontue cada um 0/50/100 com justificativa de 1 linha.
 - [ ] Section Ledger complete: dê a toda seção principal um veredito (CLEAN/SUSPICIOUS/INFLATED/CRITICAL), contagem de tells e ação.
 - [ ] Gates applied correctly: signature gate (se Axis 7 < 40, limite o overall a 59) | absolute-rule gate (se houver qualquer crit, limite o overall a 69) | compounding cap (se houver ≥3 tells major de layout, limite o Axis 4 a 40).

@@ -7,9 +7,9 @@ Separe ações que executam trabalho, controles de navegação e marcos de progr
 ## 1. Família de ação (ação diferente = cor e ícone diferentes)
 | Família | Ações (exemplos) | Gesto do ícone no hover |
 |---|---|---|
-| gravar | salvar, anexar, criar, confirmar, enviar, editar | cresce a `scale(1.1)` |
+| gravar | salvar, anexar, criar, confirmar, enviar, editar | abra o sinal de mais ao criar ou incline o avião ao enviar |
 | arquivo | baixar, exportar, imprimir | desce 2 px |
-| ler | ver, copiar, abrir | cresce a `scale(1.1)` |
+| ler | ver, copiar, abrir | desloque a folha da frente ao copiar ou abra a pasta ao consultar |
 | andar | avançar, voltar, fechar, cancelar, desfazer | desliza 2 px no sentido do movimento |
 | excluir | apagar, tirar, remover | gira -12 graus |
 - Use um token por família de operação. Meça contraste de texto e ícone >= 4.5:1 nos três fundos (família, feito e erro).

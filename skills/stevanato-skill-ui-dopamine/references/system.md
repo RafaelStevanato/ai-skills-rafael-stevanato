@@ -45,7 +45,7 @@
 
 ## Regras de execução
 
-- Aplique a seção Contrato de `references/build.md`, as 6 regras absolutas do `SKILL.md` e os pares premium (`references/premium.md`) a toda entrega de papel.
+- Aplique a seção Contrato de `references/build.md`, as regras inegociáveis do `SKILL.md` e os pares premium (`references/premium.md`) a toda entrega de papel.
 - Mantenha os moldes dos papéis sem alteração; nos papéis 01, 05 e 09 acrescente a saída dos tokens como frontmatter `DESIGN.md` (`references/design-md-tokens.md`) e passe por VALIDATE.
 - Entregue a versão do par premium quando o molde do papel pedir elemento sinalizado.
 - Registre a troca na entrega. Trocas por par premium (elemento -> IDs): testimonial card (K10, W3) | icon bullets (K1, K4) | Liquid Glass (K25) | gradient logo tile (K12) | default hero stack (L1) | three-tier pricing (L3).

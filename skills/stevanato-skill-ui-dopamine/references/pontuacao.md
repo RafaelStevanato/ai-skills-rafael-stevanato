@@ -76,7 +76,7 @@ F | 0-19 | Slop Index 81-100 | Pure slop
 
 ## Absolute rules check
 
-Cheque as 6 regras absolutas do `SKILL.md`.
+Cheque as regras inegociáveis do `SKILL.md`.
 Reporte cada uma como pass, fail ou unverifiable, com evidência, em tabela própria.
 Trate todo fail como tell critical: conte no eixo dele e acione o absolute-rule gate.
 Mapa lei -> tell: 1 = M1 | 2 = X2 e X11 | 3 = X3 | 4 = X1 | 5 = X5 | 6 = M8
