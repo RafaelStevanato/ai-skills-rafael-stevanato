@@ -30,7 +30,7 @@ Vale além do Contrato de `references/build.md` e das regras inegociáveis do `S
 - Nunca escureça borda para consertar hierarquia fraca: conserte espaço e peso.
 - Depois de apagar um card, aplique a regra de proximidade e devolva um título se o grupo perdeu o nome; senão o conteúdo fica solto.
 
-## Cor (1 significado por cor; botão de ação veste a cor da família)
+## Cor por ação e estado
 - Aplique a hierarquia de `references/botoes.md`. Em listas, destaque a linha em foco pelo fundo, sem apagar as demais ações.
 - Use um acento principal por tema. Preserve o significado de seleção, atenção, conclusão e erro ao trocar a paleta.
 - Mantenha o contraste de texto no botão e a leitura da borda contra a superfície vizinha. Estado selecionado ganha forma visível além da cor.
@@ -39,7 +39,7 @@ Vale além do Contrato de `references/build.md` e das regras inegociáveis do `S
 - Status suave: texto tingido sobre fundo com 10 a 15% de tinta. Preenchimento sólido só em botão de ação.
 - Confira a tela em escala de cinza primeiro: a hierarquia tem de se ler sem cor; a cor entra depois, e 2 famílias também se distinguem pelo ícone.
 - Bana `indigo-*`, `violet-*` e `purple-*` do Tailwind como acento, salvo se o matiz da marca for um deles (`BRIEF:`).
-- Reserve `#000` ao fundo OLED em `references/tokens.md`. Evite `#fff`, `oklch(0 0 0)` e `oklch(1 0 0)` no restante da interface.
+- Reserve `#000` ao fundo OLED e `#fff` à visualização de documento. Evite os extremos no restante da interface.
 - Gradiente (C1, C2, C13, C14): as classes banidas são `bg-gradient-to-*` (v3), `bg-linear-to-*` (v4) e `bg-clip-text text-transparent`; use cor sólida de marca ou monocromia estrita; mesh ou gradiente com grão só em família de matiz fora de roxo/azul e com `motivo:`;
   nunca gradiente em faixas (C14).
 

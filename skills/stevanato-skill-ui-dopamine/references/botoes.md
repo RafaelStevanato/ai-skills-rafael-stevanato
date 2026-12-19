@@ -4,19 +4,29 @@ Separe ações que executam trabalho, controles de navegação e marcos de progr
 - Ação secundária com superfície mais calma e contorno legível. Ícone sem texto exige nome acessível. Link de rota mantém semântica de link.
 - Em marcos, o símbolo e a cor mostram estado, conforme `references/trilha.md`. Não trate etapa futura consultável como ação indisponível.
 
-## 1. Família de ação (ação diferente = cor e ícone diferentes)
-| Família | Ações (exemplos) | Gesto do ícone no hover |
+## 1. Cor por contexto
+- Declare a ação no componente compartilhado. Use uma propriedade tipada ou `data-acao` no HTML. Nunca deduza a cor pelo texto, posição ou prioridade.
+- Aplique a tabela antes de escolher a família genérica. Use os tons de referência do Financeiro como ponto de partida.
+| Ação | Efeito real | Fundo | Gesto do ícone |
+|---|---|---|---|
+| `entrar` | iniciar sessão | verde `#07624f` | atravesse a porta para dentro |
+| `sair` | encerrar sessão | vermelho `#ff7979` | atravesse a porta para fora |
+| `excluir` | apagar ou remover item | vermelho `#ff5c5f` | incline a lixeira |
+| `download` | baixar ou exportar para o aparelho | azul `#69baff` | desça a seta até a bandeja |
+| `visualizar` | abrir ou pré-visualizar documento | branco `#fff` | abra a página |
+| `upload` | enviar ou anexar arquivo ao sistema | amarelo `#ffda52` | eleve a seta da bandeja |
+- Preserve a cor em repouso, hover, foco, pressão, preenchimento e confirmação. Varie a luminosidade e o relevo. Mostre sucesso com visto e resultado, sem trocar a cor por verde.
+- Sinalize qualquer erro em vermelho com X e motivo. Restaure a cor da ação ao voltar. Distinga saída, exclusão e falha pelo símbolo e pelo nome.
+- Diferencie fechar uma janela de sair da conta. Separe visualizar de baixar mesmo quando ambos abrem o mesmo arquivo.
+- Mantenha a prévia local imediata. A cor do botão não cria uma espera.
+- Em fundo claro, delimite branco e amarelo com contorno escuro. Exija contraste de 4,5:1 para texto e ícone e 3:1 para limites e foco.
+- Para as demais famílias, defina um token e um gesto próprios por função. Reutilize-os em telas, menus, diálogos e botões só de ícone.
+| Família | Ações | Gesto do ícone |
 |---|---|---|
-| gravar | salvar, anexar, criar, confirmar, enviar, editar | abra o sinal de mais ao criar ou incline o avião ao enviar |
-| arquivo | baixar, exportar, imprimir | desce 2 px |
-| ler | ver, copiar, abrir | desloque a folha da frente ao copiar ou abra a pasta ao consultar |
-| andar | avançar, voltar, fechar, cancelar, desfazer | desliza 2 px no sentido do movimento |
-| excluir | apagar, tirar, remover | gira -12 graus |
-- Use um token por família de operação. Meça contraste de texto e ícone >= 4.5:1 nos três fundos (família, feito e erro).
-- 2 famílias nunca dividem cor. Família nova só para função nova, com cor e gesto que nenhuma outra usa (ex.: processo de IA).
-- A cor de feito é estado: nenhum botão em repouso a veste. O vermelho é só da família excluir e do estado de erro.
-- Mova apenas o ícone em repouso. Ao iniciar trabalho, ceda esse espaço ao aro das fases.
-- Compare os tokens de `families` do PRE-FLIGHT aos fundos renderizados. A sonda não verifica a paleta.
+| gravar | salvar, criar, confirmar, editar | abra o sinal de mais ao criar |
+| ler | consultar, copiar, abrir menu | desloque a folha da frente ao copiar |
+| andar | avançar, voltar, fechar, cancelar, desfazer | deslize no sentido do movimento |
+- Compare os fundos renderizados com `families` em cada tema e fase aplicável. Registre a ação, a cor e o contraste. Reprove divergências mesmo se a sonda passar.
 
 ## 2. Nenhum botão apagado
 - Bana em botão de ação: cinza | `ghost` | `link` | `opacity` abaixo de 1 | `disabled` nativo | ação que só aparece no hover.

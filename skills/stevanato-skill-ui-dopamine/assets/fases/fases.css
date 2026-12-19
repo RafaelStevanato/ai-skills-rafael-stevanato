@@ -1,21 +1,33 @@
 /* Fases do botão: espera, carga, feito, erro, assenta, nega. Regra: references/fases.md.
-Uso: <button class="fase"><svg>...</svg>Rótulo</button>, depois fases.montar(botao, { rotulos }) e fases.criar(botao) (fases.js).
-O botão traz o próprio fundo, a cor do texto e o tamanho. Se ele declara `transition`, inclua `--halo-forca var(--fase-rolo) linear`.
+Uso: <button class="fase" data-acao="download"><svg>...</svg>Rótulo</button>, depois fases.montar(botao, { rotulos }) e fases.criar(botao) (fases.js).
+Use --cor e --tinta no botão. Defina o tamanho no projeto. Se ele declara `transition`, inclua `--halo-forca var(--fase-rolo) linear`.
 Só o bloco abaixo guarda valor cru: troque pelos tokens do projeto. Todo outro tempo vem de `--fase-*`, gravado pelo fases.js no botão.
 Peça de dentro se move só por transform, translate, opacity e clip-path: o retângulo do botão não muda em fase alguma.
 Superfície (diálogo ou card): classe `.fase-superficie` + fases.fecharComSaida(). Halo do próximo passo: `data-proximo`, no máximo 1 por tela. */
 
 .fase,
 .fase-superficie {
-  --fase-feito: #2fd38a;
+  --fase-feito: color-mix(in srgb, var(--cor) 88%, var(--tinta));
   --fase-erro: #ff5c5f;
-  --fase-luz: rgba(255, 255, 255, 0.38);
+  --fase-luz: color-mix(in srgb, var(--tinta) 28%, transparent);
   --fase-halo: #4d8eff;
   --fase-foco: #f2f4f8;
   --fase-ease-saida: cubic-bezier(0.22, 1, 0.36, 1);
   --fase-ease-vai: cubic-bezier(0.77, 0, 0.175, 1);
   --fase-troca-rapida: 150ms;
   --fase-troca: 250ms;
+}
+.fase[data-acao="entrar"] { --cor: #87e9bc; }
+.fase[data-acao="sair"] { --cor: #ff7979; }
+.fase[data-acao="excluir"] { --cor: #ff5c5f; }
+.fase[data-acao="download"] { --cor: #69baff; }
+.fase[data-acao="visualizar"] { --cor: #fff; } /* BRIEF: visualizar documento em branco */
+.fase[data-acao="upload"] { --cor: #ffda52; }
+.fase[data-acao] {
+  --tinta: #151f29;
+  background-color: var(--cor);
+  color: var(--tinta);
+  border: 1px solid var(--tinta);
 }
 .fase { position: relative; overflow: hidden; transition: --halo-forca var(--fase-rolo) linear; }
 

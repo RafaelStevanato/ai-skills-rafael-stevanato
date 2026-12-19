@@ -8,7 +8,7 @@
 - Responda no mesmo quadro (`< 16ms`). Antecipe só o que puder reverter. Em erro, restaure a escolha. Reserve a carga fantasma no destino desde o 1º paint sem dado. Nunca abra spinner de tela inteira, toast, modal, popover ou tooltip por conta do sistema.
 - Anime transformações e opacidade. Aceite transições de cor, fundo, borda e sombra. Preserve o layout, exceto ao recolher a lateral conforme `references/produto.md`.
 - Nada em 1 quadro: entre e saia por `opacity` em tempo de token, nunca por montagem, `display` ou corte. Navegação e filtro trocam a visão no mesmo frame.
-- Reprove botão que muda X, Y ou Z na mesma rolagem, perde cor ou ícone da família ou falha nas fases. Preserve atalhos por coordenada fixa. No EVALUATE isso não muda a nota.
+- Reprove botão que muda de posição ou tamanho, perde o ícone ou viola as fases. Trate cor incompatível com a ação como falha crítica também em EVALUATE, conforme `references/botoes.md` §1.
 - Diferencie prévia, navegação e operação. Nunca atrase a rota. Só a operação usa `carga -> feito -> assenta` no botão, com `espera` antes se abrir superfície. Dentro dele admita `clip-path`, traço do aro e contorno do pulso.
 
 ## 1. PRE-FLIGHT

@@ -24,7 +24,7 @@ Use fases para operações com trabalho, confirmação ou resultado. Consulte `r
 - Preencha toda a altura do botão, sem listras ou barra separada. Preserve contraste e legibilidade em cada fase.
 - Avance até 90% em 1 s com `cubic-bezier(.28,.16,.62,.68)`. Aguarde o sucesso ali. Complete os 10% finais em 160 ms ainda em `carga`.
 - Marque `data-completa` na reta final do molde ou ao atingir 100% em implementações próprias. Pinte ao menos um quadro com a barra cheia antes de mostrar a confirmação. Não anuncie a animação como percentual medido.
-- Tinta: a cor de feito (ou de erro) é um disco que abre do centro do ícone por `clip-path: circle()`, por cima do fundo. Nunca transicione `background-color` entre matizes.
+- Abra a tinta a partir do ícone por `clip-path: circle()`. Preserve a cor da ação na barra e no visto. Use vermelho no erro de qualquer ação, inclusive nas que já usam vermelho. Siga `references/botoes.md` §1.
 - Rótulos: os rótulos de todas as fases ficam empilhados na mesma célula de grid (o mais largo define o vão) e trocam por rolo de 320 ms.
 - Pulso: `outline` que abre e apaga no `assenta`. Em vão apertado ou contêiner que rola, sem anel (`data-pulso="dentro"` no molde): ficam o disco que recolhe e o ícone que assenta.
 - Troque peças entre 150 e 480 ms.

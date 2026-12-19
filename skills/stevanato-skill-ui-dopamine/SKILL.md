@@ -36,3 +36,4 @@ license: Apache-2.0 (LICENSE-APACHE) e fonte disponível RCD com veto a apostas 
 7. Aplique hover e troca de abas fluidos, elásticos e lúdicos. Use só movimento normal em todo projeto. Prove `references/dopamina.md` (hover e §5), inclusive em ajustes curtos.
 8. Transforme cada botão de conclusão em barra contextual lisa por no mínimo 1 s. Complete a barra antes de confirmar o sucesso por 1 s. Siga `references/fases.md`.
 9. Quando houver lateral, permita recolher até os ícones e expandir com fluidez. Persista a escolha e prove a restauração conforme `references/produto.md` §§2 e 4.
+10. Exija verde para entrar, vermelho para sair, excluir e indicar erro, azul para download, branco para visualizar documento e amarelo para upload. Aplique `references/botoes.md` §1 em todos os temas.
