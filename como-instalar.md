@@ -2,7 +2,7 @@
 
 Guia para agente de IA (Claude Code, Codex ou Gemini no Google Antigravity). Siga os passos na ordem e pare no critério de cada um.
 - `REPO` = pasta deste arquivo. Use `python3` no Linux e no macOS ou `python` no Windows.
-- `skills/` contém 6 skills `stevanato-skill-*` (5 automáticas e 1 de uso explícito). `kernel/` contém `CLAUDE.md` para o Claude Code e `AGENTS.md` para o Codex e o Antigravity. Use `scripts/instalar.py` para instalar o pacote. Consulte `docs/` para o plano e as notas de avaliação.
+- `skills/` contém as skills `stevanato-skill-*` (automáticas, exceto Improve). `kernel/` contém `CLAUDE.md` para o Claude Code e `AGENTS.md` para o Codex e o Antigravity. Use `scripts/instalar.py` para instalar o pacote. Consulte `docs/` para o plano e as notas de avaliação.
 - Para executar o gate de `stevanato-skill-improve`, tenha Git, Python 3.9+ e Bash (Git Bash no Windows). Use Python 3.11+ para `tomllib`.
 
 ## 1. Identifique a plataforma
@@ -18,7 +18,7 @@ Guia para agente de IA (Claude Code, Codex ou Gemini no Google Antigravity). Sig
 ## 2. Simule
 `python3 "REPO/scripts/instalar.py" --plataforma <p> --kernel --simular`
 - Substitua `<p>` pela plataforma do passo 1 e mantenha as aspas se o caminho tiver espaços.
-- Confira a validação das 6 skills (frontmatter, `name` igual à pasta de origem, `description` sem `<` nem `>`, `SKILL.md` com menos de 100 linhas).
+- Confira a validação de todas as skills (frontmatter, `name` igual à pasta de origem, `description` sem `<` nem `>`, `SKILL.md` com menos de 100 linhas).
 - Leia as ações previstas em `simular:` e os destinos sem mudança em `igual:`. A simulação não grava arquivos.
 - `exit 1` ou linha `erro:` = pare e mostre a linha ao usuário. `exit 2` = comando errado: confira o caminho e a plataforma.
 - Prossiga quando a última linha terminar em `exit 0`. O caminho do backup é uma prévia sem o sufixo da instalação real.
@@ -27,7 +27,7 @@ Guia para agente de IA (Claude Code, Codex ou Gemini no Google Antigravity). Sig
 
 ## 3. Pergunte 1 vez sobre o kernel
 - O kernel troca o arquivo de instrução global do usuário (coluna "Kernel vai para") após mover a versão atual para o backup.
-- Se o usuário já pediu "tudo" ou "com o kernel", não pergunte. Senão, pergunte: "Instalo as 6 skills e troco suas diretrizes globais pelo kernel novo? O arquivo atual fica no backup."
+- Se o usuário já pediu "tudo" ou "com o kernel", não pergunte. Senão, pergunte: "Instalo todas as skills e troco suas diretrizes globais pelo kernel novo? O arquivo atual fica no backup."
 - Resposta não ou sem resposta: instale só as skills (passo 4 sem `--kernel`).
 - Pronto quando: você sabe se vai com `--kernel`.
 
@@ -45,7 +45,7 @@ Guia para agente de IA (Claude Code, Codex ou Gemini no Google Antigravity). Sig
 - Gemini com `--kernel`: o instalador grava `~/.gemini/GEMINI.md` e move `~/.gemini/config/GEMINI.md` para o backup, porque o Antigravity soma os 2 arquivos e as regras entrariam 2 vezes.
 - Mostre ao usuário cada linha `teste FALHOU:`. O instalador mantém as cópias, conclui os demais testes e retorna `exit 1`.
 - Confira `node` 20+ e `ffmpeg` se o teste de vídeo falhar.
-- Pronto quando as 6 skills aparecem como `instalada:` ou `igual:` (com `--kernel`, o kernel aparece como `kernel:` ou `igual:`), sem linhas `erro:`, e a última linha termina em `exit 0`.
+- Pronto quando todas as skills aparecem como `instalada:` ou `igual:` (com `--kernel`, o kernel aparece como `kernel:` ou `igual:`), sem linhas `erro:`, e a última linha termina em `exit 0`.
 
 ## 5. Confira a carga
 - Invoque Improve diretamente. O [Claude Code](https://code.claude.com/docs/en/skills) usa `disable-model-invocation: true`. O [Codex](https://developers.openai.com/codex/skills/) usa `policy.allow_implicit_invocation: false` em `agents/openai.yaml`.
@@ -54,7 +54,7 @@ Guia para agente de IA (Claude Code, Codex ou Gemini no Google Antigravity). Sig
 - No Claude Code, abra uma sessão nova e rode `/skills`. Para testar sem gravar, rode `/improve --scope=docs --dry-run`. Se o instalador apontou conflito com `improve`, rode `/stevanato-skill-improve --scope=docs --dry-run`.
 - No Codex, rode `/skills` ou digite `$`. Reinicie o Codex se faltarem skills. Para testar sem gravar, rode `$stevanato-skill-improve --scope=docs --dry-run`.
 - No Antigravity, rode `/skills reload` e depois `/skills` no CLI ou abra uma conversa nova no app. Envie `Use stevanato-skill-improve --scope=docs --dry-run` como mensagem ao Gemini.
-- Confirme as 6 skills na lista da plataforma. Se não puder abrir uma sessão nova ou listar as skills, peça ao usuário que confira e marque a verificação como pendente.
+- Confirme todas as skills na lista da plataforma. Se não puder abrir uma sessão nova ou listar as skills, peça ao usuário que confira e marque a verificação como pendente.
 
 ## 6. Relate ao usuário
 - 1 linha por skill (`instalada` ou `igual`) | kernel (sim ou não) | pasta de backup | testes que falharam.

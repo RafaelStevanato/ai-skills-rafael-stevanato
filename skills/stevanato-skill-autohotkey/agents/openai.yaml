@@ -1,0 +1,4 @@
+interface:
+  display_name: "Stevanato AutoHotkey"
+  short_description: "Atalhos, janelas e painéis no Windows com AHK"
+  default_prompt: "Use $stevanato-skill-autohotkey para automatizar esta tarefa no Windows e mostrar como iniciar e parar."
