@@ -163,6 +163,13 @@ class Caso(unittest.TestCase):
         self.assertIn("erro: gama-skill:", r.stdout)
         self.assertFalse((self.home / ".claude").exists())
 
+    def test_nome_duplicado_antes_da_copia(self):
+        self.skill("gama-skill", desc="Teste.\nname: gama-skill")
+        r = self.rodar("--plataforma", "codex")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("chave duplicada: name", r.stdout)
+        self.assertFalse(list(self.home.iterdir()))
+
     def test_description_com_sinal_menor(self):
         self.skill("gama-skill", desc="Usa <tag> aqui.")
         r = self.rodar("--plataforma", "claude")

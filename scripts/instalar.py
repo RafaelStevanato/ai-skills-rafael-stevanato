@@ -27,20 +27,20 @@ PLAT = {
 
 
 def frontmatter(linhas):
-    """Devolve as chaves do frontmatter como texto, ou None se não abre ou não fecha com ---."""
-    if not linhas or linhas[0].rstrip() != "---":
-        return None
+    """Lê as chaves de primeiro nível sem aceitar cabeçalho ambíguo."""
     fim = next((i for i, l in enumerate(linhas[1:], 1) if l.rstrip() == "---"), None)
-    if fim is None:
-        return None
+    if fim is None or linhas[0].rstrip() != "---":
+        raise ValueError("frontmatter ausente: SKILL.md deve abrir com --- na linha 1 e fechar com ---")
     dados, juntas, atual = {}, {}, None
     for l in linhas[1:fim]:
         m = re.match(r"([\w-]+):\s*(.*)$", l)
         if m:
             atual, v = m.group(1), m.group(2).strip()
+            if atual in dados:
+                raise ValueError(f"frontmatter: chave duplicada: {atual}")
             juntas[atual] = "\n" if v.startswith("|") else " "
             if atual == "disable-model-invocation":
-                dados[atual] = [v] if atual not in dados else []
+                dados[atual] = [v]
                 continue
             if re.fullmatch(r"[>|][+-]?", v):
                 v = ""
@@ -58,9 +58,10 @@ def validar(pasta):
     except (OSError, UnicodeDecodeError) as e:
         return [f"SKILL.md ilegível ({e})"]
     erros = [f"SKILL.md com {len(linhas)} linhas (limite: menos de 100)"] if len(linhas) >= 100 else []
-    fm = frontmatter(linhas)
-    if fm is None:
-        return erros + ["frontmatter ausente: SKILL.md deve abrir com --- na linha 1 e fechar com ---"]
+    try:
+        fm = frontmatter(linhas)
+    except ValueError as e:
+        return erros + [str(e)]
     if set(fm) - CHAVES:
         erros.append(f"chaves fora da lista permitida: {', '.join(sorted(set(fm) - CHAVES))}")
     nome, desc = fm.get("name", ""), fm.get("description", "")
@@ -123,9 +124,9 @@ def skill_instalada(pasta, nome):
         arquivo = pasta / "SKILL.md"
         if arquivo.is_symlink() or not arquivo.is_file():
             return False
-        dados = frontmatter(arquivo.read_text(encoding="utf-8").splitlines()) or {}
+        dados = frontmatter(arquivo.read_text(encoding="utf-8").splitlines())
         return dados.get("name") == nome
-    except (OSError, UnicodeDecodeError):
+    except (OSError, ValueError):
         return False
 
 
