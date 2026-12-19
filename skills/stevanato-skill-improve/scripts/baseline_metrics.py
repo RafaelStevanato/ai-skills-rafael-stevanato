@@ -19,7 +19,7 @@ except ImportError:
 JS_EXTENSOES = set(".cjs .cts .js .jsx .mjs .mts .ts .tsx".split())
 PY_EXTENSOES = {".py", ".pyi", ".pyw"}
 CODIGO_EXTENSOES = JS_EXTENSOES | PY_EXTENSOES | set(
-    ".astro .bat .c .cc .cmd .cpp .cs .css .go .h .hpp .html .java .kt .kts "
+    ".ahk .astro .bat .c .cc .cmd .cpp .cs .css .go .h .hpp .html .java .kt .kts "
     ".lua .m .mm .php .pl .ps1 .r .rb .rs .sass .scala .scss .sh .sql .svelte .swift .vue .zsh".split()
 )
 JS_IMPORT = re.compile(
