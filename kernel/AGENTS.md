@@ -5,6 +5,7 @@
 
 | Gatilho | `stevanato-skill-*` |
 |---|---|
+| AutoHotkey, arquivos `.ahk`, atalhos e automação do desktop Windows | `stevanato-skill-autohotkey` |
 | Código, refatoração, debug, arquitetura, dependências, testes, `CLAUDE.md`/`AGENTS.md` locais | `stevanato-skill-code` |
 | UI, front-end, UX, animação, microcopy de tela, landing page, preço, checkout, onboarding, conversão, design system, WCAG, slop | `stevanato-skill-ui-dopamine` |
 | Texto, README, doc, commit, PR, comentário, roteiro, copy, legenda, post, nome, conceito, mensagem, conversa delicada | `stevanato-skill-prose-ptbr` |

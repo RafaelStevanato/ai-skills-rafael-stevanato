@@ -18,7 +18,7 @@ Guia para agente de IA (Claude Code, Codex ou Gemini no Google Antigravity). Sig
 ## 2. Simule
 `python3 "REPO/scripts/instalar.py" --plataforma <p> --kernel --simular`
 - Substitua `<p>` pela plataforma do passo 1 e mantenha as aspas se o caminho tiver espaços.
-- Confira a validação de todas as skills (frontmatter, `name` igual à pasta de origem, `description` sem `<` nem `>`, `SKILL.md` com menos de 100 linhas).
+- Confira a validação de todas as skills (frontmatter sem chaves repetidas no primeiro nível, `name` igual à pasta de origem, `description` sem `<` nem `>`, `SKILL.md` com menos de 100 linhas).
 - Leia as ações previstas em `simular:` e os destinos sem mudança em `igual:`. A simulação não grava arquivos.
 - `exit 1` ou linha `erro:` = pare e mostre a linha ao usuário. `exit 2` = comando errado: confira o caminho e a plataforma.
 - Prossiga quando a última linha terminar em `exit 0`. O caminho do backup é uma prévia sem o sufixo da instalação real.
@@ -82,4 +82,3 @@ Guia para agente de IA (Claude Code, Codex ou Gemini no Google Antigravity). Sig
 ## Armadilhas
 - Não instale em `~/.agents/skills` esperando que o Claude Code ou o Antigravity leiam: só o Codex lê essa pasta.
 - O instalador exige que o `name` do frontmatter coincida com a pasta de origem. O Claude Code também aceita invocar uma skill pelo nome da pasta instalada. [Como o Claude Code define o nome do comando](https://code.claude.com/docs/en/skills#how-a-skill-gets-its-command-name)
-- O kernel roteia para as 5 skills automáticas. A skill `stevanato-skill-improve` é de uso explícito.
