@@ -1,5 +1,6 @@
 # Código e contratos (leia antes de auditar código ou alterar comportamento)
 Use a tabela por pacote. Vincule cada remoção a uma busca reproduzível e cada risco a um contrato observável.
+Se `N1` estiver limpo, escale `N2`/`N3` (`references/deep-discovery.md`): trace fluxos reais buscando falhas parciais, idempotência/timeouts ausentes, invariantes sem tipo e simplificações que apagam camadas inteiras.
 
 | Sinal | Investigação e decisão |
 |---|---|

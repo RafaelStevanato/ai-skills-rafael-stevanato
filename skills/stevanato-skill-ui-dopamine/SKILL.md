@@ -12,6 +12,8 @@ license: Apache-2.0 (LICENSE-APACHE) e fonte disponível RCD com veto a apostas 
 - Priorize UX anti-slop para quem tem deficiência dopaminérgica. Mostre posição, progresso e próximo passo. Corte estímulo sem ação ou avanço e preserve a concentração.
 - Direção explícita do usuário ou brief vence as demais regras de design. Marque a linha com `BRIEF: <direção>` (`// BRIEF:`, `/* BRIEF: */`, `<!-- BRIEF: -->`).
 - Em conflito, vale a mais estrita. Antes de banir ou acusar, confira o par em `references/premium.md`. Versão bem feita não é tell.
+- **Rodada de melhoria:** a partir do estado atual das telas e jornadas reais, escale além de tells superficiais para cortar passos, atrito cognitivo e estados frágeis sob rede lenta ou erro.
+- **4 travas de melhoria:** vete ajuste visual que adicione polling, fetch sem cache/custo de franquia Cloudflare, risco de XSS/CSP ou inchamento de código e contexto (`zero-bloat`); sem ganho real, pare sem editar.
 
 ## Escolha 1 modo e leia só a rota ativada
 | Modo | Gatilho | Leia |

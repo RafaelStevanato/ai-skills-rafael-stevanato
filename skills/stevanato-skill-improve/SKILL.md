@@ -55,20 +55,21 @@ Execute os comandos a partir de `R`, com caminhos entre aspas, Python 3.9+ (`pyt
 | 7. Cibersegurança (em `--all`, `--scope=security` ou código com auth/entrada/rede) | `references/audit-security.md` | `stevanato-skill-code` ou referência direta |
 | 8. Economia de franquia e borda Cloudflare (com Cloudflare em `--all`, `--scope=cloudflare` ou `--scope=security`) | `references/audit-cloudflare-quota.md` | referência direta (`N/A` sem Cloudflare) |
 
+- Siga `references/deep-discovery.md` para ler o estado atual (`git log` e fluxos críticos) e escalar `N1 -> N2 -> N3` quando sinais superficiais zerarem.
 - Mapeie todos os alvos, seus consumidores e testes. Consulte vizinhos só para verificar impacto e preserve o limite de escrita.
-- Pronto quando cada eixo tiver achados com arquivo, evidência e verificação proposta ou motivo de não aplicação.
+- Pronto quando cada eixo tiver achados (nível `N1`/`N2`/`N3`, arquivo, evidência e prova proposta), motivo de não aplicação ou diagnóstico `honest-stop`.
 
 ## 2. Ordene o plano
 - Dentro de cada onda, priorize impacto comprovado e depois menor risco. Isole cada correção reversível com sua prova.
 - Ordene as ondas aplicáveis. (1) Remoções seguras. (2) Cibersegurança e franquia Cloudflare. (3) Arquitetura, tipos e desempenho. (4) Interface. (5) Contexto, comandos e docs. (6) Cobertura restante e revisão textual.
-- Descarte renomeações cosméticas e reformatação alheia. Exija que a repetição do mesmo plano não gere um novo diff.
+- Aplique o Portão das 4 Travas de `references/deep-discovery.md` (cibersegurança, franquia Cloudflare, operação/qualidade e contexto `zero-bloat`). Descarte cosmética, churn e reformatação alheia; exija idempotência do plano.
 - Pronto quando todo achado tiver onda ou motivo de exclusão. Sem mudança útil ou em `--dry-run`, vá à fase 7.
 
 ## 3 a 6. Escrita
 - Só com mudança útil fora de `--dry-run`, siga as fases 3 a 6 de `references/deploy-and-rollback.md`, após o pré-voo.
 
 ## 7. Relate o resultado
-- Abra com escopo, modo e resultado. Em simulação, entregue achados, ondas e provas propostas. Agrupe etapas dispensadas. Nunca atribua ganhos futuros.
+- Abra com escopo, modo, nível alcançado (`N1`/`N2`/`N3` ou `honest-stop`) e resultado. Em simulação, entregue achados, ondas e provas propostas. Agrupe etapas dispensadas. Nunca atribua ganhos futuros.
 - Use `Métrica | Antes | Depois | Delta` para LOC, arquivos removidos e refatorados, complexidade, dependências, achados de segurança/Cloudflare, bytes do bundle, tempo de build, cobertura e testes.
 - Informe as linhas exatas de cada documento, o ganho por eixo, ações manuais pendentes (painel Cloudflare ou rotação de segredos), tentativas esgotadas e limitações. Use `N/D` para dado ausente.
 - Liste commits e SHA final, branch, push, URL, versão servida, smoke test e eventual rollback. Distinga executado, dispensado e bloqueado.

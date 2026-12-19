@@ -9,6 +9,8 @@ license: MIT
 - **Executor de briefing:** faça só o listado. Não redelegue nem rode o gate do lote. Só a tarefa explícita de fecho executa o gate pelo planejador.
 - Pare a parte que depende de arquitetura, nome público, contrato, dependência ou corte de escopo. Conclua o resto. Devolva pergunta, arquivos, cauda literal da prova, exit e pendências.
 - **Revisor:** use Alcance, Ponytail e Prova como critérios. Sem escrita, pare nos achados com `caminho:linha`, risco e prova proposta.
+- **Rodada de melhoria:** a partir do estado atual (`git log` recente e fluxos críticos), escale além da superfície para simplificação por subtração, falhas parciais e invariantes sem tipo.
+- **4 travas de melhoria:** vete mudança que enfraqueça cibersegurança, eleve consumo de franquia Cloudflare/runtime, degrade operação ou infle contexto a longo prazo (`zero-bloat`); sem ganho líquido, pare sem editar.
 - **Planejador:** antes de delegar (inclusive busca), leia `references/orquestracao.md`. Sem subagente, planeje, execute e prove na sessão.
 - **Curto:** bug local com causa conhecida, um componente, sem mudar contrato, dependência ou documentação. Use só este fluxo e a prova focal. Se o mapa ampliar o alcance, abra as referências acionadas.
 

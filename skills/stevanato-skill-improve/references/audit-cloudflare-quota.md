@@ -1,5 +1,6 @@
 # Economia de franquia e borda Cloudflare (leia em --all, --scope=cloudflare ou --scope=security com Cloudflare)
 Aplique postura **static-first** e **cache-safe** para operar dentro da franquia sem abrir bypass de segurança. Nunca altere a zona Cloudflare ao vivo sem pedido e credencial explícitos.
+Se `N1` estiver limpo, escale `N2`/`N3` (`references/deep-discovery.md`): modele pico 10x e flood de bots no grafo real de requests para deslocar trabalho a build/estático, elevar cache hit efetivo e cortar saltos cliente -> Worker -> D1/KV/R2.
 
 ## Tetos de referência do plano Free
 | Recurso | Cota Free principal | Gargalo crítico |

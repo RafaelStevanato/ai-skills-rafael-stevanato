@@ -1,5 +1,6 @@
 # Interface (leia ao encontrar uma tela no escopo ou um efeito visual)
 Identifique a tarefa principal de cada rota e o estado que indica conclusão. Preserve identidade, informação e ações existentes.
+Se `N1` estiver limpo, escale `N2`/`N3` (`references/deep-discovery.md`): percorra 1º uso e uso repetido no celular para cortar passos/atrito e validar rede lenta/erro, vetando adições com polling, fetch sem cache ou peso JS.
 
 | Superfície | Verificação |
 |---|---|

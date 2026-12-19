@@ -1,5 +1,6 @@
 # Cibersegurança (leia em --all, --scope=security ou quando código tocar auth, entrada, segredos ou rede)
 Aplique postura **fail-closed** e **least-privilege** na fronteira compartilhada. Exija `arquivo:linha`, vetor de exploração e prova por achado; nunca enfraqueça auth ou validação para passar teste.
+Se `N1` estiver limpo, escale `N2`/`N3` (`references/deep-discovery.md`): modele cadeias de 2 passos no estado atual (IDOR indireto, corrida TOCTOU, replay de webhook, cache deception, DoS lógico/custo e confiança entre serviços).
 
 | Superfície | Verificação e correção |
 |---|---|

@@ -11,6 +11,8 @@ license: "Apache-2.0 e CC-BY-NC-4.0, por arquivo; mapa das licenças e do aviso 
 - Antes de pôr cliente, review ou número em texto, leia a **Trava factual** de `stevanato-skill-prose-ptbr`.
 - Feche com a **Prova** do modo. Confira forma estrita e lastro na fonte mesmo com exit 0 ou `"pass"`. O que não rodou sai como `não verificado: <motivo>`, nunca como feito.
 - Pare ao provar ou se faltar decisão do dono. Por falha, tente mais 1 vez só com causa corrigida ou erro transitório. Se persistir, devolva o sinal e a pendência.
+- **Rodada de melhoria:** a partir do estado atual do site, escale além de checks básicos para ganho real de descoberta, citação e conversão em vez de ajustes cosméticos.
+- **4 travas de melhoria:** preserve headers e políticas de segurança, sirva arquivos de descoberta de forma estática/cacheável (sem queimar franquia Cloudflare) e evite inflar docs ou contexto a longo prazo (`zero-bloat`).
 
 ## Roteador
 Leia só o trecho do modo e os ponteiros acionados. Substitua `S` pelo caminho absoluto desta pasta e ponha o caminho entre aspas nos comandos (`S/scripts/...`).

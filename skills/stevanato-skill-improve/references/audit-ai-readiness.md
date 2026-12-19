@@ -1,5 +1,6 @@
 # Contexto, ergonomia e instruções (leia nas ondas de IA ou documentos)
 Aplique só as linhas do eixo selecionado. Use uma tarefa real do módulo para medir o custo de localizar a regra e validar a edição.
+Se `N1` estiver limpo, escale `N2`/`N3` (`references/deep-discovery.md`): meça quantas leituras um agente novo gasta para achar fonte canônica e prova, e pode docs ou ruído acumulados em vez de acrescentar prosa.
 
 | Eixo | Prova e ação |
 |---|---|
