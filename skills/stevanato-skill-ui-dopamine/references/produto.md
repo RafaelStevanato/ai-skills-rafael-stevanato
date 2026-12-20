@@ -2,6 +2,7 @@
 | Intenção dominante | Estrutura inicial | O que fica em evidência |
 |---|---|---|
 | Retomar um percurso com ordem útil | Trilha vertical, `references/trilha.md` | Etapa atual entre as concluídas e as próximas |
+| Operar um ERP, conferir tarefas ou organizar arquivos | Painel do Financeiro, §5 | Recorte ativo, origem e comando da linha |
 | Encontrar ou comparar algo | Lista com busca ou tabela, `references/interacao.md` | Valor que diferencia os itens, seleção e ação de cada linha |
 | Executar uma tarefa de precisão | Modo foco, `references/interacao.md` | Original, ferramenta em uso, posição e saída |
 | Consultar o resultado | Resumo com detalhe sob demanda | Mudança confirmada, pendências e uma ação de retorno |
@@ -32,7 +33,7 @@
 - Reserve a maior saturação e o relevo mais forte ao que conduz a tarefa. Dê contraste aos demais controles com superfície, texto, contorno e ícone. Consulte `references/visual.md`.
 - Crie ícones de destino reconhecíveis por silhueta. Use faces coloridas, cantos macios e luz do mesmo lado. Reserve ícones lineares para utilidades como fechar, voltar e trocar tema.
 - Use tipografia arredondada com pesos fortes em títulos curtos e ações. Confira acentos e números em português. Dê à leitura longa uma família confortável e ao documento a sua tipografia original.
-- Use um personagem ou objeto 3D próprio para comunicar estudo, pausa, conclusão ou uma próxima ação. Varie pose e expressão. Preserve material, escala, direção de luz e sombra de contato.
+- Em percursos de estudo, use um personagem ou objeto 3D próprio para comunicar estudo, pausa, conclusão ou uma próxima ação. Varie pose e expressão. Preserve material, escala, direção de luz e sombra de contato.
 - Reaproveite ativos adequados antes de criar outros. Reserve as dimensões desde o primeiro quadro. Oculte a arte redundante de leitores de tela. Dê equivalente textual a toda informação exclusiva da arte.
 - Use `references/tokens.md` para calibrar os dois temas. A hierarquia deve sobreviver à retirada de cor, de movimento e de ilustração.
 - Pronto quando o destino, a seleção e o estado atual são reconhecíveis em todos os fluxos, inclusive em modo foco.
@@ -42,3 +43,31 @@
 - Alterne tema e orientação com uma seleção feita. Recarregue nas duas posições e confira o retorno sem piscar.
 - Teste teclado, armazenamento bloqueado e ida ao celular e volta ao desktop com a lateral recolhida.
 - Pronto quando posição, escolha, foco e progresso permanecem coerentes, sem esconder o último item, perder o contexto ou acrescentar uma espera à navegação.
+
+## 5. Organize o trabalho no ERP
+Use o Centro do dia e as Gavetas Virtuais do Stevanato Financeiro como referências de hierarquia e densidade. Preserve os nomes e as rotas do produto em uso.
+
+| Região | Decisão do operador | Composição |
+|---|---|---|
+| Título | Onde estou e qual período vale? | Mostre a seção ativa. Exiba a data local completa quando orientar a tarefa. |
+| Resumo | O que exige atenção agora? | Destaque o total do recorte em fundo azul-marinho. Agrupe os demais indicadores numa faixa única. Faça cada indicador abrir ou filtrar o detalhe correspondente. |
+| Comandos | Onde está o registro? | Agrupe busca, cadastro e ação frequente. Mostre filtros com contagens, seleção por forma e cor, ordenação útil e uma ação para limpar o recorte. |
+| Lista | Em qual item vou agir? | Fixe o cabeçalho. Alinhe nome, estado, valores e ações com a mesma grade em todas as linhas. Mostre o total filtrado junto à lista. |
+| Detalhe | O que muda ao confirmar? | Identifique o destino, mostre os campos pertinentes e mantenha o retorno junto à ação principal. |
+
+### Preserve contexto e densidade
+- Use uma só rolagem de página. Reorganize a linha em blocos no celular. Mantenha nome, origem e comandos inteiros com a lateral aberta ou recolhida.
+- Use a tipografia e os tokens da casa. No Financeiro, use DM Sans, números tabulares, título de 24 a 32 px, dados de 14 a 16 px e apoio de 13 px.
+- Reserve a arte 3D à identificação. Deixe o operador escolher a categoria da tarefa. Nunca deduza o ícone por palavras do título.
+- Use ícones simples para comandos e nomeie cada ação com seu objeto. Aplique as cores de `references/botoes.md` §1 e os gestos de `references/dopamina.md`.
+- Preserve as colunas de ação ao filtrar, expandir e selecionar. No Financeiro, anime só a peça interna do comando ao pressionar ou passar o ponteiro.
+- Use os componentes existentes. No Financeiro, consulte `src/base.css`, `src/interface.css` e `src/interface.tsx` antes de editar a tela.
+- Reaproveite `CartaoDestino` na navegação, `Interruptor` nas alternâncias, `useDialogo` nas fichas, `Carregando` na espera e `useAcao` com `BotaoAcao` nas operações.
+
+### Mantenha os vínculos
+- Mostre a tarefa principal e recue as filhas sob ela. Ao buscar uma filha, revele sua principal. Ao abrir a origem de um anexo, destaque a tarefa correspondente.
+- Separe modelo e ocorrência. Ao registrar sob demanda, copie as instruções e peça só os dados daquela execução.
+- Em arquivos, separe formato detectado e tipo cadastrado. Ofereça os tipos da gaveta ativa antes do anexo. Reaproveite seus campos e mantenha os valores em cada arquivo.
+- Distinga uma coleção vazia de uma busca sem resultado. Ofereça criar no primeiro caso e limpar filtros no segundo.
+- Informe onde os dados ficam e quando expiram antes de uma ação que possa causar perda. Preserve os campos preenchidos se a operação falhar.
+- Pronto quando os totais conferem com as linhas, a seleção delimita o comando, o retorno preserva a origem e a última ação fica acessível nos dois temas e nas larguras do §4.

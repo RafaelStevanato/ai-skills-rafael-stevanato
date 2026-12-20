@@ -1,7 +1,8 @@
 ---
 name: stevanato-skill-ui-dopamine
 description: >-
-  UI e UX mobile-first. Crie ou revise front-end, navegação, trilhas, OLED, botões, animações e microcopy. Avalie conversão (landing page, preço, checkout, onboarding, retenção). Projete design system, Figma e WCAG. Valide `DESIGN.md`. Avalie "anti-slop", "Slop Index" ou tela com cara de IA.
+  UI e UX mobile-first. Crie ou revise front-end, painéis ERP, listas operacionais, navegação, trilhas, OLED, botões, animações e microcopy.
+  Avalie conversão (landing page, preço, checkout, onboarding, retenção). Projete design system, Figma e WCAG. Valide `DESIGN.md`. Avalie "anti-slop", "Slop Index" ou tela com cara de IA.
 license: Apache-2.0 (LICENSE-APACHE) e fonte disponível RCD com veto a apostas (LICENSE-RCD)
 ---
 # UI Dopamina

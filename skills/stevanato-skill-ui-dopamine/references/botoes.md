@@ -20,6 +20,7 @@ Separe ações que executam trabalho, controles de navegação e marcos de progr
 - Diferencie fechar uma janela de sair da conta. Separe visualizar de baixar mesmo quando ambos abrem o mesmo arquivo.
 - Mantenha a prévia local imediata. A cor do botão não cria uma espera.
 - Em fundo claro, delimite branco e amarelo com contorno escuro. Exija contraste de 4,5:1 para texto e ícone e 3:1 para limites e foco.
+- Em painéis ERP, use azul para criar ou iniciar, ameixa para registrar sob demanda, ardósia para editar e verde para concluir. Dê precedência às ações da tabela.
 - Para as demais famílias, defina um token e um gesto próprios por função. Reutilize-os em telas, menus, diálogos e botões só de ícone.
 | Família | Ações | Gesto do ícone |
 |---|---|---|

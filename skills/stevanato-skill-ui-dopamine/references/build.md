@@ -14,7 +14,7 @@
 ## 1. PRE-FLIGHT
 - Curto: 1 componente existente, sem mudar fluxo, assinatura, tokens compartilhados nem vizinhos. Leia Contrato, PRE-FLIGHT, passos 3 e 4 e só os temas tocados do Mapa em lote. Dúvida ou efeito externo -> completo. Confira choques entre estilos globais e conteúdo especializado.
 - Só recusa de ação com módulo pronto e visual intacto: `references/botoes.md` §§1-2, `references/fases.md` §§1,4-6, `references/interacao.md` em Alvo e foco e `references/dopamina.md` em Mesmo frame, faixa de status, Botão fixo e Movimento.
-- Completo (tela ou componente novo, revisão ou refatoração). Em app, use a navegação do Exams em `references/produto.md`. Em marca, pela assinatura de `references/premium.md`. Leia visual, interação, copy e dopamina pelos temas aplicáveis. Com operação, leia fases e botões.
+- Completo (tela ou componente novo, revisão ou refatoração). Em app, escolha o percurso em `references/produto.md`. Em marca, siga a assinatura de `references/premium.md`. Leia visual, interação, copy e dopamina pelos temas aplicáveis. Com operação, leia fases e botões.
 - Em redesign, identifique o fluxo atual, componentes compartilhados e estados antes de trocar a aparência. Registre uma referência de cada superfície que deve manter fidelidade.
 - Em revisão ou refatoração, faça o passo 4 primeiro e registre os achados. Planeje a tela corrigida. Corrija na ordem estrutura (cards, bordas) -> ações e densidade -> cor -> tokens -> copy -> motion. Pule o passo 2 se dado real já flui.
 - Defina o plano antes da primeira edição. Use os campos abaixo para tomar decisões de implementação. Apresente ao usuário apenas as escolhas que afetem o resultado.
