@@ -56,7 +56,7 @@ with tempfile.TemporaryDirectory() as tmp:
     ambiente = dict.fromkeys(("HOME", "USERPROFILE"), str(Path(tmp, "casa")))
     check(gate(casa, env=ambiente).returncode == 1, "CLAUDE.md de 61 linhas em pasta-ponto do $HOME")
     gem = arq(tmp, "casa", ".gemini", "GEMINI.md", texto="x\n" * 61)
-    check(gate(gem, env=ambiente).returncode == 0, "GEMINI.md de 61 linhas: teto 99, nunca 60")
+    check(gate(gem, env=ambiente).returncode == 1, "GEMINI.md de 61 linhas em pasta-ponto do $HOME")
     r = gate(arq(tmp, "semfim.md", texto="x\n" * 99 + "x"))
     check(r.returncode == 1 and "semfim.md:100 teto" in r.stdout, "100 linhas sem quebra final", r)
     largo = arq(tmp, "largo.md", texto="á" * 300 + "\n|" + "x" * 400 + "\n" + "x" * 301)

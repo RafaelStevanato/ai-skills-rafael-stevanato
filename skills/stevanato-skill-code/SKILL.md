@@ -5,7 +5,7 @@ description: >-
 license: MIT
 ---
 # Código com prova
-- Aplique Ponytail, Fronteiras e Caveman Ultra do kernel. Sem Ponytail no contexto, leia `references/kernel.md` instalado ou `../../kernel/AGENTS.md` no repo das skills.
+- Aplique Ponytail, Fronteiras e Caveman Ultra do kernel. Sem Ponytail no contexto, leia essas seções em `references/kernel.md` instalado ou em `../../kernel/AGENTS.md` no repo das skills.
 - **Executor de briefing:** faça só o listado. Não redelegue nem rode o gate do lote. Só a tarefa explícita de fecho executa o gate pelo planejador.
 - Pare a parte que depende de arquitetura, nome público, contrato, dependência ou corte de escopo. Conclua o resto. Devolva pergunta, arquivos, cauda literal da prova, exit e pendências.
 - **Revisor:** use Alcance, Ponytail e Prova como critérios. Sem escrita, pare nos achados com `caminho:linha`, risco e prova proposta.

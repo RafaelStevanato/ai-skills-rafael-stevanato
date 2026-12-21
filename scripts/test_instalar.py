@@ -29,6 +29,7 @@ class Caso(unittest.TestCase):
         (self.repo / "kernel").mkdir()
         (self.repo / "kernel" / "CLAUDE.md").write_text("kernel claude\n")
         (self.repo / "kernel" / "AGENTS.md").write_text("kernel agents\n")
+        (self.repo / "kernel" / "GEMINI.md").write_text("kernel gemini\n")
         (self.repo / "scripts").mkdir()
         shutil.copy(REAL, self.repo / "scripts" / "instalar.py")
 
@@ -130,9 +131,9 @@ class Caso(unittest.TestCase):
         cfg = self.home / ".gemini" / "config"
         cfg.mkdir(parents=True)
         (cfg / "GEMINI.md").write_text("duplicado\n")
-        r = self.rodar("--plataforma", "gemini", "--kernel")
+        r = self.rodar("--plataforma", "gemini")
         self.assertEqual(r.returncode, 0, r.stdout)
-        self.assertEqual((self.home / ".gemini" / "GEMINI.md").read_text(), "kernel agents\n")
+        self.assertEqual((self.home / ".gemini" / "GEMINI.md").read_text(), "kernel gemini\n")
         self.assertFalse((cfg / "GEMINI.md").exists())
         self.assertEqual(len(list(self.backups().glob("*/.gemini/config/GEMINI.md"))), 1)
         self.assertFalse((cfg / "skills" / "alfa-skill" / "agents").exists())
@@ -143,12 +144,12 @@ class Caso(unittest.TestCase):
         versoes = ["primeira", "segunda"]
         for texto in versoes:
             kernel.write_text(texto)
-            r = self.rodar("--plataforma", "codex", "--kernel", "--sem-testes")
+            r = self.rodar("--plataforma", "codex", "--sem-testes")
             self.assertEqual(r.returncode, 0, r.stderr)
         self.assertCountEqual([p.read_text() for p in self.backups().glob("*/.codex/AGENTS.md")], versoes)
 
     def test_segunda_execucao_igual_sem_backup(self):
-        self.rodar("--plataforma", "claude", "--kernel")
+        self.rodar("--plataforma", "claude")
         r = self.rodar("--plataforma", "claude", "--kernel")
         self.assertEqual(r.returncode, 0, r.stdout)
         self.assertIn(f"igual: {self.home / '.claude' / 'skills' / 'alfa-skill'}", r.stdout)
@@ -177,16 +178,30 @@ class Caso(unittest.TestCase):
         self.assertFalse((self.home / ".claude").exists())
 
     def test_simular_nao_cria_nada(self):
-        r = self.rodar("--plataforma", "codex", "--kernel", "--simular")
+        r = self.rodar("--plataforma", "codex", "--simular")
         self.assertEqual(r.returncode, 0, r.stdout)
         self.assertIn("simular: instalada:", r.stdout)
+        self.assertIn(f"simular: kernel: {self.home / '.codex/AGENTS.md'}", r.stdout)
         self.assertEqual(list(self.home.iterdir()), [])
+
+    def test_kernel_invalido_antes_da_copia(self):
+        fonte = self.repo / "kernel/GEMINI.md"
+        fonte.unlink()
+        for dados in (None, b" \n", b"\xff"):
+            if dados is not None:
+                fonte.write_bytes(dados)
+            r = self.rodar("--plataforma", "gemini")
+            self.assertEqual(r.returncode, 1, r.stdout)
+            self.assertIn("erro: kernel", r.stdout)
+            self.assertEqual(list(self.home.iterdir()), [])
 
     def test_kernel_compartilhado(self):
         raiz = REAL.parents[1] / "kernel"
-        comum = (raiz / "AGENTS.md").read_text(encoding="utf-8")
-        claude = (raiz / "CLAUDE.md").read_text(encoding="utf-8")
-        self.assertEqual(claude.partition("\n## Orquestração Claude")[0], comum)
+        comum, _, _ = (raiz / "AGENTS.md").read_text(encoding="utf-8").rpartition("\n## ")
+        self.assertTrue(comum)
+        for nome in ("CLAUDE.md", "GEMINI.md"):
+            texto = (raiz / nome).read_text(encoding="utf-8")
+            self.assertEqual(texto.rpartition("\n## ")[0], comum, nome)
 
     def test_invocacao_manual(self):
         self.skill("stevanato-skill-improve", desc="Manual.\ndisable-model-invocation: true")
@@ -202,15 +217,30 @@ class Caso(unittest.TestCase):
     def test_code_sem_kernel_global(self):
         self.skill("stevanato-skill-code")
         local = self.home / ".agents/skills/stevanato-skill-code/references/kernel.md"
-        self.assertEqual(self.rodar("--plataforma", "codex").returncode, 0)
+        args = ("--plataforma", "codex", "--sem-kernel")
+        self.assertEqual(self.rodar(*args).returncode, 0)
         self.assertEqual(local.read_text(), "kernel agents\n")
         self.assertFalse((self.home / ".codex/AGENTS.md").exists())
-        self.assertIn("backup nenhum", self.rodar("--plataforma", "codex").stdout)
+        self.assertIn("backup nenhum", self.rodar(*args).stdout)
         self.assertEqual(self.rodar("--plataforma", "codex", "--kernel").returncode, 0)
         self.assertFalse(local.exists())
         (self.home / ".codex/AGENTS.override.md").write_text("local")
         self.assertEqual(self.rodar("--plataforma", "codex", "--kernel").returncode, 0)
         self.assertEqual(local.read_text(), "kernel agents\n")
+
+    def test_sem_kernel_preserva_os_dois_arquivos_gemini(self):
+        self.skill("stevanato-skill-code")
+        base = self.home / ".gemini"
+        (base / "config").mkdir(parents=True)
+        (base / "GEMINI.md").write_text("pessoal")
+        (base / "config/GEMINI.md").write_text("outras regras")
+        r = self.rodar("--plataforma", "gemini", "--sem-kernel")
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertEqual((base / "GEMINI.md").read_text(), "pessoal")
+        self.assertEqual((base / "config/GEMINI.md").read_text(), "outras regras")
+        local = base / "config/skills/stevanato-skill-code/references/kernel.md"
+        self.assertEqual(local.read_text(), "kernel gemini\n")
+        self.assertFalse(self.backups().exists())
 
     def test_plataforma_invalida(self):
         self.assertEqual(self.rodar("--plataforma", "vim").returncode, 2)

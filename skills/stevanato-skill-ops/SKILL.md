@@ -1,7 +1,7 @@
 ---
 name: stevanato-skill-ops
 description: >-
-  NAVEGADOR: operar site, scrape ou dado público via API. SKILL: criar, auditar ou comprimir skills e instruções .md. AGY: montar comando. Conteúdo de CLAUDE.md ou AGENTS.md local vai para code.
+  NAVEGADOR: operar site, scrape ou dado público via API. SKILL: criar, auditar ou comprimir skills e instruções globais. AGY: montar comando. AGENTS.md, CLAUDE.md e GEMINI.md de projeto vão para code.
 license: Apache-2.0 nas partes de skill-evaluation (LICENSE-APACHE); human-browser sem licença declarada; origens e mudanças em NOTICE
 ---
 # Ops

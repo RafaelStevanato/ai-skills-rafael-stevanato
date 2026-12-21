@@ -6,7 +6,7 @@ Uso:
   doc_gate.py --literais ALVO...                       inventário: 1 literal por linha no stdout, sem repetir
   doc_gate.py --hook                                   hook PostToolUse: JSON no stdin
 Teto: .md com 100 linhas ou mais = FALHA (conta como o wc -l, mais a última linha sem quebra final).
-  Com --kernel (vale para todo ALVO da chamada), ou em CLAUDE.md ou AGENTS.md de pasta-ponto filha direta do $HOME:
+  Com --kernel (todo ALVO da chamada) ou em CLAUDE.md, AGENTS.md e GEMINI.md de pasta-ponto filha direta do $HOME:
   mais de 60 = FALHA.
 --largura: falha acima de 300 caracteres fora de linha de tabela (começa com |), salvo licenças de terceiros.
 Bytes: U+2014 U+2013 U+00A0 U+00AD U+200B U+200C U+200D U+2060 U+FEFF em todo arquivo UTF-8, menos LICENSE,
@@ -32,8 +32,8 @@ from pathlib import Path
 
 # invariante: este arquivo passa no próprio gate; os 9 code points entram como inteiro, nunca como caractere nem escape
 BAD = "".join(map(chr, (0x2014, 0x2013, 0x00A0, 0x00AD, 0x200B, 0x200C, 0x200D, 0x2060, 0xFEFF)))
-KERNEL = {"CLAUDE.md", "AGENTS.md"}
-ESCOPO = KERNEL | {"GEMINI.md", "SKILL.md"}
+KERNEL = {"CLAUDE.md", "AGENTS.md", "GEMINI.md"}
+ESCOPO = KERNEL | {"SKILL.md"}
 SKIP = {".git", "node_modules", "__pycache__"}
 LICENCA = re.compile(r"LICENSE(\.txt)?|LICENSE-[A-Za-z0-9.+-]*[A-Za-z0-9+]")
 LITERAL = re.compile(r'`([^`]+)`|"([^"]+)"|\]\(([^)\s]+)\)')

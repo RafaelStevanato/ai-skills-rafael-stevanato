@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Instala as skills Stevanato (e, com --kernel, o kernel de regras) na plataforma escolhida."""
+"""Instala as skills Stevanato e as diretrizes globais da plataforma escolhida."""
 import argparse
 import re
 import shutil
@@ -16,11 +16,11 @@ IGNORAR = {"__pycache__", "node_modules", ".DS_Store"}
 CHAVES = {"name", "description", "license", "allowed-tools", "metadata", "disable-model-invocation"}
 # invariante: antigas: pastas de skills de instalação anterior; mover: arquivos duplicados do kernel; avisar: arquivos que só avisamos
 PLAT = {
-    "claude": dict(skills=".claude/skills", agents=False, fonte="CLAUDE.md", kernel=".claude/CLAUDE.md",
+    "claude": dict(skills=".claude/skills", agents=False, kernel=".claude/CLAUDE.md",
                    antigas=[], mover=[], avisar=[]),
-    "codex": dict(skills=".agents/skills", agents=True, fonte="AGENTS.md", kernel=".codex/AGENTS.md",
+    "codex": dict(skills=".agents/skills", agents=True, kernel=".codex/AGENTS.md",
                   antigas=[".codex/skills"], mover=[], avisar=[".codex/AGENTS.override.md"]),
-    "gemini": dict(skills=".gemini/config/skills", agents=False, fonte="AGENTS.md", kernel=".gemini/GEMINI.md",
+    "gemini": dict(skills=".gemini/config/skills", agents=False, kernel=".gemini/GEMINI.md",
                    antigas=[], mover=[".gemini/config/GEMINI.md"],
                    avisar=[".gemini/AGENTS.md", ".gemini/config/AGENTS.md"]),
 }
@@ -132,12 +132,14 @@ def skill_instalada(pasta, nome):
 
 def main():
     ap = argparse.ArgumentParser(prog="instalar.py", add_help=False,
-                                 description="Instala as skills Stevanato na plataforma de agente escolhida, "
+                                 description="Instala as skills Stevanato e as regras globais da plataforma, "
                                              "com backup do que for substituído em ~/.stevanato-backup/.")
     g = ap.add_argument_group("opções")
     g.add_argument("-h", "--help", action="help", help="mostra esta ajuda e sai")
     g.add_argument("--plataforma", required=True, choices=sorted(PLAT), help="agente de destino: claude, codex ou gemini")
-    g.add_argument("--kernel", action="store_true", help="instala também o kernel de regras globais")
+    kernel = g.add_mutually_exclusive_group()
+    kernel.add_argument("--kernel", action="store_true", default=True, help="atualiza as regras globais (padrão)")
+    kernel.add_argument("--sem-kernel", dest="kernel", action="store_false", help="preserva as regras globais atuais")
     g.add_argument("--simular", action="store_true", help="valida e mostra as ações, sem criar, mover nem copiar nada")
     g.add_argument("--sem-testes", action="store_true", help="não roda os scripts/test_*.py das skills instaladas")
     a = ap.parse_args()
@@ -172,14 +174,16 @@ def main():
     if not skills:
         print(f"erro: nenhuma skill com SKILL.md em {REPO / 'skills'}")
         return fim(2)
-    fonte = REPO / "kernel" / cfg["fonte"]
+    global_destino = home / cfg["kernel"]
+    fonte = REPO / "kernel" / global_destino.name
     erros = [f"erro: {s.name}: {e}" for s in skills for e in validar(s)]
-    base = REPO / "kernel" / "AGENTS.md"
     referencia = not a.kernel or any((home / aviso).exists() for aviso in cfg["avisar"])
-    if referencia and any(s.name == "stevanato-skill-code" for s in skills) and not base.is_file():
-        erros.append(f"erro: kernel de referência: {base} não existe")
-    if a.kernel and not fonte.is_file():
-        erros.append(f"erro: kernel: {fonte} não existe")
+    if a.kernel or any(s.name == "stevanato-skill-code" for s in skills):
+        try:
+            if not fonte.read_text(encoding="utf-8").strip():
+                erros.append(f"erro: kernel vazio: {fonte}")
+        except (OSError, UnicodeDecodeError) as e:
+            erros.append(f"erro: kernel ilegível: {fonte} ({e})")
     if erros:
         print("\n".join(erros))
         return fim(1)
@@ -208,7 +212,7 @@ def main():
         local = referencia and s.name == "stevanato-skill-code"
         esperado = arvore(s, cfg["agents"])
         if local:
-            esperado["references/kernel.md"] = base.read_bytes()
+            esperado["references/kernel.md"] = fonte.read_bytes()
         if dest.exists() and arvore(dest, True) == esperado:
             print(f"igual: {dest}")
             continue
@@ -219,10 +223,10 @@ def main():
             copiar(s, dest, cfg["agents"])
             if local:
                 (dest / "references").mkdir(exist_ok=True)
-                shutil.copy2(base, dest / "references/kernel.md")
+                shutil.copy2(fonte, dest / "references/kernel.md")
 
     if a.kernel:
-        dest = home / cfg["kernel"]
+        dest = global_destino
         for m in cfg["mover"]:
             if (home / m).exists():
                 guardar(home / m)  # motivo: o Antigravity soma os 2 arquivos e as regras entrariam 2 vezes

@@ -22,7 +22,7 @@
   - leitor leigo (manual de produto, FAQ, texto institucional) -> `references/portugues-simplificado.md` | tutorial -> perfil Didático em `references/perfis-voz.md` | texto que o leitor usa para decidir, agir ou acompanhar (briefing, resposta técnica curta, status) -> `references/perfis-consumo.md`.
   - README, guia ou relatório -> leia `references/escrita-limpa.md`. Use o catálogo completo via `## Fecho` do `SKILL.md`.
   - commit, PR, comentário de código e demais textos do Modo -> não abra os catálogos inteiros; use só `## Lista curta` abaixo.
-  - skill, kernel global e briefing de skill -> `stevanato-skill-ops`; `CLAUDE.md` ou `AGENTS.md` de repositório -> `stevanato-skill-code`.
+  - Para skill, kernel global ou briefing de skill, use `stevanato-skill-ops`. Para `AGENTS.md`, `CLAUDE.md` ou `GEMINI.md` de repositório, use `stevanato-skill-code`.
 - Troque o termo genérico pelo dado do material: nome do arquivo ou do símbolo | comando | valor medido com unidade | linha de erro literal.
 - Pronto quando cada parágrafo ou item de lista traz ao menos 1 dado do material.
 
