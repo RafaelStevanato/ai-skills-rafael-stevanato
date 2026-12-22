@@ -1,0 +1,4 @@
+interface:
+  display_name: "Stevanato Rust Windows"
+  short_description: "Apps Rust para Windows 11 com Premium Glass"
+  default_prompt: "Use $stevanato-skill-rust-windows para criar um app de foco para Windows 11 com temporizador e controles na bandeja."

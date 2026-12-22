@@ -4,6 +4,8 @@ Use [como instalar](../como-instalar.md) para a configuração atual. A fonte fi
 
 | Pedido | Entrada atual | Quando aprofundar |
 |---|---|---|
+| Criar app Rust para Windows 11 | [Rust Windows](../skills/stevanato-skill-rust-windows/SKILL.md) | Use Premium Glass em egui ou Tauri. Consulte o guia de Windows ao integrar o sistema |
+| Automatizar janelas ou o Office no Windows | [AutoHotkey](../skills/stevanato-skill-autohotkey/SKILL.md) | Confira escala, foco e permissões ao controlar outro aplicativo |
 | Corrigir ou revisar código | [Code](../skills/stevanato-skill-code/SKILL.md) | Delegação, instruções locais ou resposta extensa |
 | Alterar UI ou diagnosticar conversão | [UI](../skills/stevanato-skill-ui-dopamine/SKILL.md) | Mudança estrutural, vários componentes ou nota |
 | Escrever, reescrever ou conferir texto | [Prosa](../skills/stevanato-skill-prose-ptbr/SKILL.md) | Sinal editorial, risco factual ou conflito de voz |
