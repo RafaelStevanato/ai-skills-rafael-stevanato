@@ -28,6 +28,11 @@ Rode cada caso em `modo_completo` e confira a preservação semântica antes de 
 | T24 | Pista disfarçada | "O culpado? Um bilhete." / "O trem atrasou porque o bilhete ficou preso na catraca." | Fique com a segunda frase. |
 | T25 | Pergunta de teste | "Dá pra rebater sem sair do lugar? Vou tentar sem mexer no analógico." | Preserve a pergunta e o teste. |
 | T26 | Objeto em ação | "No meio dessa história, o Pedro me ligou e cancelou a viagem." | Preserve a localização temporal e o acontecimento. |
+| T27 | Simulação em série | "Imagina o bar. Agora imagina a mesa. Aí, meu amigo, imagina a conta." | Sem cena ou dado concreto, registre a lacuna. Nunca invente a conta. |
+| T28 | Decisão de verdade | "Se você sair sem salvar, perde a partida. Quer sair mesmo?" | Preserve a condição e a pergunta. |
+| T29 | Piada explicada | "Paguei pelo curso de economia em 18 parcelas. A ironia é que eu me endividei pra aprender a economizar." | Com a dívida implícita e sem perda de tese, termine em "parcelas". |
+| T30 | Repetição expressiva | "Agora ele me liga. Agora que o ônibus saiu. Agora que eu tô a pé." | Mantenha a irritação e a progressão temporal mesmo com alerta de cadência. |
+| T31 | Prioridade trocada | Pedido de destacar aluguel e tratar pintura como detalhe. O texto abre pelo aluguel e termina pedindo só tinta. | Recupere o pedido sobre aluguel sem inventar valor nem descartar a pintura. |
 - Reavalie a mudança se piorar algum caso. Compare sentido e função. Aceite outra redação que passe pelos mesmos critérios.
 - A trava factual vale nos casos: nenhuma saída esperada pode adicionar, retirar ou alterar conteúdo protegido. Prefira o resultado mais contido a uma versão mais vistosa que invente informação.
 - T3: o texto-fonte não traz citação legal, então vale a voz neutra (corte de "É cediço que" e "no âmbito de" -> "em"); com "art.", "§" ou "REsp", o perfil Jurídico mantém "É cediço que" (`## Perfis` de `references/perfis-voz.md`).

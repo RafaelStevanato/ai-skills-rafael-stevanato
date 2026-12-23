@@ -16,7 +16,8 @@ Lê cada ARQUIVO (UTF-8) e lista, com o número da linha:
   - 3 ou mais frases seguidas com o mesmo número de palavras.
 Ignora front matter YAML no topo, bloco de código, linha de tabela e título;
 código entre crases e URL contam 1 palavra. Imprime o ASL (palavras por frase) na ordem dos arquivos, no sucesso ou com --max.
---catalogo também sinaliza os literais de palavras-banidas.md em prosa, sem decidir o sentido.
+--catalogo sinaliza literais de palavras-banidas.md e aberturas recorrentes.
+O alerta pede revisão de contexto. Preserve repetições intencionais.
 Revise as exceções e flexões à mão. A saída mostra até 40 achados por chamada.
 
 Saída: 0 = nada listado | 1 = há frase listada | 2 = uso inválido ou arquivo ilegível.
@@ -47,7 +48,7 @@ def blocks(text):
     def flush(brk=False):
         nonlocal cur
         if cur:
-            out.append((start, " ".join(cur)))
+            out.append((start, "\n".join(cur)))
             cur = []
         if brk:
             out.append(None)
@@ -85,20 +86,34 @@ def count_words(sentence):
     return len(WORD_RE.findall(s))
 
 
+def passages(text):
+    for block in blocks(text):
+        if block is None:
+            yield None
+            continue
+        line, body = block
+        start = 0
+        for end in SPLIT_RE.finditer(body):
+            yield line, body[start:end.start()]
+            line += body.count("\n", start, end.end())
+            start = end.end()
+        if start < len(body):
+            yield line, body[start:]
+
+
 def sentences(text):
     """Devolve listas de (linha, palavras); cada lista é uma sequência sem quebra."""
     seqs, seq = [], []
-    for b in blocks(text):
-        if b is None:
+    for part in passages(text):
+        if part is None:
             if seq:
                 seqs.append(seq)
             seq = []
             continue
-        line, body = b
-        for part in SPLIT_RE.split(body):
-            n = count_words(part)
-            if n:
-                seq.append((line, n))
+        line, body = part
+        n = count_words(body)
+        if n:
+            seq.append((line, n))
     if seq:
         seqs.append(seq)
     return seqs
@@ -150,12 +165,37 @@ def catalog():
     return re.compile(r"(?<!\w)(?:" + choices.replace(r"\ ", r"\s+") + r")(?!\w)"), terms
 
 
+OPENING = re.compile(r"(?:e |mas )?(?:(?:agora )?(imagina|imagine)|"
+                     r"(só que|se você|agora|pra mim|aí))\b")
+
+
+def repeated_starts(body):
+    recent = {}
+    for index, part in enumerate(passages(body)):
+        if part is None:
+            recent.clear()
+            continue
+        line, sentence = part
+        m = OPENING.match(sentence)
+        if not m:
+            continue
+        key = "imagina" if m[1] else m[2]
+        hits = recent.setdefault(key, [])
+        if m[1] and len(hits) == RUN:
+            continue
+        hits[:] = [i for i in hits if m[1] or index - i < 12]
+        hits.append(index)
+        if len(hits) == RUN:
+            yield line, f"abertura recorrente ({key}) -> confira a função em cliches.md"
+
+
 def alerts(text, rx, terms):
     from bisect import bisect_right
     from turnitout_ptbr import PROTECTED_RE
 
     # invariante: mascarar código, fórmulas e citações sem deslocar linhas nem unir termos
     body = PROTECTED_RE.sub(lambda m: "\0" + "\n" * m[0].count("\n"), text).lower()
+    yield from repeated_starts(body)
     ends = [m.start() for m in re.finditer("\n", body)]
     contrast = re.compile(r"[^.!?\n]+[.,:]\s*é\b")
     seen = set()

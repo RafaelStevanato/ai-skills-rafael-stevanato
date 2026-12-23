@@ -64,6 +64,8 @@ class CadenciaTests(unittest.TestCase):
     def test_line_number_and_asl(self):
         found, asl = cadencia.check("Curta aqui.\n\n" + frase(33) + "\n")
         self.assertEqual(found[0][0], 3)
+        wrapped, _ = cadencia.check("Só uma\nfrase.\n" + frase(33))
+        self.assertEqual(wrapped[0][0], 3)
         self.assertAlmostEqual(asl, 17.5)
 
     def run_cli(self, *args, stdin=None):
@@ -105,6 +107,17 @@ class CadenciaTests(unittest.TestCase):
         sample = "Não é possível afirmar com certeza.\nNão é sorte, é treino."
         found = list(cadencia.alerts(sample, *cadencia.catalog()))
         self.assertEqual([line for line, _ in found], [2])
+
+    def test_catalog_repeated_starts_across_cuts(self):
+        text = ('Imagina um bar. A mesa está livre.\nAgora imagina a fila.\n'
+                '"Imagina que fechou." Segue.\nE imagina a volta.\nSó que chove. Só que passa.')
+        hits = list(cadencia.alerts(text, *cadencia.catalog()))
+        self.assertEqual([n for n, msg in hits if "abertura" in msg], [4])
+        close = "Agora vem. Agora vai. Só por hoje. Agora pare."
+        self.assertTrue(any("abertura" in msg for _, msg in cadencia.alerts(close, *cadencia.catalog())))
+        for gap in ("\n# Outra cena\n", " Ele saiu." * 12 + " "):
+            far = "Agora vem. Agora vai." + gap + "Agora pare."
+            self.assertEqual(list(cadencia.alerts(far, *cadencia.catalog())), [])
 
     def test_catalog_all_sections(self):
         terms = ("holística", "extremamente", "liberar todo o potencial", "virar a chave",

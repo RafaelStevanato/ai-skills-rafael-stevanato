@@ -26,6 +26,17 @@ Aplique a regra de `## Clichês de IA` do `SKILL.md` ao título, à abertura, à
 | Forçar profundidade no fecho | "Talvez seja sobre isso." / "Fica a reflexão." / "E, de algum jeito, isso diz muito sobre nós." / "Que isso sirva de lembrete." | Termine no último gesto, argumento ou pedido que acrescenta algo. Preserve dúvida real. |
 | Pedir engajamento por hábito | "Salva pra não esquecer." / "Manda pra quem precisa ouvir isso." / "Se chegou até aqui, comenta EU." | Corte o pedido automático. Mantenha a ação solicitada no briefing e diga para que ela serve, se houver essa informação. |
 
+## Locução e transições
+- Leia só as primeiras e últimas frases dos blocos em sequência. Depois confira as emendas na íntegra. Aplique também aos parágrafos de prosa.
+- Vete o passeio guiado por hipóteses ("imagina", "agora imagina", "faz o contrário"). Entre na ação disponível. Marque hipótese real quando ela mudar o argumento.
+- Corte a entrevista do narrador consigo mesmo ("Quer X? Faz Y. Quer Z? Faz W."). Preserve uma pergunta que o público possa testar, decidir ou discutir.
+- Corte intimidade e graça emprestadas ("aí, meu amigo", "pode ir em paz", "que se divirta"). Mantenha a piada que depende do caso e a expressão própria do autor.
+- Vete a frase que explica a piada, traduz a cena recém-narrada ou resume a conclusão antes de repeti-la. Preserve a explicação que muda a leitura ou torna a cena acessível.
+- Desfaça pontes que só repetem um nome entre assuntos. Use uma relação comprovada ou permita o corte direto. Nunca invente um amigo, diálogo ou lembrança para ligar cenas.
+- Tire do áudio a contagem de cada clique, a ficha da fonte e a descrição do cursor quando bastar a imagem. Mantenha na fala autoria relevante, incerteza, versão e limite do teste.
+- Confira aberturas recorrentes em `cadencia.py --catalogo`. Revise 3 em 12 frases ou 3 convites a imaginar na mesma seção. Preserve tempo real, condição, contraste, opinião e repetição com efeito.
+- Releia a tese do começo e o último juízo juntos. Corte a volta ornamental ao início. Preserve mudanças de opinião motivadas e a chamada expressamente pedida.
+
 ## Quando preservar
 | O que está em jogo | Decisão |
 |---|---|

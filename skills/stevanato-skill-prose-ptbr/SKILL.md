@@ -41,6 +41,7 @@ Escolha a primeira linha aplicável. Leia só o modo indicado e as seções acio
 - Vete o mistério fabricado. Se a frase só planta um objeto, nome ou detalhe para prometer importância, leve o detalhe à cena em que ele faz diferença. Preserve o suspense da ação.
 - Corte a ordem de lembrar ("guarda essa informação", "guarda pra depois", "isso volta") e a promessa de revelação. Retome o detalhe quando ele tiver consequência.
 - Corte a exclusividade inventada ("quase ninguém nota isso", "quase ninguém sabe disso", "quase ninguém parou pra olhar"). Mostre o que aconteceu.
+- Revise a sequência inteira. Corte a fórmula que se repete entre blocos mesmo quando cada frase isolada soa natural. Preserve a prioridade do autor na abertura, no tempo dedicado e no fecho.
 - Leia `references/cliches.md` em AUTORAL e REESCRITA. Nos demais Modos, consulte ao encontrar apelo à atenção, reação presumida ou dúvida entre isca e uso legítimo.
 - Preserve instrução útil, dado de alcance comprovado e citação literal. Se a alegação for a própria tese, aplique a trava factual.
 

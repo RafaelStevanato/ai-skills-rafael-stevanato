@@ -49,6 +49,7 @@
 | 5 | "Neste artigo, vamos explorar...", "abordaremos" | "abordaremos X, Y e Z" -> corte o anúncio; entregue |
 | 5 | "Para responder à sua pergunta sobre", "Espero que esta mensagem o encontre bem" | "Para responder à sua pergunta sobre X, é importante considerar..." -> responda direto |
 | 6 | "no meio dessa história", "no meio desta história", "nessa história toda", "a culpa disso tudo é", "já chego lá", "você já vai entender" | confira a função em `cliches.md` |
+| 6 | "aí, meu amigo", "agora imagina", "agora faz o contrário", "pode ir em paz", "é justamente essa combinação" | confira a função em `cliches.md` |
 | 6 | "Vale ressaltar que", "Vale destacar que", "Cabe destacar que", "É importante destacar que", "É importante notar que", "É importante observar que", "É importante considerar que" | corte; diga a coisa |
 | 6 | "Além disso", "Ademais", "Adicionalmente" | frase nova ou o conectivo da relação real; "E" ou "Também" só quando a relação é soma |
 | 6 | "Nesse sentido", "Dessa forma", "Desse modo", "Diante disso" | "Por isso" ou corte |
@@ -79,8 +80,7 @@
 | 10 | "fazer sentido" (em excesso) | "ter lógica", "convencer" |
 | 10 | "correr um experimento" | "fazer um teste", "rodar", "fazer", "executar" |
 | 10 | "em termos de" | "em", "quanto a", "sobre", "de" (em geral dá para cortar) |
-| 10 | "eventualmente" (= finalmente) | "por fim" |
-| 10 | "assistir" (= dar suporte) | "apoiar" |
+| 10 | "eventualmente" (= finalmente), "assistir" (= dar suporte) | "por fim", "apoiar", respectivamente |
 | 10 | "atualmente" (= na verdade) | "na verdade" |
 | 10 | "levantar uma questão" | "perguntar", "questionar" (dúvida) ou "trazer uma questão", "trazer um ponto" (só assunto), conforme o texto-fonte |
 | 11 | **"solução"** (para qualquer produto), **"de ponta"**, "estado da arte", "última geração", "próximo nível" | o nome do produto ou do recurso |

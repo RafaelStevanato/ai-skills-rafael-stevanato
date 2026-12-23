@@ -30,3 +30,4 @@ Revisão editorial (2026-12-16):
 - references/cliches.md concentra as decisões e exemplos de uso. O roteiro, a reescrita e a revisão curta aplicam o mesmo critério. Os casos T9 a T22 em assets/regressao.md cobrem cortes e usos legítimos.
 - A revisão substitui a estimativa de originalidade por comparação com o material e retira inferências de autoria por contagem. Corrige trocas que alteravam o sentido e preserva os limites de cada perfil.
 - Revisão de eficiência: leitura por modo, catálogo literal em references/palavras-banidas.md, verificação opcional sem gravação em scripts/cadencia.py e casos correspondentes em scripts/test_cadencia.py. Histórico editorial em docs/decisoes/prose-ptbr.md.
+- Revisão de locução (2026-12-23). cadencia.py localiza frases em blocos multilinha e sinaliza aberturas repetidas sem alterar o texto. test_cadencia.py cobre os limites. cliches.md e os casos T23 a T31 distinguem repetição expressiva, pista, cena e transição artificial.
