@@ -8,6 +8,10 @@ Aplique a regra de `## Clichês de IA` do `SKILL.md` ao título, à abertura, à
 ## Padrões
 | Função da frase | Exemplos a cortar | Como resolver |
 |---|---|---|
+| Soltar um objeto como enigma | "E tem uma raquete no meio dessa história." / "Uma chave. Sim, uma chave." / "O que uma meia tem a ver com isso?" | Mostre o objeto quando alguém o usa ou percebe algo nele. Corte a prévia, inclusive na imagem, se ela só pede curiosidade. |
+| Atribuir culpa sem explicar a ligação | "E a culpa disso tudo é de um guarda-chuva." / "Tudo por causa de um tal de Pedro." | Mostre o que aconteceu. Preserve a piada quando a cena já permite entender a ligação. |
+| Inflar uma pista com um veredito | "Pra mim, é a maior provocação da empresa." / "Essa peça explica o jogo inteiro." | Dê o motivo junto da avaliação. Preserve opinião documentada e grau de certeza. Nunca invente intenção para justificar o exagero. |
+| Reter só a resposta | "Quem resolveu? Já chego lá." / "O motivo? Antes, vamos voltar um pouco." | Responda quando já houver base. Mantenha a pergunta se ela orientar um teste, uma decisão ou uma investigação. |
 | Mandar memorizar uma pista | "Guarda esse nome." / "Guarde isso para mais tarde." / "Anota aí." / "Fixa bem essa data." / "Põe um alfinete nisso." / "Deixa esse número no bolso." | Apresente o nome, a data ou o número na ação em que aparece. |
 | Anunciar a volta da pista | "Guarda essa coisa que eu te disse que ela volta." / "Já já isso vai fazer sentido." / "A gente volta nisso lá na frente." / "Daqui a pouco você vai entender por quê." | Na volta, mostre o que o detalhe permite entender. |
 | Cobrar memória | "Lembra do detalhe lá do começo?" / "Eu falei pra guardar." / "Agora entendeu por quê?" | Vá ao fato novo. Recupere o nome do objeto só se a referência se perder. |
@@ -38,6 +42,7 @@ Aplique a regra de `## Clichês de IA` do `SKILL.md` ao título, à abertura, à
 Exemplos fictícios. Use o procedimento com os dados do texto em mãos.
 | Formato | Antes | Depois |
 |---|---|---|
+| Roteiro de jogo | "E tem uma raquete no meio dessa história." / "O jogador pega a raquete e rebate a bola, mas o placar não aparece." | "O jogador pega a raquete e rebate a bola, mas o placar não aparece." |
 | Roteiro em dois cortes | "Meu pai guardava parafusos numa lata de biscoito. Guarda essa lata, que ela volta." / "Lembra da lata? Anos depois, achei a aliança dele no fundo dela." | "Meu pai guardava parafusos numa lata de biscoito." / "Anos depois, achei a aliança dele no fundo da lata." |
 | Legenda | "Quase ninguém reparou nisso, mas o ingresso agora vale pros dois dias." | "O ingresso agora vale pros dois dias." |
 | Transição | "A ata saiu na sexta. E tem um detalhe que passou despercebido. Nela, a votação ainda consta como adiada." | "A ata saiu na sexta. Nela, a votação ainda consta como adiada." |

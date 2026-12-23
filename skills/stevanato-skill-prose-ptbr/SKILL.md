@@ -38,6 +38,7 @@ Escolha a primeira linha aplicável. Leia só o modo indicado e as seções acio
 
 ## Clichês de IA
 - Não escreva iscas de atenção. Corte até uma ocorrência isolada, inclusive no meio do texto ou entre cortes. Julgue a função da passagem inteira, mesmo que as palavras mudem.
+- Vete o mistério fabricado. Se a frase só planta um objeto, nome ou detalhe para prometer importância, leve o detalhe à cena em que ele faz diferença. Preserve o suspense da ação.
 - Corte a ordem de lembrar ("guarda essa informação", "guarda pra depois", "isso volta") e a promessa de revelação. Retome o detalhe quando ele tiver consequência.
 - Corte a exclusividade inventada ("quase ninguém nota isso", "quase ninguém sabe disso", "quase ninguém parou pra olhar"). Mostre o que aconteceu.
 - Leia `references/cliches.md` em AUTORAL e REESCRITA. Nos demais Modos, consulte ao encontrar apelo à atenção, reação presumida ou dúvida entre isca e uso legítimo.

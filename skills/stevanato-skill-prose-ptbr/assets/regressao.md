@@ -24,6 +24,10 @@ Rode cada caso em `modo_completo` e confira a preservação semântica antes de 
 | T20 | Falsa cumplicidade | "Sei o que você tá pensando. O prazo pode mudar. Respira e lê de novo." | "O prazo pode mudar." |
 | T21 | Uso técnico | "Anote o valor de entrada. No passo 4, compare com a saída." | Mantenha a remissão e a tarefa de comparação. |
 | T22 | Gesto e utilidade | "Salva pra depois. O museu fecha às quatro. Guarde o ingresso para reentrar." | "O museu fecha às quatro. Guarde o ingresso para reentrar." |
+| T23 | Objeto e exagero | "E tem uma raquete no meio dessa história que, pra mim, é a maior provocação do estúdio." / "Na quadra, ele pega a raquete, mas o placar não aparece." | Corte a prévia. Mantenha a ação e seu limite. Só atribua o veredito ao autor se documentado, junto do motivo. |
+| T24 | Pista disfarçada | "O culpado? Um bilhete." / "O trem atrasou porque o bilhete ficou preso na catraca." | Fique com a segunda frase. |
+| T25 | Pergunta de teste | "Dá pra rebater sem sair do lugar? Vou tentar sem mexer no analógico." | Preserve a pergunta e o teste. |
+| T26 | Objeto em ação | "No meio dessa história, o Pedro me ligou e cancelou a viagem." | Preserve a localização temporal e o acontecimento. |
 - Reavalie a mudança se piorar algum caso. Compare sentido e função. Aceite outra redação que passe pelos mesmos critérios.
 - A trava factual vale nos casos: nenhuma saída esperada pode adicionar, retirar ou alterar conteúdo protegido. Prefira o resultado mais contido a uma versão mais vistosa que invente informação.
 - T3: o texto-fonte não traz citação legal, então vale a voz neutra (corte de "É cediço que" e "no âmbito de" -> "em"); com "art.", "§" ou "REsp", o perfil Jurídico mantém "É cediço que" (`## Perfis` de `references/perfis-voz.md`).

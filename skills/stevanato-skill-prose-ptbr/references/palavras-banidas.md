@@ -48,6 +48,7 @@
 | 5 | "Imagine um mundo onde...", "Imagine se...", "Pense num cenário em que...", "E se eu te dissesse que...", "Visualize um futuro onde...", "Feche os olhos e imagine..." | "Suponha que", só para hipótese real |
 | 5 | "Neste artigo, vamos explorar...", "abordaremos" | "abordaremos X, Y e Z" -> corte o anúncio; entregue |
 | 5 | "Para responder à sua pergunta sobre", "Espero que esta mensagem o encontre bem" | "Para responder à sua pergunta sobre X, é importante considerar..." -> responda direto |
+| 6 | "no meio dessa história", "no meio desta história", "nessa história toda", "a culpa disso tudo é", "já chego lá", "você já vai entender" | confira a função em `cliches.md` |
 | 6 | "Vale ressaltar que", "Vale destacar que", "Cabe destacar que", "É importante destacar que", "É importante notar que", "É importante observar que", "É importante considerar que" | corte; diga a coisa |
 | 6 | "Além disso", "Ademais", "Adicionalmente" | frase nova ou o conectivo da relação real; "E" ou "Também" só quando a relação é soma |
 | 6 | "Nesse sentido", "Dessa forma", "Desse modo", "Diante disso" | "Por isso" ou corte |
