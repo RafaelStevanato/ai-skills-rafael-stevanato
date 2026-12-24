@@ -25,6 +25,10 @@ PLAT = {
                    avisar=[".gemini/AGENTS.md", ".gemini/config/AGENTS.md"]),
 }
 
+# motivo: skill renomeada ou absorvida continuaria instalada e disputaria o gatilho com a atual
+LEGADAS = {"stevanato-skill-improve": ("stevanato-improve",),
+           "stevanato-skill-code": ("stevanato-skill-autohotkey", "stevanato-skill-rust-windows")}
+
 
 def frontmatter(linhas):
     """Lê as chaves de primeiro nível sem aceitar cabeçalho ambíguo."""
@@ -190,20 +194,20 @@ def main():
 
     for s in skills:
         dest = home / cfg["skills"] / s.name
-        if s.name == "stevanato-skill-improve":
-            legado = "stevanato-improve"
+        legadas = LEGADAS.get(s.name, ())
+        for legado in legadas:
             for raiz in (cfg["skills"], *cfg["antigas"]):
                 anterior = home / raiz / legado
                 if skill_instalada(anterior, legado):
                     guardar(anterior)
-            if a.plataforma == "claude":
-                alias = dest.with_name("improve")
-                if lexists(alias) and not (skill_instalada(alias, s.name) or skill_instalada(alias, legado)):
-                    print(f"{pref}aviso: {alias} ocupado, use /{s.name}")
-                else:
-                    if skill_instalada(dest, s.name):
-                        guardar(dest)
-                    dest = alias
+        if s.name == "stevanato-skill-improve" and a.plataforma == "claude":
+            alias = dest.with_name("improve")
+            if lexists(alias) and not any(skill_instalada(alias, n) for n in (s.name, *legadas)):
+                print(f"{pref}aviso: {alias} ocupado, use /{s.name}")
+            else:
+                if skill_instalada(dest, s.name):
+                    guardar(dest)
+                dest = alias
         for antiga in cfg["antigas"]:
             if (home / antiga / s.name).exists():
                 guardar(home / antiga / s.name)  # motivo: o Codex lê as 2 pastas e mostraria a skill 2 vezes

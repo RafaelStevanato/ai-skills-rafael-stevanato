@@ -1,9 +1,9 @@
 # DIAGNOSTICAR: alvo identificado ou falha reproduzida (leia antes de inspecionar ou depurar)
 1. **Obtenha o alvo quando a ação depender de janela.**
    - Nunca deduza `ahk_exe`, `ahk_class` ou ClassNN pelo nome comercial do aplicativo.
-   - Prefira Window Spy para descobrir seletores. Use `../assets/inspetor.ahk` se ele faltar ou para comparar integridade e DPI sem ler títulos ou campos.
+   - Prefira Window Spy para descobrir seletores. Use `../../assets/autohotkey/inspetor.ahk` se ele faltar ou para comparar integridade e DPI sem ler títulos ou campos.
    - No Window Spy, ative a janela e aponte para o controle.
-   - Execute o inspetor e aponte para o controle em até 3 segundos. Com HWND conhecido, passe o número da janela ou do controle pelo PowerShell e leia stdout com `& $ahk 'S\assets\inspetor.ahk' $hwnd | Out-String` conforme `ambiente.md`.
+   - Execute o inspetor e aponte para o controle em até 3 segundos. Com HWND conhecido, passe o número da janela ou do controle pelo PowerShell e leia stdout com `& $ahk 'S\assets\autohotkey\inspetor.ahk' $hwnd | Out-String` conforme `ambiente.md`.
    - Compare os RIDs de integridade do script e do alvo (4096 baixo, 8192 médio, 12288 alto). Trate “indisponível” como desconhecido. Use o mesmo contexto do script que falhou.
    - Se precisar da pessoa, peça só o executável, a classe e o controle exibidos, sem captura da tela.
    - Se faltar ClassNN ou houver apenas um contêiner, consulte a linha UIA de `armadilhas.md`.

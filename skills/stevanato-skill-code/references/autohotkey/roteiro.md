@@ -1,15 +1,8 @@
----
-name: stevanato-skill-autohotkey
-description: >-
-  AutoHotkey no Windows: criar, editar ou explicar .ahk, hotkey, hotstring e automação de janelas ou desktop, inclusive Office via COM e rotinas de bandeja.
-  Instalar AHK sem administrador, ajustar automações a várias escalas de DPI, projetar GUI, depurar com Window Spy, migrar v1 para v2, compilar com Ahk2Exe ou iniciar no logon.
-  Exclua site ou API sem dependência do desktop Windows.
----
-# AutoHotkey no Windows
+# AUTOHOTKEY: automação do desktop Windows (leia quando a Rota do `SKILL.md` apontar)
 Use o primeiro mecanismo que confirma o efeito no alvo com permissão de usuário e permite parar a tempo.
 
 ## Pedido -> solução
-Escolha o modo pela entrega e leia em `references/` só o arquivo indicado e as consultas acionadas.
+Escolha o modo pela entrega e leia nesta pasta só o arquivo indicado e as consultas acionadas.
 | Pedido | Modo | Mecanismo | Leia |
 |---|---|---|---|
 | Atalho, expansão de texto ou rotina em segundo plano | AUTOMATIZAR | Hotkey, hotstring ou timer de bandeja | `automacao.md` |
@@ -22,12 +15,12 @@ Escolha o modo pela entrega e leia em `references/` só o arquivo indicado e as 
 
 ## Decisão
 - Antes de codar, identifique Gatilho -> Alvo -> Ação e Interface -> Trava de segurança.
-- Se faltar um seletor, siga o passo 1 de `references/diagnostico.md` e suspenda só a ação que depende dele.
+- Se faltar um seletor, siga o passo 1 de `diagnostico.md` e suspenda só a ação que depende dele.
 - Pergunte só o que ainda bloqueia a execução, em uma rodada curta e sem termos técnicos.
 - AutoHotkey v2 = padrão; use v1 só em manutenção ou migração pedida de legado; motivo: o mesmo texto pode mudar de sentido entre versões.
-- Para todo script v2, aplique Versão e Acentos de `references/armadilhas.md`. Para validar ou executar, siga o passo 2 de `references/ambiente.md`.
-- Antes de atuar em outra janela, leia UAC e Foco em `references/armadilhas.md`. Para entrada sintética, consulte Texto ou Colagem. Para os demais mecanismos, busque pela chave.
-- Se depender de posição, imagem ou DPI, leia `references/escala.md` antes de calcular coordenadas.
+- Para todo script v2, aplique Versão e Acentos de `armadilhas.md`. Para validar ou executar, siga o passo 2 de `ambiente.md`.
+- Antes de atuar em outra janela, leia UAC e Foco em `armadilhas.md`. Para entrada sintética, consulte Texto ou Colagem. Para os demais mecanismos, busque pela chave.
+- Se depender de posição, imagem ou DPI, leia `escala.md` antes de calcular coordenadas.
 
 | Ordem | Use o primeiro degrau suficiente | Avance só se |
 |---|---|---|
@@ -40,7 +33,4 @@ Escolha o modo pela entrega e leia em `references/` só o arquivo indicado e as 
 **Entrega.** Informe como executar, acionar, pausar e encerrar, onde ficam as preferências e quais janelas ou permissões limitam a rotina.
 Indique o que não se aplica e separe o efeito observado do que depende da máquina do usuário.
 
-## Fronteiras
-- Para código, arquitetura ou testes fora de AutoHotkey, use `stevanato-skill-code`.
-- Para design system, revisão estética avançada ou WCAG de web/app, use `stevanato-skill-ui-dopamine`.
-- Para site ou dado público via navegador/API independente do desktop Windows, use `stevanato-skill-ops`.
+**Prova.** No lugar de lint e typecheck, use a carga e o efeito do passo 2 de `ambiente.md`. `diff_gate.py` só confere comentário, marcador e elisão.

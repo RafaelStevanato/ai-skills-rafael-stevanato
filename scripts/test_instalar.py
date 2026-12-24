@@ -112,6 +112,23 @@ class Caso(unittest.TestCase):
                 self.assertEqual([c.read_text() for c in copias], [antiga])
             self.assertIn("backup nenhum", self.rodar(*args).stdout)
 
+    def test_code_guarda_as_skills_absorvidas(self):
+        self.skill("stevanato-skill-code")
+        base = self.home / ".claude" / "skills"
+        antigas = ("stevanato-skill-autohotkey", "stevanato-skill-rust-windows")
+        for nome in antigas:
+            (base / nome).mkdir(parents=True)
+            (base / nome / "SKILL.md").write_text(SKILL.format(nome=nome, desc="Anterior."))
+        args = ("--plataforma", "claude", "--sem-testes")
+        self.assertEqual(self.rodar(*args, "--simular").returncode, 0)
+        self.assertTrue(all((base / n).is_dir() for n in antigas))
+        r = self.rodar(*args)
+        self.assertEqual(r.returncode, 0, r.stdout)
+        for nome in antigas:
+            self.assertFalse((base / nome).exists())
+            self.assertEqual(len(list(self.backups().glob(f"*/.claude/skills/{nome}/SKILL.md"))), 1)
+        self.assertIn("backup nenhum", self.rodar(*args).stdout)
+
     def test_codex_com_agents_e_move_copia_antiga(self):
         antiga = self.home / ".codex" / "skills" / "alfa-skill"
         antiga.mkdir(parents=True)

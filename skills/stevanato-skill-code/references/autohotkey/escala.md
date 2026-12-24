@@ -33,6 +33,6 @@
 ## Armadilhas
 | Sinal | Causa observada | Prova de correção |
 |---|---|---|
-| Desvio de 3 vezes | A 300%, o mesmo Edit mediu 200 em `GuiControl.GetPos` e 600 em `ControlGetPos`. | Compare as duas medidas com `../assets/compatibilidade.ahk` do passo 2 de `ambiente.md`. Use só uma unidade no cálculo. |
+| Desvio de 3 vezes | A 300%, o mesmo Edit mediu 200 em `GuiControl.GetPos` e 600 em `ControlGetPos`. | Compare as duas medidas com `../../assets/autohotkey/compatibilidade.ahk` do passo 2 de `ambiente.md`. Use só uma unidade no cálculo. |
 | Erro mesmo a 100% | Ao alargar o cliente de 640 para 1280, o centro do botão preso à direita passou de 580 para 1220. A proporção deu 1160, fora do botão. | Refaça a medição depois de redimensionar. Confira o centro sem emitir entrada. |
 | DPI contraditório | Duas janelas de teste no mesmo monitor reportaram 96 e 288 com contextos diferentes. | Repita a leitura após mover a janela. Registre escala real, zoom e monitor testados. Separe dimensões simuladas de ensaio em monitor físico. |

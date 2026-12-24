@@ -1,0 +1,27 @@
+Stevanato Code
+
+Código geral
+  Deriva de ponytail (MIT, texto em LICENSE).
+
+Rust para Windows 11 (references/rust-windows, assets/rust-windows)
+  Síntese original de três aplicativos privados do autor: Kovir Speak, Chimera e
+  Editor. A skill funciona sem acesso a eles e não cita arquivos deles.
+  Speak e Editor fundamentam a base nativa: composição, bandeja, filas,
+  recuperação, janela, camadas, compatibilidade e pacotes de dados.
+  Chimera orienta o cliente web: superfícies, panorama, catálogo, IPC e
+  configuração do Tauri.
+  O módulo glass.rs implementa o material com RectTransform e PathStroke.
+  Não há reprodução de arquivos dos apps, imagens, fontes, marcas ou dados.
+  Nenhuma licença de terceiros acompanha estes materiais originais.
+
+AutoHotkey (references/autohotkey, assets/autohotkey)
+  Material original do autor, com ensaios em AutoHotkey v2 no Windows 11.
+
+Decisões
+  Em 2026-12-24, a direção visual passou para stevanato-skill-ui-dopamine.
+  Esta skill guarda só o que é próprio do Windows.
+  Em 2026-12-24, stevanato-skill-rust-windows e stevanato-skill-autohotkey
+  entraram aqui por decisão do dono: as regras de código valem em toda linguagem.
+  Cada plataforma fica atrás de uma linha da Rota e só abre quando acionada.
+  Em 2026-11-15, o diff_gate.py ficou sem hook: a documentação do host não
+  confirma hook de skill em subagente, e a chave hooks impede o envio ao claude.ai.

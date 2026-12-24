@@ -12,7 +12,7 @@ A aparência segue o padrão da casa. Leia `references/padrao.md`, `references/a
 | Alternativa opaca | Em alto contraste, use as cores do sistema. Sem transparência, arte ou filtro, use ficha sólida, fio e foco nítido. Preserve toda ação. |
 
 ## egui
-- Com arte em PNG, incorpore [glass.rs](../assets/glass.rs) ao módulo visual. Carregue `Glass::from_png` uma vez por arte com o contexto egui e os bytes. Trate erro com a alternativa opaca.
+- Com arte em PNG, incorpore [glass.rs](../../assets/rust-windows/glass.rs) ao módulo visual. Carregue `Glass::from_png` uma vez por arte com o contexto egui e os bytes. Trate erro com a alternativa opaca.
 - Pinte `background` com o painter da área inteira e `pane` com as mesmas coordenadas antes do conteúdo de cada ficha. Recorte os filhos na área interna. O módulo amostra arte estática.
 - O véu de `pane` nasce grafite e o aro nasce branco, com fio de 7% e luz de 17% no alto. Troque o véu pela ficha do tema a 62%. No tema claro, use a tinta escura no aro, com o mesmo alfa, e preto a 12% na sombra.
 - Abra em 1120 × 760 com mínimo de 360 × 460. Abaixo de 760, leve os destinos à base. Para edição densa, parta de 1180 × 780 com mínimo de 840 × 560 e desloque inspetores para abas antes de encolher a ferramenta.

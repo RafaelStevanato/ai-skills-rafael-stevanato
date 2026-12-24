@@ -4,11 +4,13 @@ Use [como instalar](../como-instalar.md) para a configuração atual. A fonte fi
 
 Em 24/12/2026, a skill de UI foi refeita sobre o padrão visual dos aplicativos Kovir: as linhas dela na matriz são históricas.
 
+Na mesma data, as skills de Rust para Windows e de AutoHotkey entraram em Code. A Rota de Code abre cada roteiro só quando o pedido aciona a plataforma.
+
 | Pedido | Entrada atual | Quando aprofundar |
 |---|---|---|
-| Criar app Rust para Windows 11 | [Rust Windows](../skills/stevanato-skill-rust-windows/SKILL.md) | Use o padrão visual da skill de UI em egui ou Tauri. Consulte o guia de Windows ao integrar o sistema |
-| Automatizar janelas ou o Office no Windows | [AutoHotkey](../skills/stevanato-skill-autohotkey/SKILL.md) | Confira escala, foco e permissões ao controlar outro aplicativo |
-| Corrigir ou revisar código | [Code](../skills/stevanato-skill-code/SKILL.md) | Delegação, instruções locais ou resposta extensa |
+| Criar app Rust para Windows 11 | Code, no [roteiro Rust Windows](../skills/stevanato-skill-code/references/rust-windows/roteiro.md) | Use o padrão visual da skill de UI em egui ou Tauri. Consulte o guia de Windows ao integrar o sistema |
+| Automatizar janelas ou o Office no Windows | Code, no [roteiro AutoHotkey](../skills/stevanato-skill-code/references/autohotkey/roteiro.md) | Confira escala, foco e permissões ao controlar outro aplicativo |
+| Criar, corrigir ou revisar código em qualquer linguagem | [Code](../skills/stevanato-skill-code/SKILL.md) | Plataforma da Rota, delegação, instruções locais ou resposta extensa |
 | Criar ou alterar UI, ou diagnosticar conversão | [UI](../skills/stevanato-skill-ui-dopamine/SKILL.md) | Comece pelo padrão visual e pelo [kit web](../skills/stevanato-skill-ui-dopamine/assets/kit/index.html). Aprofunde por tipo de produto, plataforma ou nota |
 | Escrever, reescrever ou conferir texto | [Prosa](../skills/stevanato-skill-prose-ptbr/SKILL.md) | Sinal editorial, risco factual ou conflito de voz |
 | Auditar domínio, trabalhar SEO, publicar no Substack ou criar motion-ad | [Growth](../skills/stevanato-skill-growth-media/SKILL.md) | Abra o guia do check ou o procedimento do canal |

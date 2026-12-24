@@ -39,6 +39,7 @@
 - O instalador copia cada skill e deixa intacto o destino igual (`igual:`). O diretório `agents/` só é copiado no Codex.
 - No Claude Code, `stevanato-skill-improve` vai para `~/.claude/skills/improve/` para habilitar `/improve`. Se a pasta estiver ocupada por outro conteúdo ou por um link, o instalador avisa e usa `~/.claude/skills/stevanato-skill-improve/`. Codex e Gemini usam `stevanato-skill-improve/`.
 - O instalador guarda cópias identificadas como `stevanato-improve` no backup antes de instalar `stevanato-skill-improve`. O atalho `/improve` do Claude continua válido.
+- O instalador também leva ao backup as cópias de `stevanato-skill-autohotkey` e `stevanato-skill-rust-windows`, que agora fazem parte de `stevanato-skill-code`.
 - Se o conflito no Claude Code deixar de existir, a próxima instalação usa `improve/` e guarda a cópia anterior de `stevanato-skill-improve/` no backup.
 - Confira em `backup:` os destinos que o instalador moveu antes de copiar, inclusive links quebrados.
 - Se a skill de UI for atualizada, o destino é trocado inteiro: arquivos que saíram da fonte (`assets/fases/`, `references/botoes.md` e outros) ficam só no backup. Projeto que copiou o molde antigo continua com a cópia dele.

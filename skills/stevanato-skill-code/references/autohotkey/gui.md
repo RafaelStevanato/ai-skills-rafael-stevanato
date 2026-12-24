@@ -5,7 +5,6 @@
    - Pronto quando cada ação tem controle, estado visível e forma de cancelamento.
 2. **Monte o fluxo.**
    - Use `Segoe UI` em tamanho legível e separe título, campos e ação principal pelo peso e pelo espaço.
-   - Use rótulos em português simples que indiquem a ação e seu efeito.
    - Agrupe controles com `Section` e alinhe por `xm`, `ym`, `yp` e margens relativas.
    - Aplique GUI própria de `escala.md` e reserve espaço para o maior texto de estado.
    - Use `Default` para Enter, `&` para mnemônicos distintos e `OnEvent("Escape", ...)` para cancelar ou fechar.

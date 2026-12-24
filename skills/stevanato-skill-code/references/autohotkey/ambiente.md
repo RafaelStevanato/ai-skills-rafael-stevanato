@@ -16,7 +16,7 @@
    if ($LASTEXITCODE -ne 0) { throw "Falha de carga ($LASTEXITCODE)" }
    ```
    - Mantenha o pipe no PowerShell para aguardar o executável gráfico. Leia a primeira falha de carga em stderr. Veja [opções do v2](https://github.com/AutoHotkey/AutoHotkeyDocs/blob/v2/docs/Scripts.htm#validate).
-   - Em outro PC ou ao suspeitar do ambiente, rode `& $ahk /ErrorStdOut=UTF-8 'S\assets\compatibilidade.ahk' 2>&1 | Out-String`. Troque `S` pela pasta desta skill. Exija `ok 1`, `A_IsAdmin=0` e `$LASTEXITCODE` igual a 0 para confirmar a prova sem elevação.
+   - Em outro PC ou ao suspeitar do ambiente, rode `& $ahk /ErrorStdOut=UTF-8 'S\assets\autohotkey\compatibilidade.ahk' 2>&1 | Out-String`. Troque `S` pela pasta desta skill. Exija `ok 1`, `A_IsAdmin=0` e `$LASTEXITCODE` igual a 0 para confirmar a prova sem elevação.
    - Execute o fluxo autorizado com dados de teste e observe o resultado. Use `& $ahk $arquivo` para iniciar o residente sem prender o terminal.
    - Pronto quando a carga passa e o efeito e a parada foram observados ou constam como pendentes. Separe a prova do ambiente da prova no aplicativo real.
 

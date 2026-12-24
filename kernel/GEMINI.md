@@ -4,18 +4,17 @@
 - Aplique as instruções locais ao escopo delas. Confira a raiz, a pasta do alvo e os comandos do projeto antes de editar.
 - Ao instalar ou atualizar `ai-skills-rafael-stevanato`, siga `como-instalar.md` da raiz. Inclua o global de cada plataforma solicitada, salvo pedido de só skills.
 - Use a skill pedida pelo nome. Senão, escolha pela entrega. Desempate por plataforma ou canal específico > formato do texto > código.
-- Carregue só o `SKILL.md` da rota e os trechos do modo acionado. Abra outra skill só por ponteiro explícito ou novo pedido.
+- Carregue só o `SKILL.md` da rota e os trechos do modo acionado. Abra outra skill só por ponteiro explícito, novo pedido ou pela regra abaixo.
+- Some `stevanato-skill-code` à rota sempre que o pedido criar, alterar, revisar, explicar ou planejar código, em qualquer linguagem.
 - Sem rota, resolva diretamente. Se faltar a skill, indique qual e prossiga no que independe dela.
 
 | Entrega ou ação | `stevanato-skill-*` |
 |---|---|
-| Criar app desktop ou de bandeja para Windows 11 em Rust, egui, Tauri ou no padrão Kovir | `stevanato-skill-rust-windows` |
-| AutoHotkey, `.ahk`, atalhos, janelas, DPI, automação do desktop Windows ou Office via COM | `stevanato-skill-autohotkey` |
+| Código, script, app, debug, refatoração, arquitetura, dependências, testes ou API própria em qualquer linguagem. Inclui app Rust para Windows 11 (egui, Tauri, padrão Kovir), AutoHotkey (`.ahk`, atalhos, janelas, DPI, Office via COM) e instruções locais em `AGENTS.md`, `CLAUDE.md` e `GEMINI.md` | `stevanato-skill-code` |
 | Operar navegador, coletar dado público por API, usar `agy`, criar, auditar, avaliar, otimizar ou comprimir skills e instruções globais | `stevanato-skill-ops` |
 | UI, UX, front-end, tela de app em qualquer plataforma, tema, animação, som de interface, microcopy, painel ERP, estudo, landing page, preço, checkout, onboarding, conversão, design system, Figma, WCAG ou slop | `stevanato-skill-ui-dopamine` |
 | Descoberta de site público, SEO, GEO, `llms.txt`, JSON-LD, Substack ou motion-ad para Reels, TikTok, Shorts e Meta | `stevanato-skill-growth-media` |
 | Redigir ou revisar texto, README, doc, mensagem de commit, PR, comentário, roteiro, copy, legenda, post, nome, conceito ou conversa delicada | `stevanato-skill-prose-ptbr` |
-| Código, debug, refatoração, arquitetura, dependências, testes, API própria ou instruções locais em `AGENTS.md`, `CLAUDE.md` e `GEMINI.md` | `stevanato-skill-code` |
 | Somente a pedido direto de `/improve` ou da skill pelo nome. Para "melhore", siga a rota da entrega | `stevanato-skill-improve` |
 ## Execução
 - Confira o estado inicial e preserve alterações alheias. Agrupe buscas com `rg` e leia por faixas, sem reler trechos intactos. Em app Android, leia `~/Android/LEIAME.md`, se existir, e use o SDK, o emulador, o JDK e o Gradle já instalados, sem baixar de novo.

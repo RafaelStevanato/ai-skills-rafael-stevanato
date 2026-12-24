@@ -1,8 +1,8 @@
 # Conteúdo (leia ao criar catálogos, predefinições, coleções ou pacotes)
 | Mudança prevista | Como manter |
 |---|---|
-| Item editorial distribuído com o app | Use um catálogo local tipado e recursos por ID, como no Chimera. Inclua os dados na compilação. Gere lista, busca e detalhe da mesma coleção. |
-| Atualização sem recompilar | Leia um manifesto de dados versionado, como nos pacotes do Editor. Separe a base embarcada dos acréscimos do usuário. Aplique as escolhas pessoais por ID, mesmo após renomear ou reordenar. |
+| Item editorial distribuído com o app | Use um catálogo local tipado e recursos por ID. Inclua os dados na compilação. Gere lista, busca e detalhe da mesma coleção. |
+| Atualização sem recompilar | Leia um manifesto de dados versionado. Separe a base embarcada dos acréscimos do usuário. Aplique as escolhas pessoais por ID, mesmo após renomear ou reordenar. |
 | Cadastro pelo usuário | Reutilize o modelo para incluir, editar, ordenar e remover no fluxo pedido. Mostre o impacto da remoção em referências existentes e ofereça recuperação. |
 | Coleção grande | Indexe metadados primeiro. Carregue mídia só no trecho visível e limite o cache em bytes. Introduza banco apenas com aprovação e necessidade de consulta ou transação. |
 

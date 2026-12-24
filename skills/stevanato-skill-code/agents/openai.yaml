@@ -1,4 +1,4 @@
 interface:
   display_name: "Stevanato Code"
-  short_description: "Código, teste focal e revisão do diff"
+  short_description: "Código em qualquer linguagem, com Rust Windows e AHK"
   default_prompt: "Use $stevanato-skill-code. Corrija a causa deste bug e comprove a mudança mínima."

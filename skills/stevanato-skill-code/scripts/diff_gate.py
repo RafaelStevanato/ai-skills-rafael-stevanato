@@ -18,16 +18,19 @@ TOKEN = {ext: tok for tok, exts in (
     ("#", ".py .sh .rb"),
     ("//", ".js .jsx .mjs .cjs .ts .tsx .go .rs .c .cpp .h .hpp .java .php"),
     ("--", ".sql"),
+    (";", ".ahk"),
 ) for ext in exts.split()}
-LINE = {"#": r"(?:^|\s)#", "//": r"(?<![:\\/])//", "--": r"(?<!-)--"}
+LINE = {"#": r"(?:^|\s)#", "//": r"(?<![:\\/])//", "--": r"(?<!-)--", ";": r"(?:^|\s);"}
 BLOCK = r"|/\*|^\s*\*(?=[\s/*]|$|TODO|FIXME)"
-MARK = {"#": LINE["#"], "//": LINE["//"] + BLOCK, "--": LINE["--"] + BLOCK}
+MARK = {"#": LINE["#"], "//": LINE["//"] + BLOCK, "--": LINE["--"] + BLOCK, ";": LINE[";"] + BLOCK}
 DOCS = {"CLAUDE.md", "AGENTS.md", "GEMINI.md", "SKILL.md"}
 MANIFEST = re.compile(r"package\.json|pyproject\.toml|requirements.*\.txt|Cargo\.toml|go\.mod|Gemfile|composer\.json")
 TEST = re.compile(r"(^|/)(tests?|__tests__|spec)/|[._](test|spec)\.|(^|/)test_[^/]+$")
 QUOTED = re.compile(r'"(?:\\.|[^"\\])*"|(?<!\w)(?:[rRbBfFuU]{1,2})?\'(?:\\.|[^\'\\])*\'|`(?:\\.|[^`\\])*`')
+# motivo: no AutoHotkey o escape é a crase, e a barra invertida antes da aspa fecha a string
+QUOTED_AHK = re.compile(r'"(?:`.|[^"`])*"|\'(?:`.|[^\'`])*\'')
 PREFIX = re.compile(r"(motivo|invariante|custo|contorno|BRIEF):")
-DIRECTIVE = re.compile(r"[!/]|noqa|nosec|type:|pylint|pyright|pragma|mypy|ruff|fmt:|isort|shellcheck|eslint|biome|prettier|rubocop|@ts-|istanbul|c8 |go:|\+build|nolint|SPDX|Copyright|-\*-|frozen_string_literal", re.I)
+DIRECTIVE = re.compile(r"[!/]|@Ahk2Exe|noqa|nosec|type:|pylint|pyright|pragma|mypy|ruff|fmt:|isort|shellcheck|eslint|biome|prettier|rubocop|@ts-|istanbul|c8 |go:|\+build|nolint|SPDX|Copyright|-\*-|frozen_string_literal", re.I)
 NOUN = r"(code|file|function|class|method|implementation|component|logic|import)s?|c[oó]digos?|arquivos?|funç[ãõ][oe]s?|classes?|m[eé]todos?|implementaç[ãõ][oe]s?|componentes?|l[oó]gica"
 DET = r"existing|rest of( the)?|remaining|unchanged|omitted|same|previous|other|(resto|restante) d[oa]s?|demais"
 AUX = r"is|are|was|were|be|remains?|stays?|kept|left|here|still|the|same|all|and|permanecem?|ficam?|seguem?|est[aá]|est[aã]o|[eé]|s[aã]o|aqui"
@@ -50,9 +53,11 @@ def scan(path, lines):
     tok, out = TOKEN.get(Path(path).suffix), []
     for n, raw in lines if tok else ():
         raw = raw[:5000]  # custo: QUOTED é quadrático em linha longa com aspa sem fecho; o que passa de 5000 caracteres fica sem leitura
-        code = QUOTED.sub("", raw)
+        code = (QUOTED_AHK if tok == ";" else QUOTED).sub("", raw)
         mark = re.search(MARK[tok], code)
         alvos = {"bruto": raw, "comentário": code[mark.start():] if mark else ""}
+        if tok == ";":  # motivo: ";[...a]" é código válido em JavaScript, então só o .ahk lê ";" como comentário
+            alvos["código"] = re.sub(r"(^|\s);", r"\1//", code)
         hits = [(nivel, rotulo) for nivel, rotulo, alvo, rx in RULES
                 if (alvo != "teste" or TEST.search(path)) and rx.search(alvos.get(alvo, code))]
         comment = re.search(LINE[tok] + "(.*)", code)

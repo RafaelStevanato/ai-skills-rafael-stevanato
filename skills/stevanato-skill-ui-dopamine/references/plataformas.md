@@ -16,7 +16,7 @@ Porte regra, medida e tom, nunca o CSS. Gere os tons com `python3 "S/scripts/ton
 - Carregue a fonte com pesos 450 e 650 e texto com gama linear. Meça cada linha em 100, 125, 150 e 200% de escala.
 - Prefira a moldura do sistema. Se a barra de título for própria, ela segue o tema, preserva arrastar, dois cliques, encaixe do Windows e os três botões do sistema.
 - Janela abaixo de 760: destinos embaixo e faixa de 48 no alto.
-- Compilação, bandeja e instalador: `stevanato-skill-rust-windows`.
+- Compilação, bandeja e instalador: roteiro Rust Windows de `stevanato-skill-code`.
 ## Tauri
 - Copie o kit web. O WebView2 aceita desfoque, `popover`, `dialog` e `@property`.
 - Ponha `data-tauri-drag-region` na régua, fora dos controles. O kit aceita janela a partir de 360 de largura.

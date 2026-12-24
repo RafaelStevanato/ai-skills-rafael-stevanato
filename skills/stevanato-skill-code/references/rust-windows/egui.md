@@ -8,8 +8,8 @@
 | Executável | Use `#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]` no binário gráfico. Incorpore o ícone no EXE por recurso `.ico` e use a mesma arte RGBA no viewport e na bandeja. Preserve o diagnóstico de erro de abertura. |
 
 ## Base reproduzível
-Use o conjunto compatível dos projetos como ponto de partida. Preserve versões locais compatíveis. Ao atualizar, confira a árvore para evitar duplicar egui ou wgpu.
-- Em `rust-toolchain.toml`, fixe uma cadeia disponível e compatível com o lock. Esta combinação foi verificada nos projetos.
+Ponto de partida só de app novo, compilado em conjunto. Em projeto existente, preserve as versões locais. Ao atualizar, confira a árvore para evitar duplicar egui ou wgpu.
+- Em `rust-toolchain.toml`, fixe uma cadeia disponível e compatível com o lock.
 ```toml
 [toolchain]
 channel = "1.100.1-x86_64-pc-windows-msvc"

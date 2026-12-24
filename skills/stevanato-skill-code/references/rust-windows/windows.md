@@ -12,7 +12,9 @@
 | Credenciais | Use o Credential Manager do usuário ou DPAPI no escopo do usuário para blobs locais. Exclua segredos de preferências, eventos, logs e argumentos. Ao recuperar uma cópia antiga, exija nova autorização para vínculos sensíveis. |
 | Encerramento | Interrompa a admissão de tarefas. Cancele ou conclua o trabalho pendente e confirme gravações antes de encerrar. Libere listeners e workers sem bloquear o processamento de mensagens. |
 
-## Armadilhas observadas no Editor
-- O primeiro fechamento imediato no ensaio de painéis exigiu término forçado. A repetição fechou normalmente após o processamento. Confirme a conclusão pelo estado da tarefa antes de fechar.
-- O ciclo 38 parou com `0x88890004`. Após a correção, a saída reabriu nos ciclos 38 e 175. Distinga invalidação do dispositivo de erro de arquivo e cancelamento.
-- A auditoria encontrou a comparação de revisão antes da trava. Simule dois escritores sobre a mesma revisão e confirme a recusa do segundo sem alterar o arquivo.
+## Armadilhas
+| Sintoma | Causa observada | Ação |
+|---|---|---|
+| O app só fecha à força | A janela fechou com uma tarefa recém-iniciada ainda pendente. | Confirme a conclusão pelo estado da tarefa antes de fechar. |
+| Som para com `0x88890004` | O dispositivo de áudio foi invalidado no meio do uso. | Reabra a saída. Não trate como erro de arquivo nem cancelamento. |
+| Dois escritores gravam por cima | A revisão foi comparada antes da trava. | Compare sob a trava. Simule dois escritores na mesma revisão e confirme a recusa do segundo sem alterar o arquivo. |

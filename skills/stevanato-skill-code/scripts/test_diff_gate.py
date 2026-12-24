@@ -59,6 +59,13 @@ CASES = [
     ("a.sql", "SELECT 1;--TODO", ["FALHA placeholder"]),
     ("a.ts", "// other methods return the value unchanged", ["REVISE comentário sem prefixo"]),
     ("a.py", "# demais arquivos permanecem inalterados", ["FALHA elisão"]),
+    ("a.ahk", "Sleep 50 ; TODO", ["FALHA placeholder"]),
+    ("a.ahk", "; ... código existente ...", ["FALHA elisão"]),
+    ("a.ahk", 'pasta := "C:\\dados\\" ; incrementa', ["REVISE comentário sem prefixo"]),
+    ("a.ahk", 'MsgBox("diz `" ; TODO")', []),
+    ("a.ahk", ":T:;soma::1+1=2", []),
+    ("a.ahk", ";@Ahk2Exe-SetName Painel", []),
+    ("a.js", ";[...existing, ...added].forEach(save)", []),
     ("README.md", "TODO", []),
     ("a.ts", "// BRIEF: cliente pediu o roxo da marca", []),
 ]

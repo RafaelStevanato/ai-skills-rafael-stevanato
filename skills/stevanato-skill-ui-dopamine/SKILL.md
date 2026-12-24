@@ -28,7 +28,7 @@ license: Apache-2.0 (LICENSE-APACHE) e fonte disponível RCD com veto a apostas 
 | EVALUATE | Nota de slop, design genérico ou com cara de IA (URL, print, código, Figma) | `references/avaliacao.md` |
 - "Revise meu design": slop, IA, genérico, nota ou índice -> EVALUATE. Usabilidade ou crítica -> SYSTEM papel 6. Acessibilidade -> papel 8. Sem sinal, pergunte qual.
 - Ajuste de um componente: leia só o trecho de `padrao.md` ou `acao.md` que trata dele e a prova de `build.md`.
-- Texto corrido e copy longa -> `stevanato-skill-prose-ptbr`. App novo em Rust para Windows -> `stevanato-skill-rust-windows`, que usa o padrão daqui.
+- Texto corrido e copy longa -> `stevanato-skill-prose-ptbr`. Código de qualquer tela -> some `stevanato-skill-code`, que também guarda o roteiro de app Rust para Windows.
 - Instale hook do gate ou do veto só com aprovação e `references/hooks.md`.
 
 ## Quem vence
