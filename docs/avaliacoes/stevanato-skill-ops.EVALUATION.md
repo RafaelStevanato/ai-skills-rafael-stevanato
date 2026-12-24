@@ -23,7 +23,7 @@ As notas refletem leitura técnica. Não houve medição de disparo automático 
 # Skill Evaluation: stevanato-skill-ops
 
 > Evaluated: 2026-11-17
-> Source: /home/rafael-stevanato/Área de trabalho/Global/Nova versão/Stevanato AI Agents Skills/Claude/stevanato-skill-ops/
+> Source: ~/Área de trabalho/Global/Nova versão/Stevanato AI Agents Skills/Claude/stevanato-skill-ops/
 > Evaluator: skill-evaluation v2.1.0 (legada, `~/.claude/skills/skill-evaluation`)
 > Framework: [Anthropic Skill Best Practices](https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills) + Matt Pocock's [writing-great-skills](https://www.youtube.com/watch?v=UNzCG3lw6O0)
 

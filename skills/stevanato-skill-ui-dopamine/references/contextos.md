@@ -1,16 +1,6 @@
-# Contextos de design (leia quando avaliar uma página e precisar ajustar pontuação ou exclusões por contexto)
-Use na EVALUATE para ajuste de pontuação e para exclusões `motivo: CONTEXT: <justificativa>` (regras em `references/exclusoes.md`).
-IDs de tell: `references/tells-c-t-w-k.md` (C, T, W, K) e `references/tells-l-m-x.md` (L, M, X).
-Defina `context` como `landing`, `saas`, `editorial`, `ecommerce` ou `auto`.
-S1 e S7 não são tells do catálogo: são elementos do eixo 7 (signature), definidos em `references/premium.md`.
-## Como usar
-1. Identifique o contexto antes da varredura; com `auto`, use as heurísticas de detecção no fim deste arquivo.
-2. Aplique os pesos de prioridade: trate os tells Priority como mais danosos no contexto.
-3. Aplique as tolerâncias só na EVALUATE: exclua tells da tabela Tolerance com justificativa mais leve | documente cada exclusão.
-4. Use `motivo: CONTEXT: <justificativa>` só para tells da tabela Tolerance do contexto ativo.
-5. Anote tells específicos de contexto: alguns padrões só são tell em certos contextos.
-Escopo das tolerâncias, BUILD e SYSTEM: mantenha o banimento total de eyebrows, kickers, pills decorativas (K2, K20, L5, L6) e em dashes (W1).
-Escopo das tolerâncias, BUILD: use os tells Priority e a Guidance como restrições de design.
+# Contextos de design (leia ao avaliar, para ajustar peso e tolerância)
+Defina `context` como `landing`, `saas`, `editorial`, `ecommerce` ou `auto`. Priority pesa mais no contexto. Tolerance aceita exclusão `motivo: CONTEXT:` com justificativa (`references/pontuacao.md`).
+Tolerância vale só na EVALUATE, nunca como licença para criar. S1 e S7 são elementos do eixo 7 (`references/premium.md`).
 ## Landing Page / Marketing (`landing`)
 - L1 Default hero stack (Priority) -> o hero É a página: hero genérico afunda tudo.
 - L2 Split hero (Priority) -> mesmo motivo: o esqueleto é reconhecível de imediato.
@@ -33,7 +23,7 @@ Escopo das tolerâncias, BUILD: use os tells Priority e a Guidance como restriç
 - L3 Three-tier pricing preset (Priority) -> a página de preço É o pitch do produto.
 - L15 SaaS meta-skeleton (Priority) -> o clone Stripe/Linear/Vercel é o slop de SaaS mais comum.
 - K1 Icon-pack icons (Tolerance) -> ícones de UI de sistema são esperados em UI de produto.
-- K13 Hairline borders (Tolerance) -> padrão de UI legítimo para separar cards.
+- K13 Hairline borders (Tolerance) -> fio entre linhas e em volta de ficha é legítimo.
 - T4 Mono as house voice (Tolerance) -> aceitável para código, dados e timestamps em UI de produto.
 - K7 App window mock (Tolerance) -> legítimo se mostrar UI de produto real, não filler.
 - Eixo Execution (6) -> dê mais peso: execução impecável compensa layout genérico | classifique alinhamento quebrado, falha de contraste e dead controls como fatais.
@@ -67,15 +57,8 @@ Escopo das tolerâncias, BUILD: use os tells Priority e a Guidance como restriç
 - K23 e W3 -> classifique como efetivamente críticos | use badges de pagamento, selos de segurança e logos de clientes reais.
 - K14 -> julgue pela realidade: fim de promoção real é legítimo | countdown evergreen falso é slop manipulador | documente qual caso se aplica.
 - Eixo Execution (6) -> trate como crítico para conversão: classifique problemas de alinhamento, falhas de contraste e estados confusos como falhas de negócio.
-## Páginas multi-contexto
-Trate página mista (SaaS + blog editorial; e-commerce + lookbooks estilo revista) em 3 passos: 1) identifique o contexto primário: o trabalho principal da página | 2) troque o contexto por seção, com tolerâncias diferentes por seção |
-3) documente no relatório cada seção avaliada sob contexto não padrão.
-Exemplo: abra com "> Context: `saas` (primary), `editorial` for Blog section" e preencha o Section Ledger:
-| Section | Context | Verdict | ... |
-|---------|---------|---------|-----|
-| Hero | saas | SUSPICIOUS | ... |
-| Features | saas | CLEAN | ... |
-| Blog | editorial | INFLATED | ... |
+## Página mista
+Escolha o contexto primário pelo trabalho da página, troque por seção quando preciso e anote no Section Ledger a seção avaliada sob outro contexto.
 ## Heurísticas de detecção de contexto
 `context: auto` é o padrão | use estes sinais:
 - `saas`: pricing cards com tiers | CTAs "Start free trial", "Book demo" | pricing cards, feature grids, integrations.

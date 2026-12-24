@@ -2,12 +2,14 @@
 
 Use [como instalar](../como-instalar.md) para a configuração atual. A fonte fica em `kernel/` e `skills/`. A matriz abaixo registra a consolidação original. Os caminhos e versões da época não orientam a instalação.
 
+Em 24/12/2026, a skill de UI foi refeita sobre o padrão visual dos aplicativos Kovir: as linhas dela na matriz são históricas.
+
 | Pedido | Entrada atual | Quando aprofundar |
 |---|---|---|
-| Criar app Rust para Windows 11 | [Rust Windows](../skills/stevanato-skill-rust-windows/SKILL.md) | Use Premium Glass em egui ou Tauri. Consulte o guia de Windows ao integrar o sistema |
+| Criar app Rust para Windows 11 | [Rust Windows](../skills/stevanato-skill-rust-windows/SKILL.md) | Use o padrão visual da skill de UI em egui ou Tauri. Consulte o guia de Windows ao integrar o sistema |
 | Automatizar janelas ou o Office no Windows | [AutoHotkey](../skills/stevanato-skill-autohotkey/SKILL.md) | Confira escala, foco e permissões ao controlar outro aplicativo |
 | Corrigir ou revisar código | [Code](../skills/stevanato-skill-code/SKILL.md) | Delegação, instruções locais ou resposta extensa |
-| Alterar UI ou diagnosticar conversão | [UI](../skills/stevanato-skill-ui-dopamine/SKILL.md) | Mudança estrutural, vários componentes ou nota |
+| Criar ou alterar UI, ou diagnosticar conversão | [UI](../skills/stevanato-skill-ui-dopamine/SKILL.md) | Comece pelo padrão visual e pelo [kit web](../skills/stevanato-skill-ui-dopamine/assets/kit/index.html). Aprofunde por tipo de produto, plataforma ou nota |
 | Escrever, reescrever ou conferir texto | [Prosa](../skills/stevanato-skill-prose-ptbr/SKILL.md) | Sinal editorial, risco factual ou conflito de voz |
 | Auditar domínio, trabalhar SEO, publicar no Substack ou criar motion-ad | [Growth](../skills/stevanato-skill-growth-media/SKILL.md) | Abra o guia do check ou o procedimento do canal |
 | Operar navegador, auditar skill ou usar agy | [Ops](../skills/stevanato-skill-ops/SKILL.md) | Aplique as Paradas mesmo com API |

@@ -4,4 +4,8 @@
 - Edite as fontes em `skills/` e `kernel/`. Não edite cópias instaladas.
 - Ao mudar as regras comuns, sincronize o trecho anterior à última seção de cada arquivo em `kernel/`. Preserve a seção específica da plataforma.
 - Para verificar os globais, rode `python3 -B skills/stevanato-skill-ops/scripts/doc_gate.py --kernel --largura kernel`.
+- Ao mudar o padrão visual, atualize `references/padrao.md` ou `references/acao.md` de `stevanato-skill-ui-dopamine`, o kit em `assets/kit/` e os testes no mesmo lote. As outras skills apontam para ele, sem copiar regra.
+- Para verificar a skill de UI, rode `python3 -B skills/stevanato-skill-ui-dopamine/scripts/test_slop_scan.py` e abra no navegador os dois `*.test.html` da mesma pasta: o título mostra `ok N`.
+- Para verificar os documentos de uma skill, rode `python3 -B skills/stevanato-skill-ops/scripts/doc_gate.py --largura skills/<nome>`.
+- Repositório público: não grave código, caminho nem tela de app privado, nem dado pessoal.
 - Para verificar a instalação em uma pasta temporária, rode `python3 -B scripts/test_instalar.py`.

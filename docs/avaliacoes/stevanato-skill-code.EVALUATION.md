@@ -22,7 +22,7 @@ As notas refletem leitura técnica. Não houve medição de disparo automático 
 # Skill Evaluation - stevanato-skill-code
 
 > Evaluated: 2026-11-15
-> Source: /home/rafael-stevanato/Área de trabalho/Global/Nova versão/Stevanato AI Agents Skills/Claude/stevanato-skill-code
+> Source: ~/Área de trabalho/Global/Nova versão/Stevanato AI Agents Skills/Claude/stevanato-skill-code
 > Evaluator: skill-evaluation v2.1.0
 > Framework: [Anthropic Skill Best Practices](https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills) + Matt Pocock's [writing-great-skills](https://www.youtube.com/watch?v=UNzCG3lw6O0)
 
@@ -39,7 +39,7 @@ Histórico de notas independentes nesta data, 1 avaliador novo por versão: v1 6
 | Files | 5 |
 | Criteria scored / N/A | 15 scored, 3 N/A |
 
-Comando usado: `python3 /home/rafael-stevanato/.claude/skills/skill-evaluation/scripts/score.py --fail-below 80 1:88:2 2:78:2 3:90:1 4:85:2 5:74:2 6:65:1 7:88:2 8:88:2 9:86:2 10:80:2 11:55:1 12:76:2 13:72:1 14:86:1 15:NA:1 16:NA:1 17:88:1 18:NA:1`
+Comando usado: `python3 ~/.claude/skills/skill-evaluation/scripts/score.py --fail-below 80 1:88:2 2:78:2 3:90:1 4:85:2 5:74:2 6:65:1 7:88:2 8:88:2 9:86:2 10:80:2 11:55:1 12:76:2 13:72:1 14:86:1 15:NA:1 16:NA:1 17:88:1 18:NA:1`
 
 Saída literal:
 

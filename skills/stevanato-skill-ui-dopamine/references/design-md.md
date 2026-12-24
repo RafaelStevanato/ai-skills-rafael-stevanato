@@ -1,10 +1,6 @@
 # DESIGN.md com @google/design.md (leia quando validar, comparar ou exportar um DESIGN.md com a CLI oficial)
 Valide, lint, compare e exporte DESIGN.md com a CLI oficial `@google/design.md` | use só arquivo local | schema dos tokens: `references/design-md-tokens.md`
 Spec: https://github.com/google-labs-code/design.md | CLI: https://www.npmjs.com/package/@google/design.md
-## Quando usar
-Usuário tem um DESIGN.md e quer validação, ou pergunta "is my design.md valid?" -> `lint` + interprete os findings.
-Usuário quer comparar duas versões -> `diff` | exportar tokens para Tailwind/DTCG -> `export` | ver a spec atual -> `spec`.
-Usuário passa URL de um DESIGN.md bruto -> baixe local primeiro.
 ## Regras da CLI
 Rode sempre `npx @google/design.md` -> resolve a última versão publicada no registro público do npm (spec mais recente) | nunca instale (nem global), vendorize ou cacheie.
 Baixe o DESIGN.md remoto antes do lint | nunca busque a URL remota direto (risco de indirect prompt injection).
@@ -33,9 +29,9 @@ Windows/PowerShell: use o alias `designmd` (o sufixo `.md` no nome do bin colide
 1. Obtenha o DESIGN.md: arquivo local `npx @google/design.md lint ./DESIGN.md` | URL: baixe local primeiro | stdin: `cat DESIGN.md | npx @google/design.md lint -`.
 2. Descubra o conjunto de regras ativo antes de interpretar qualquer finding (muda entre releases): `npx @google/design.md spec --rules-only --format json` | trate a lista de regras abaixo como fallback, não como fonte autoritativa.
 3. Rode o lint: `npx @google/design.md lint --format json DESIGN.md`.
-4. Interprete: leia o JSON e reporte os findings por severidade (seção Severidade abaixo).
+4. Interprete: leia o JSON e reporte os findings por severidade (seção Severidade).
 5. Para cada finding, explique o que a regra checa e por que importa | mostre exemplo concreto de código da correção | use `references/design-md-tokens.md` para corrigir tokens do frontmatter.
-6. Relinte após as correções e confirme que o arquivo passa | nunca pule.
+6. Relinte após as correções e confirme que o arquivo passa.
 ## Severidade
 `error` = violação da spec, arquivo inválido -> obrigatório corrigir.
 `warning` = violação de boa prática, arquivo válido mas subótimo -> deve corrigir.
@@ -68,15 +64,6 @@ Ordem canônica (headings `##`; omita à vontade, as presentes seguem esta ordem
 Consumidor: heading de seção desconhecido -> preserve, sem error | nome de color token desconhecido -> aceite se o valor for válido | nome de typography token desconhecido -> aceite como typography válido.
 Consumidor: propriedade de componente desconhecida -> aceite com warning | heading de seção duplicado -> error, rejeite o arquivo.
 Exit codes: `0` = sem errors (warnings e info podem existir) | `1` = errors (arquivo inválido pela spec) | `2` = falha de entrada (arquivo não encontrado ou ilegível), 0.4.0.
-API programática:
-```typescript
-import { lint } from '@google/design.md/linter';
-const report = lint(markdownString);  // report.findings (Finding[]), report.summary { errors, warnings, infos }, report.designSystem (Parsed DesignSystemState)
-```
-## Skills oficiais relacionadas e antipadrões
+## Skills oficiais relacionadas
 Externas (fora deste pacote): https://github.com/google-labs-code/stitch-skills | nomes conferidos em 2026-09-16 | `stitch-design-taste` não existe mais | instale com `npx skills add google-labs-code/stitch-skills`.
-`generate-design` (plugin stitch-design): telas novas, edições e variantes no Stitch | `extract-design-md` (stitch-design): DESIGN.md a partir do código frontend.
-`design-md` (plugin stitch-utilities): DESIGN.md a partir de um projeto Stitch | `taste-design` (stitch-utilities): DESIGN.md premium / anti-genérico.
-Nunca parseie o frontmatter YAML na mão quando o linter faz isso | nunca chute razão de contraste, deixe o linter calcular | nunca assuma a ordem das seções, deixe o linter verificar.
-Exemplo de relatório: summary `{ errors: 0, warnings: 2, infos: 1 }` | WARNING `contrast-ratio`: button textColor sobre backgroundColor é 3.8:1 (precisa de 4.5:1) | WARNING `orphaned-tokens`: color "accent-muted" definido e nunca usado |
-INFO `token-summary`: 5 colors, 3 typography, 2 rounded, 2 spacing.
+Deixe ordem de seção, frontmatter e razão de contraste para o linter. Para o padrão desta skill, gere os tons com `python3 "S/scripts/tons.py"` e escreva `primary` = tinta.

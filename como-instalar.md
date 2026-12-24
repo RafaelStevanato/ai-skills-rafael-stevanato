@@ -41,6 +41,7 @@
 - O instalador guarda cópias identificadas como `stevanato-improve` no backup antes de instalar `stevanato-skill-improve`. O atalho `/improve` do Claude continua válido.
 - Se o conflito no Claude Code deixar de existir, a próxima instalação usa `improve/` e guarda a cópia anterior de `stevanato-skill-improve/` no backup.
 - Confira em `backup:` os destinos que o instalador moveu antes de copiar, inclusive links quebrados.
+- Se a skill de UI for atualizada, o destino é trocado inteiro: arquivos que saíram da fonte (`assets/fases/`, `references/botoes.md` e outros) ficam só no backup. Projeto que copiou o molde antigo continua com a cópia dele.
 - Use a pasta `~/.stevanato-backup/<data-hora>-<sufixo>/` indicada no resumo. O sufixo separa instalações feitas no mesmo segundo.
 - Codex: o instalador move a cópia antiga de `~/.codex/skills/<nome>` para o backup, porque o Codex lê `~/.codex/skills` e `~/.agents/skills` e mostraria a skill 2 vezes.
 - No Gemini, a instalação padrão grava `~/.gemini/GEMINI.md` e move `~/.gemini/config/GEMINI.md` para o backup para evitar regras duplicadas.
@@ -67,7 +68,7 @@
 ## 7. Opcional: só com "sim" do usuário para cada item
 **Hooks** (gate automático). A instalação muda a configuração do usuário. Os 3 arquivos abaixo descrevem o hook do Claude Code. No Codex e no Antigravity, instale só o hook cujo arquivo dá o formato daquele host. Nunca copie hook de outra plataforma (formato e nome de ferramenta mudam).
 - Filtro PT-BR após cada gravação: `references/hook.md` de `stevanato-skill-prose-ptbr`.
-- Gate de UI e veto a apostas: `references/hooks.md` de `stevanato-skill-ui-dopamine`.
+- Gate de UI e veto a apostas: `references/hooks.md` de `stevanato-skill-ui-dopamine`. Quem já tem o hook não muda nada: o caminho e o comando são os mesmos, só as regras do gate mudaram.
 - Gate de documento de instrução: `references/hooks.md` de `stevanato-skill-ops`.
 
 **Skills antigas** (o kernel novo não chama mais nenhuma delas, mas a descrição delas segue carregada e disputa o gatilho com as novas):

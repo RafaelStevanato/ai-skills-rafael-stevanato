@@ -6,7 +6,7 @@
 - **Fonte legada global:** `~/.claude/CLAUDE.md` e `~/.codex/AGENTS.md` (vivos; idênticos ao original, conferido por `cmp` antes da reescrita; toda linha `CLAUDE.md:N` ou `AGENTS.md:N` abaixo aponta para eles); não implante o kernel novo (`../Antigas/CLAUDE.md`, `../Antigas/AGENTS.md`) antes
   do fim da Skill 5/5 e da aprovação do usuário (seção 4).
 - **Fonte legada das skills:** `~/.claude/skills/<nome>` (base de toda fusão); variantes `-codex` em `~/.agents/skills` (9 skills) e `~/.codex/skills` (`caveman`, `ponytail`); variantes `-gemini` em `~/.gemini/config/skills`; as cópias divergem entre si.
-- **Destino:** raiz `R` = `/home/rafael-stevanato/Área de trabalho/Global/Nova versão/Stevanato AI Agents Skills` (pasta `Nova versão` com v minúsculo); fonte em `R/Claude/<skill>/` -> espelhos em `R/Codex/<skill>/` (com `agents/openai.yaml` no padrão das variantes `-codex`) e
+- **Destino:** raiz `R` = `~/Área de trabalho/Global/Nova versão/Stevanato AI Agents Skills` (pasta `Nova versão` com v minúsculo); fonte em `R/Claude/<skill>/` -> espelhos em `R/Codex/<skill>/` (com `agents/openai.yaml` no padrão das variantes `-codex`) e
   `R/Gemini/<skill>/`, adaptando só nome de ferramenta e caminho padrão -> instale em `~/.claude/skills/<skill>/` e `~/.codex/skills/<skill>/`.
 - **Kernel retém:** hierarquia de conflito | tabela de 5 gatilhos | orquestração (`gpt-6.1-sol`, `agy` headless e guarda) | doutrina Ponytail | Caveman Ultra | testes cirúrgicos | frase `"Pode compactar o contexto para continuarmos o desenvolvimento."` | higiene PT-BR base | prefixos
   `motivo:`, `invariante:`, `custo:`, `contorno:`.

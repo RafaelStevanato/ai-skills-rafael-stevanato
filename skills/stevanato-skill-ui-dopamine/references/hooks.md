@@ -10,4 +10,4 @@ Troque `S` pelo caminho absoluto da pasta da skill. Os 2 blocos entram na chave 
 ```
 - Prove antes de confiar: escreva 1 arquivo `.tsx` com `hover:-translate-y-1` e confira que o achado volta; envie 1 prompt com a palavra "cassino" e confira o bloqueio.
 - Falso positivo do veto: só o usuário cria `.rcd-boundary-ok` na raiz do projeto.
-- Confirmado para `PostToolUse`: o Claude Code aplica o hook ao `Write` de subagente (ensaio em `references/hooks.md` de `stevanato-skill-ops`); `PreToolUse` e `UserPromptSubmit` seguem sem prova. Com ou sem hook, o passo 4 de `references/build.md` e o veto do `SKILL.md` continuam obrigatórios.
+- Confirmado para `PostToolUse`: o Claude Code aplica o hook ao `Write` de subagente (ensaio em `references/hooks.md` de `stevanato-skill-ops`); `PreToolUse` e `UserPromptSubmit` seguem sem prova. Com ou sem hook, a prova de `references/build.md` e o veto do `SKILL.md` continuam obrigatórios.

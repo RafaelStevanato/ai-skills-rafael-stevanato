@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR" data-chave="vitrola-site" data-cor="cobre" data-sons="nao">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vitrola · página de referência</title>
+<meta name="description" content="Exemplo de landing page montada com o kit. Produto inventado.">
+<link rel="stylesheet" href="kit.css">
+<style>
+  /* Composição da página de venda do exemplo Vitrola. Topo, seções, preço, dúvidas e pé vêm de kit.css */
+  .abertura { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: center; gap: 40px; min-height: min(660px, 100vh - 78px); overflow: hidden; }
+  .abertura h1 { font-size: 48px; line-height: 54px; letter-spacing: -.015em; text-wrap: balance; }
+  .abertura .fato { margin: 16px 0 28px; font-size: 17px; line-height: 26px; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+  .cena { position: relative; height: 520px; }
+  .vinil { position: absolute; top: 0; left: 90px; width: 520px; aspect-ratio: 1; border-radius: 50%;
+    background: conic-gradient(from 24deg, transparent 0 8%, rgb(255 255 255 / .16) 13%, transparent 19% 46%, rgb(255 255 255 / .09) 54%, transparent 62%), repeating-radial-gradient(circle, #131316 0 2px, #1d1d21 2.5px 4px); /* motivo: sulcos e reflexo do vinil, a peça focal */
+    box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 24px 60px var(--sombra); }
+  .vinil::after { content: ""; position: absolute; inset: 33%; border-radius: 50%; background: radial-gradient(circle, #17171a 0 7%, transparent 0), oklch(.62 .085 48); /* motivo: selo do disco, arte do produto */ }
+  .cena > .ficha { position: absolute; left: 0; bottom: 18px; width: min(440px, 100%); padding: 16px 22px 20px; background: light-dark(color-mix(in oklab, var(--ficha) 94%, transparent), color-mix(in oklab, var(--ficha) 78%, transparent)); }
+  .onda-som { width: 100%; height: 120px; margin-top: 8px; stroke-width: 3; }
+  .onda-som path + path { stroke-dasharray: 4 5; stroke-width: 2; opacity: .8; }
+  .lado { display: flex; gap: 4px; margin-top: 28px; }
+  .lado > li { min-width: 0; padding: 14px 0 0; border-top: 4px solid var(--chama); }
+  .lado b, .lado small { display: block; padding-right: 8px; }
+  .guarda { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 64px; }
+  .guarda p { margin-top: 12px; font-size: 16px; line-height: 26px; color: var(--apoio); }
+  .guarda h2 { font-size: 28px; line-height: 36px; letter-spacing: -.01em; text-wrap: balance; }
+  .fecho { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+  @container tela (width < 900px) { .abertura, .guarda { grid-template-columns: minmax(0, 1fr); gap: 28px; } .abertura { padding-top: 24px; } .cena { height: 420px; } .vinil { left: 160px; } }
+  @container tela (width < 760px) {
+    .abertura { gap: 20px; } .abertura h1 { font-size: 36px; line-height: 42px; } .acoes > .botao, .fecho > .botao { flex: 1 0 100%; }
+    .cena { height: 340px; } .vinil { left: 70px; width: 360px; }
+    .lado { display: grid; gap: 0; } .lado > li { display: flex; justify-content: space-between; align-items: center; min-height: 50px; padding: 0 0 0 14px; border-top: 0; border-left: 3px solid var(--chama); }
+  }
+</style>
+<script src="kit.js"></script>
+</head>
+<body>
+<div class="fundo" aria-hidden="true"><canvas id="onda"></canvas></div>
+<div class="pagina">
+  <header class="topo">
+    <a class="nome" href="#inicio">
+      <svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="19" cy="23" r="15"/><circle cx="19" cy="23" r="10" opacity=".45"/><circle cx="19" cy="23" r="4.5" style="fill:var(--chama);stroke:none"/><path d="M37 5v14l-9 8.5"/><circle cx="37" cy="5" r="2.2" style="fill:currentColor"/></svg>
+      Vitrola</a>
+    <a href="#cortes">Como corta</a><a href="#preco">Preço</a><a href="#duvidas">Dúvidas</a>
+    <a class="capsula" href="#entrar">Entrar</a>
+  </header>
+  <main>
+    <section class="abertura" id="inicio">
+      <div data-calma>
+        <h1>Seus discos viram arquivos, faixa por faixa</h1>
+        <p class="fato">Ponha a agulha no começo do lado. A Vitrola grava, corta no silêncio e guarda cada música com o nome certo.</p>
+        <div class="acoes"><a class="botao principal" href="#baixar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-7a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>Digitalizar o primeiro lado</a><a class="botao" href="#cortes">Ver um lado cortado</a></div>
+      </div>
+      <div class="cena">
+        <div class="vinil" aria-hidden="true"></div>
+        <div class="ficha"><b>Lado B de Dunas</b> <small>5 faixas, 21 min 40 s</small>
+          <svg class="onda-som" role="img" aria-label="Som do lado B com quatro cortes no silêncio" viewBox="0 0 700 180" preserveAspectRatio="none">
+            <path d="M6 59V121M14 53V127M22 38V142M30 51V129M38 23V157M46 23V157M54 48V132M62 3V177M70 18V162M78 50V130M86 -0V180M94 21V159M102 56V124M110 19V161M118 54V126M126 82V98M134 88V92M142 78V102M150 78V102M158 54V126M166 40V140M174 64V116M182 29V151M190 17V163
+            M198 59V121M206 18V162M214 5V175M222 58V122M230 10V170M238 10V170M246 58V122M254 17V163M262 33V147M270 71V109M278 73V107M286 88V92M294 82V98M302 68V112M310 54V126M318 66V114M326 30V150M334 20V160M342 66V114M350 15V165M358 1V179M366 58V122
+            M374 13V167M382 -2V182M390 56V124M398 50V130M406 66V114M414 88V92M422 75V105M430 60V120M438 58V122M446 60V120M454 63V117M462 56V124M470 38V142M478 33V147M486 53V127M494 19V161M502 7V173M510 52V128M518 12V168M526 -3V183M534 54V126
+            M542 35V145M550 50V130M558 88V92M566 88V92M574 61V119M582 63V117M590 63V117M598 60V120M606 55V125M614 54V126M622 33V147M630 44V136M638 32V148M646 14V166M654 37V143M662 20V160M670 4V176M678 37V143M686 20V160M694 5V175" opacity=".7"/>
+            <path d="M134 6v168M286 6v168M414 6v168M562 6v168"/></svg></div>
+      </div>
+    </section>
+    <section class="secao" id="cortes" data-calma>
+      <h2>O silêncio entre as músicas é o corte</h2>
+      <p>A Vitrola escuta o lado inteiro uma vez, marca onde o som some e mostra as faixas antes de guardar. Errou um corte? Arraste a marca.</p>
+      <ul class="lado">
+        <li style="flex:134"><b>Vento de sal</b><small>4:12</small></li>
+        <li style="flex:152"><b>Duna móvel</b><small>4:46</small></li>
+        <li style="flex:128"><b>Sombra curta</b><small>4:01</small></li>
+        <li style="flex:148"><b>Miragem</b><small>4:38</small></li>
+        <li style="flex:138"><b>Areia fria</b><small>4:03</small></li>
+      </ul>
+    </section>
+    <section class="secao guarda" data-calma>
+      <div><h2>Os arquivos são seus e ficam no seu computador</h2><p>Cada lado vira uma pasta comum, que abre em qualquer tocador. Se um dia você sair da Vitrola, a pasta continua lá.</p></div>
+      <ul class="coisas">
+        <li><span class="coisa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm10-2a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/></svg><span class="nome"><b>01 Vento de sal.flac</b></span><small>27 MB</small></span></li>
+        <li><span class="coisa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm10-2a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/></svg><span class="nome"><b>02 Duna móvel.flac</b></span><small>31 MB</small></span></li>
+        <li><span class="coisa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm10-2a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/></svg><span class="nome"><b>03 Sombra curta.flac</b></span><small>26 MB</small></span></li>
+        <li><span class="coisa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm10-2a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/></svg><span class="nome"><b>04 Miragem.flac</b></span><small>30 MB</small></span></li>
+        <li><span class="coisa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm10-2a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/></svg><span class="nome"><b>05 Areia fria.flac</b></span><small>26 MB</small></span></li>
+      </ul>
+    </section>
+    <section class="secao preco" id="preco" data-calma>
+      <h2>Um preço, sem assinatura</h2>
+      <p>O primeiro lado é por nossa conta, do começo ao fim e sem cartão. Gostou do resultado, compre uma vez e digitalize a estante inteira.</p>
+      <div class="ficha"><p class="valor">R$ 129</p><p class="fato">uma vez, para dois computadores</p>
+        <ul><li class="linha">Discos e faixas sem limite</li><li class="linha">FLAC, WAV e MP3</li><li class="linha">Sete dias para devolver, sem motivo</li></ul>
+        <a class="botao" href="#comprar">Comprar por R$ 129</a></div>
+    </section>
+    <section class="secao" id="duvidas" data-calma>
+      <h2>Antes de ligar o cabo</h2>
+      <details class="duvida"><summary>Que toca-discos funciona?</summary><p>Qualquer um com saída USB ou ligado à entrada de linha do computador. Sem pré-amplificador, a Vitrola avisa que o sinal chegou fraco.</p></details>
+      <details class="duvida"><summary>Disco riscado atrapalha o corte?</summary><p>O estalo não conta como música. Se ele cair no meio do silêncio, a marca aparece em âmbar para você conferir.</p></details>
+      <details class="duvida"><summary>Quanto tempo leva um disco?</summary><p>O tempo do próprio disco, pois a gravação acontece enquanto ele toca. O corte e os nomes ficam prontos junto com o fim do lado.</p></details>
+    </section>
+    <section class="secao fecho" data-calma>
+      <h2>Escolha um disco e ouça como ele fica</h2><a class="botao principal" href="#baixar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-7a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>Digitalizar o primeiro lado</a>
+    </section>
+  </main>
+  <footer class="pe"><span>Vitrola, exemplo de página do kit</span><a href="#termos">Termos</a><a href="#privacidade">Privacidade</a></footer>
+</div>
+<script>Kit.fundo(document.getElementById("onda"));</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 Fonte: Richard (@richardrx), https://x.com/richardrx. Licença: `LICENSE-RCD` (veto a apostas). Cite o título exato do princípio em toda recomendação.
 ## Duolingo's lesson: optimize the metric that moves DAU, not the borrowed mechanic
 quando você adiciona gamificação copiando uma mecânica em vez de achar seu CURR (current-user retention rate), ache a única métrica de retenção que compõe seu DAU antes de escolher mecânicas |
-trate PBL (points, badges, leaderboards) como a amostra grátis (~290 mecânicas existem) | aceite PBL só se medir progresso real da tarefa do operador; selo, ponto e confete decorativos ficam fora (`references/dopamina.md`, seção 1) |
+trate PBL (points, badges, leaderboards) como a amostra grátis (~290 mecânicas existem) | aceite PBL só se medir progresso real da tarefa do operador; selo, ponto e confete decorativos ficam fora |
 use 3 primeiro: competition (missões com início, meio e fim definidos) | progress bars como trajectory achievement, além do onboarding | engagement-unlocked content (um painel de previsão que só abre após 30 entradas reais, bloqueado como escada,
 não como paywall) | porque: mecânica copiada não move o número que compõe o DAU | evidência: o Duolingo copiou mecânica de jogo 2 vezes e falhou nas duas: moves-counter do Gardenscapes (neutro) e programa de referral estilo Uber (+3%,
 porque a recompensa excluía os melhores usuários) | depois modelou qual número mover (usuários em buckets por engajamento, simulando +2%/quarter por 3 anos) e CURR teve ~5x o impacto da 2ª melhor métrica |

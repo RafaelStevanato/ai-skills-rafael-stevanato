@@ -6,7 +6,7 @@ description: >-
   Exclua CLI isolada, serviço, site, automação de outros apps e correção pontual.
 ---
 # Apps Rust para Windows 11
-Entregue a primeira janela funcional com o acabamento Premium Glass Apple Super Premium do Speak e do Chimera.
+Entregue a primeira janela funcional no padrão visual de `stevanato-skill-ui-dopamine`: fundo vivo, régua, palco e fichas de vidro, com uma ação principal por tela.
 
 1. **Escolha a base uma vez.** Use Rust 2024 com MSVC x64. Preserve a base se o projeto já definiu uma.
    - Para um app novo, siga [egui](references/egui.md). A pintura nativa dispensa um runtime web.
@@ -15,8 +15,8 @@ Entregue a primeira janela funcional com o acabamento Premium Glass Apple Super 
    - Comece com um binário. Separe por responsabilidade em módulos. Extraia uma crate ao compartilhar uma operação com outro binário ou isolar uma dependência pesada.
    - Mantenha regras e tipos do domínio independentes de UI e Win32. Faça a tela e os atalhos chamarem a mesma operação com erro tipado.
    - Pronto quando cada regra está em um só módulo e cada dependência atende a um recurso em uso. Confira as features efetivas com `cargo tree -e features` na raiz Rust.
-2. **Monte o fluxo UI-first.** Aplique [Premium Glass](references/glass.md) em toda janela, inclusive no painel de um utilitário de bandeja.
-   - Comece pelo gesto central. Ligue entrada, operação, resultado e recuperação a um estado local. Separe foco, rascunho e animação do documento.
+2. **Monte o fluxo UI-first.** Aplique [Acabamento](references/glass.md) em toda janela, inclusive no painel de um utilitário de bandeja.
+   - Comece pelo gesto central no palco. Ponha cada ajuste na própria linha, ao lado do trabalho que ele muda. Ligue entrada, operação, resultado e recuperação a um estado local. Separe foco, rascunho e animação do documento.
    - Para conteúdo recorrente, siga [Conteúdo](references/conteudo.md) desde a primeira amostra. Para texto fixo, use os recursos locais do app.
    - Pronto quando a pessoa conclui o fluxo, corrige uma falha e repete a ação sem perder a entrada nem duplicar o efeito.
 3. **Integre o Windows.** Antes de conectar recursos reais autorizados, leia em [Windows](references/windows.md) só as linhas dos recursos presentes.

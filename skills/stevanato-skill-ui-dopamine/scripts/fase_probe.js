@@ -1,6 +1,7 @@
-/* Prova de fases: o botao conta a acao em sequencia (espera, carga, feito, assenta, nega) sem mover o retangulo e sem peca que salta.
+/* Prova de fases: o botao conta a acao em sequencia (carga, feito ou erro, parado) sem mover o retangulo e sem peca que salta.
 Uso: injete este arquivo -> __fase.grava('<seletor das superficies>') -> exercite a tela (1 ciclo de cada acao, cancelar, erro, recusa, clique seguido)
--> espere tudo voltar ao repouso -> __fase.confere(). Regra: fases.md; limiares nas constantes abaixo.
+-> espere tudo voltar ao repouso -> __fase.confere(). Regra: references/acao.md; limiares nas constantes abaixo.
+barra: antes de feito, um quadro com data-completa no botao; se o botao usa --feito, ela tem de estar em 100%.
 confere() devolve { resumo: "fase: N botoes | FALHA k | REVISE r", achados: ["FALHA <quem> <regra>: <medida>", ...] }.
 Regras: ordem | barra | cadencia | retangulo | salto | peca surgiu inteira | peca sumiu inteira | busy | disabled | surgiu | sumiu | troca com salto | repouso | clique sem fase (REVISE). Sem fase vista: FALHA 1.
 retangulo: o repouso de uma fase e a ultima medida do botao antes dela (amostra por quadro); empurrao de conteudo de fora em repouso e assunto do anchor_probe, nao da fase. Escala pura de 0,95 a 1 passa so no quadro em que o botao casa :active; fora dele, escala diferente de 1 e retangulo mudado.
@@ -10,17 +11,14 @@ disabled: qualquer quadro de botao gravado com o atributo disabled (padrao disab
 repouso: so animacao viva conta (playState running ou paused; a infinita pausada segue acusada); a terminada com forwards (brilho de hover de 1 volta) passa. Animacao com alvo no proprio botao passa (halo) so sem pseudo-elemento; animacao em ::before ou ::after do botao em repouso e achado.
 troca: vigia que some e outro que surge no mesmo quadro (ou no seguinte), retangulos cobrindo 50% do menor, e troca no lugar: nao acusa surgiu nem sumiu; acusa troca com salto se a opacidade efetiva pula mais de 0,5. */
 (function () {
-  const ORDEM = {
-    parado: ["espera", "carga", "nega"], espera: ["carga", "parado", "erro"], carga: ["feito", "erro", "espera"],
-    feito: ["assenta"], erro: ["assenta", "carga", "espera"], assenta: ["parado", "espera", "carga"], nega: ["parado", "espera", "carga"],
-  };
-  // motivo: so o fim pelo caminho natural conta cadencia; carga ou espera depois de erro, assenta ou nega e corte por clique novo
-  const NATURAL = { carga: ["feito", "erro", "espera"], feito: ["assenta"], erro: ["assenta"], assenta: ["parado"], nega: ["parado"] };
-  // motivo: a prova roda isolada. fase_probe.test.html confere os limites com assets/fases/fases.js, descontada a tolerancia de amostragem.
-  const MIN = { carga: [950, 950], feito: [950, 950], erro: [1750, 1750], assenta: [550, 550], nega: [300, 300] }; // [normal, curta] em ms
+  const ORDEM = { parado: ["carga"], carga: ["feito", "erro"], feito: ["parado"], erro: ["parado", "carga"] };
+  // motivo: so o fim pelo caminho natural conta cadencia; carga depois de erro e corte por clique novo
+  const NATURAL = { carga: ["feito", "erro"], feito: ["parado"], erro: ["parado"] };
+  // motivo: a prova roda isolada. fase_probe.test.html confere os limites com Kit.TEMPOS (assets/kit/kit.js), descontada a tolerancia de amostragem.
+  const MIN = { carga: 950, feito: 950, erro: 1750 }; // ms
   const TOL_RETANGULO = 0.5, TOL_SALTO = 0.5, TOL_TROCA = 0.5, COBRE_TROCA = 0.5, OPACO = 0.9, VISIVEL = 0.01;
   const QUADRO_MAX_MS = 40, POS_REPOUSO_MS = 700, CLIQUE_MS = 150, MAX_DISABLED = 10;
-  const BOTOES = 'button, [role="button"], .fase, [data-fase]';
+  const BOTOES = 'button, [role="button"], [data-fase]';
   let g = null;
 
   const agora = () => performance.now();
@@ -98,8 +96,8 @@ troca: vigia que some e outro que surge no mesmo quadro (ou no seguinte), retang
     const natural = (NATURAL[de] || []).includes(para);
     const min = MIN[de];
     if (natural && min && r.t !== null) {
-      const lim = min[r.el.dataset.ritmo === "curta" ? 1 : 0], dt = t - r.t;
-      if (dt < lim) acha("FALHA", r.quem, "cadencia", de + " -> " + para + " em " + Math.round(dt) + " ms (minimo " + lim + ")");
+      const dt = t - r.t;
+      if (dt < min) acha("FALHA", r.quem, "cadencia", de + " -> " + para + " em " + Math.round(dt) + " ms (minimo " + min + ")");
     }
     if (de === "carga" && para === "feito" && !r.cheia) acha("FALHA", r.quem, "barra", "confirmacao antes de um quadro com a barra cheia");
     if (para === "carga") r.cheia = false;
@@ -253,16 +251,11 @@ troca: vigia que some e outro que surge no mesmo quadro (ou no seguinte), retang
       }
       if (r.fase === "carga" && r.el.getAttribute("aria-busy") !== "true") acha("FALHA", r.quem, "busy", 'fase carga sem aria-busy="true"');
       if (r.fase === "carga" && r.el.hasAttribute("data-completa")) {
-        const barra = r.el.querySelector(".fase-trilho");
-        if (!barra) r.cheia = !r.el.classList.contains("fase");
-        else {
-          const faixa = barra.getBoundingClientRect(), alvo = r.el.getBoundingClientRect();
-          r.cheia = faixa.width > 0 && Math.abs(faixa.height - r.el.clientHeight) < 1 && getComputedStyle(barra).opacity === "1"
-            && Math.abs(faixa.right - alvo.right + r.el.clientLeft) < 1 && Math.abs(faixa.left - alvo.left - r.el.clientLeft) < 1;
-        }
+        const feito = getComputedStyle(r.el).getPropertyValue("--feito").trim();
+        r.cheia = !feito || parseFloat(feito) >= 99.5;
       }
       // motivo: disabled={ocupado} volta ao normal antes do confere(); so a amostra por quadro pega
-      if (r.el.matches("[disabled]") || r.el.querySelector("button[disabled]")) acha("FALHA", r.quem, "disabled", "atributo disabled na fase " + r.fase + " (use aria-disabled=\"true\" e title com o motivo)", 1);
+      if (r.el.matches("[disabled]") || r.el.querySelector("button[disabled]")) acha("FALHA", r.quem, "disabled", "atributo disabled na fase " + r.fase + " (use aria-disabled=\"true\" e o motivo na linha)", 1);
       salto(r, t);
     }
     vigias();
@@ -311,7 +304,7 @@ troca: vigia que some e outro que surge no mesmo quadro (ou no seguinte), retang
     for (const r of g.recs.values()) {
       if (r.el.isConnected && r.fase !== "parado") acha("REVISE", r.quem, "repouso", 'fase "' + r.fase + '" ainda aberta no confere: a regra de repouso nao foi medida');
     }
-    [...document.querySelectorAll("button[disabled]")].slice(0, MAX_DISABLED).forEach((b) => acha("FALHA", nome(b, true), "disabled", "button[disabled] nativo (use aria-disabled=\"true\" e title com o motivo)", 1));
+    [...document.querySelectorAll("button[disabled]")].slice(0, MAX_DISABLED).forEach((b) => acha("FALHA", nome(b, true), "disabled", "button[disabled] nativo (use aria-disabled=\"true\" e o motivo na linha)", 1));
 
     if (!document.querySelector("[data-fase]")) {
       for (const an of document.getAnimations()) {

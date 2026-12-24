@@ -9,10 +9,12 @@ Modes:
 Exit codes: 0 = clean · 2 = gambling context detected (blocks when run as a hook)
 """
 import json
+import os
 import pathlib
 import re
 import select
 import sys
+import threading
 
 # Word-boundary patterns, EN + PT-BR. Deliberately conservative to avoid false positives
 # ("bet" must be a whole word so "better"/"alphabet" don't trip; the "best/safe bet" idiom is
@@ -81,7 +83,17 @@ def stdin_text() -> str:
         if not select.select([sys.stdin], [], [], 0.5)[0]:
             return ""
     except (OSError, ValueError):
-        pass
+        # motivo: on Windows select() rejects pipes, so a thread does the bounded wait; os.read holds no lock at exit
+        got = []
+
+        def drain():
+            while chunk := os.read(0, 65536):
+                got.append(chunk)
+
+        t = threading.Thread(target=drain, daemon=True)
+        t.start()
+        t.join(2)
+        return b"".join(got).decode("utf-8", "ignore").strip()
     return sys.stdin.read().strip()
 
 

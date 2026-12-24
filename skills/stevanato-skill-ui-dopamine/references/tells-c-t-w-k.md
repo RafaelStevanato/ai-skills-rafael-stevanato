@@ -1,5 +1,5 @@
-# Catálogo de tells C, T/W e K (leia quando varrer cor, tipografia, copy ou componentes na EVALUATE ou no auto-check pré-entrega da BUILD)
-Fonte: destilado de [the pols.dev anti-slop design law](https://pols.dev/slop.md) | uso: varredura da EVALUATE e auto-check pré-entrega da BUILD.
+# Catálogo de tells C, T/W e K (leia quando varrer cor, tipografia, copy ou componentes na EVALUATE)
+Fonte: destilado de [the pols.dev anti-slop design law](https://pols.dev/slop.md) | uso: varredura da EVALUATE.
 Catálogo: 98 tells | este arquivo cobre os eixos 1 a 3 (C 15, T 10, W 3, K 27 = 55 tells) | eixos 4 a 6 (L, M, X) ficam em `references/tells-l-m-x.md`.
 ## Source and severity rules
 - Busque o tell neste catálogo pelo ID (grep do ID).
@@ -22,14 +22,14 @@ Catálogo: 98 tells | este arquivo cobre os eixos 1 a 3 (C 15, T 10, W 3, K 27 =
 | C9 | Saturated accent sprayed everywhere | major | 1 matiz vívido de saturação média na palavra de acento, no eyebrow dot, no fill do botão e nos labels ao mesmo tempo; acento premium é tonal (valor deslocado, dessaturado), não cor de cartaz. |
 | C10 | Colliding colors / muddy wash | major | 2 matizes saturados sem relação brigando; acento que não pertence a nenhum sistema; envelope opaco marrom/cinza-bege sob um componente fino. |
 | C11 | Hard color seams between sections | major | Gradiente/glow que morre no limite da seção; a página deve resolver a cor de uma seção na seguinte (quebra deliberada, como rodapé pisando em piso próprio, é válida). |
-| C12 | Background glow blob | minor | Radial suave de acento sangrando de canto/borda de seção escura por "atmosphere"; a versão cortada é X12. |
+| C12 | Background glow blob | minor | Radial suave de acento sangrando de canto/borda de seção escura por "atmosphere"; a versão cortada é X12. O céu que desce do alto ao chão em um só matiz passa. |
 | C13 | Gradient-filled headline text | major | `background-clip: text` vertendo magenta-roxo-ciano (ou azul-ciano) em tipo display. |
 | C14 | Banded gradient | minor | Transição grande de cor com listras visíveis e sem grain/dither; premium pair: gradiente granulado (noise dithered) lê como caro. |
 | C15 | Full-page grid / graph-paper background | major | Grade modular tênue (em geral com máscara radial) sob a página inteira, mesmo com baixa opacidade; premium pair: micro-grid denso e texturizado atrás de 1 painel, ou marcas blueprint esparsas (ticks de régua, crop marks). |
 ## T - Typography | W - Copy (Axis 2)
 | ID | Tell | Sev | Como reconhecer |
 |---|---|---|---|
-| T1 | Google-shelf signature face | major | Identidade por default grátis do Google. Consulte "T1 Fontes" no fim. Inter como body é aceito. Inter como assinatura é o tell. |
+| T1 | Google-shelf signature face | major | Identidade por default grátis do Google. Consulte "T1 Fontes" no fim. Inter como body é aceito. Inter como assinatura é o tell. Em app, letra neutra de interface passa. |
 | T2 | Recognizable slop pairing | major | Fraunces+Work Sans, Space Grotesk+Inter, Sora+JetBrains Mono ou qualquer par serif-display+sans limpa reutilizado entre marcas. |
 | T3 | Didone-as-luxury reflex | major | Bodoni/Didot/Playfair escolhido porque algo "needs to feel expensive", em geral em caixa alta com letterspacing; Didone escolhida no piloto automático é slop. |
 | T4 | Mono as the house voice | minor | Monospace em copyright, eyebrows, legendas e labels por toda parte para sinalizar "technical"; mono só é correta para dado genuíno (timestamps, códigos, preços, tabelas). |
@@ -45,31 +45,31 @@ Catálogo: 98 tells | este arquivo cobre os eixos 1 a 3 (C 15, T 10, W 3, K 27 =
 ## K - Components & Ornament (Axis 3)
 | ID | Tell | Sev | Como reconhecer |
 |---|---|---|---|
-| K1 | Icon-pack icons everywhere | minor | Ícones de linha fina uniformes (lucide-react e afins) em toda feature/seção; cobre também versões "custom" redesenhadas dos mesmos glifos genéricos e emojis no lugar de ícones; premium pair: set sob medida com construção inventada. |
+| K1 | Icon-pack icons everywhere | minor | Ícone de pacote como ilustração de cada feature/seção; cobre versões "custom" dos mesmos glifos e emojis no lugar de ícones. Ícone de traço em navegação, ficha e comando de app passa; premium pair: set sob medida. |
 | K2 | Pill / eyebrow badge | minor | A cápsula acima do headline do hero (ícone minúsculo + texto curto): decoração padrão de hero. |
-| K3 | Glowy pill buttons | major | Botões totalmente arredondados com fill em gradiente e glow borrado suave embaixo. |
+| K3 | Glowy pill buttons | major | Pílula com fill em gradiente de cor e glow borrado embaixo. Pílula em tinta com cetim vertical e sombra neutra curta passa. |
 | K4 | Oversized icon in a colored tile | major | Ícone grande centrado em quadrado/círculo arredondado preenchido como visual de hero ou bullet de feature. |
 | K5 | Floating/bobbing cards | minor | Cards sobre o hero que sobem e descem ou flutuam em loop: movimento decorativo sem propósito. |
 | K6 | Kitchen-sink card | major | 1 card empilhando icon-tile + category pill + tag pills + divisor hairline + preço grande + CTA glowy; a assinatura única mais clara. |
 | K7 | Fake macOS / app window | major | Janela CSS com bolinhas traffic-light e UI mock (kanban, avatares, status pills) como filler de hero; premium pair: UI de produto real, detalhada e totalmente populada, flutuando com profundidade, só quando existe UI de produto de fato. |
 | K8 | Gradient pill with icon + text | major | Caixa/pill arredondada com fill azul-roxo contendo ícone mais label (em geral caixa alta): a pilha completa num elemento só. |
-| K9 | Default CTA button pair | major | Primário em gradiente com seta final + glow, ao lado de ghost outlined ("See how it works"), mesmo raio médio. |
+| K9 | Default CTA button pair | major | Primário em gradiente com seta final + glow, ao lado de ghost outlined ("See how it works"), mesmo raio médio. Tinta cheia ao lado de pílula translúcida com ação real passa. |
 | K10 | Testimonial / quote card | major | Card largo com glifo grande de aspas, citação centralizada e avatar + nome + cargo; inclui aspas tipográficas decorativas gigantes em volta de qualquer linha. |
 | K11 | Gradient-circle initials avatar | minor | Iniciais de 2 letras num círculo gradiente no lugar de foto; major quando o gradiente é azul-roxo. |
 | K12 | Logo lockup (gradient tile + wordmark) | major | Ícone num squircle gradiente pequeno ao lado do nome em fonte geométrica genérica: o logo made-by-AI instantâneo. |
-| K13 | Hairline light border on every box | minor | Outline de 1px com baixa opacidade (branco no escuro / cinza-claro no claro) como estilo padrão de card; premium pair: bordas da própria cor + elevação tonal (borda que se sente, não se vê). |
+| K13 | Hairline light border on every box | minor | Outline de 1px cinza/branco como estilo padrão de toda caixa; premium pair: fio da própria tinta a 7% com luz no alto, só na ficha que flutua sobre o fundo vivo. |
 | K14 | Countdown timer | minor | Caixas DAYS/HRS/MIN/SEC fingindo urgência, termine algo ou não. |
 | K15 | Accent-bar card | minor | Caixa escura com 1 linha brilhante numa borda para "add interest"; premium pair: a mesma ideia com silhueta inventada (chamfer, notch, bracket custom). |
 | K16 | Fake code-snippet window | major | Painel escuro arredondado, traffic lights, aba `quickstart.ts`, chamada de SDK de brinquedo, paleta keyword roxa/string verde em JetBrains Mono. |
 | K17 | Floating tag pinned to an image | minor | Chip de info pequeno ("28°C & clear") colado no canto superior esquerdo de imagem ou caixa gradiente. |
-| K18 | Inner-glow box / pulsing live dot | minor | Chip com borda iluminado por dentro; ponto de status com anel de glow que expande. Status vivo real (sessão ao vivo, sincronização em curso) pode ter pulso sutil de opacidade (`references/dopamina.md`). |
-| K19 | Dot under the active nav item | minor | Ponto solitário como estado ativo. Mude peso, forma e cor no mesmo quadro e anime a troca conforme `references/dopamina.md` §5. |
+| K18 | Inner-glow box / pulsing live dot | minor | Chip com borda iluminado por dentro; ponto de status com anel de glow que expande. Status vivo real pode ter pulso sutil de opacidade, com palavra ao lado (`references/acao.md`). |
+| K19 | Dot under the active nav item | minor | Ponto solitário como estado ativo. Mude peso e tinta e use o traço que corre até o destino (`references/padrao.md`, Lugares). |
 | K20 | Eyebrow tick | minor | Hairline de ~30px (em geral com fade gradiente) ao lado do label kicker para parecer "designed". |
 | K21 | Unrounded hairline rules as decoration | minor | Linhas de ponta quadrada fingindo estrutura: divisores ao lado de parágrafos, trilhos ao longo de listas. |
 | K22 | Metadata as tinted pill chips, everywhere | minor | Toda categoria/status/tag embrulhada em pill colorida: kit de componente de dashboard, não marca. |
 | K23 | Faked or missing logos | major/minor | Faked (major): marcas inventadas, clientes falsos, fileiras uniformes de ícones de pack como filler; Missing (minor): sem marcas sociais/de integração reais onde dariam legitimidade; marcas reais, 1 tamanho, 1 tratamento discreto = premium. |
 | K24 | Icon or logo in a box | minor | Qualquer marca parada em tile/chip/círculo preenchido; premium pair: a marca nua, dimensionada e colorida com intenção. |
-| K25 | Botched glass | major | Banding/pixelização do blur sobre fundo chapado, sombra/glow vazando abaixo, halo em repouso ou blur que estoura no hover; blur ruim é pior que nenhum; premium pair: liquid glass real sobre fundo que vale refratar (ver `references/premium.md`). |
+| K25 | Botched glass | major | Vidro sobre fundo liso, banding do blur, sombra vazando abaixo ou blur que estoura no hover; premium pair: ficha sobre fundo vivo ou imagem, com fio, luz no alto e saída opaca (`references/padrao.md`, Fundo e vidro). |
 | K26 | Grain over content | minor | Camada de noise sobre texto, ícones ou painéis, turvando a legibilidade; grain pertence ao substrato; 1 palavra display mascarada de propósito é a exceção permitida. |
 | K27 | AI-brand convergence kit | minor | Logo mark orbital/orbit-ring + azul corporativo + sans geométrica genérica (em geral nome terminado em -AI/-ly); cite a marca e a paleta realmente mostradas, a vibe sozinha não é evidência. |
 

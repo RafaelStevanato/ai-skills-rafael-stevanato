@@ -52,6 +52,7 @@ Aplique o Veto do `SKILL.md`. A cláusula 2 condiciona o uso "on the explicit co
 
 ## Armadilhas
 - RCD dá o mecanismo; a forma segue o `SKILL.md`. Onde um princípio pede modal de boas-vindas, tour ou tooltip aberto pelo sistema, entregue o mesmo mecanismo como estado vazio, checklist no lugar ou dica inline em linha reservada.
+  Onde o exemplo mostra primário colorido e `ghost`, use a ação principal em tinta e a pílula translúcida. O "Delete" vermelho usa a pílula vermelha translúcida.
   Barra de urgência, contador e escassez só com dado real. Barra de progresso credita só passo que o usuário concluiu de fato.
 - Escassez só quando é verdade ("1 room left" do Booking). Nunca invente contador, timer ou nível de estoque: escassez falsa é ilegal em vários mercados.
 - Enquadrar uma perda real é persuasão. Nunca fabrique medo nem prenda o cancelamento: a afirmação é verdadeira e a saída é fácil.

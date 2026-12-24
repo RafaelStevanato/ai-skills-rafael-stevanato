@@ -59,7 +59,7 @@ nunca avalie imagem estática sem contexto (quase inútil); trate conversão com
 [fonte](https://x.com/richardrx/status/2034638793219694734)
 ## Converting pages are often ugly - design for performance, not applause
 quando escolher entre página que ganha elogio de design e página feita para converter, espere que a que converte seja visualmente agressiva e cheia de texto, longe da estética Apple;
-branding (ficar bonito no screenshot) briga com performance (conversão, retenção, expansão); engenheire o padrão conversor (na forma de UI: contraste e clareza sem estímulo decorativo, barra de urgência só com dado real, sem gradiente, pill nem eyebrow) |
+branding (ficar bonito no screenshot) briga com performance (conversão, retenção, expansão); engenheire o padrão conversor (na forma de UI: contraste e clareza sem estímulo decorativo, barra de urgência só com dado real, sem gradiente de cor, selo decorativo nem eyebrow) |
 evidência: página analisada (citada): 100 visits -> 19 signups, 19% de conversão; LP "feia mas converte" de impermeabilização: barra de urgência, CTAs laranja de alto contraste, form curto acima da dobra, stat row (12,500+ / 4.9★ / 20+ yrs / 100%),
 faixa de trust badges (incl. lifetime warranty) | [fonte](https://x.com/richardrx/status/2023777916673220817)
 Padrão: 1 um ponto de atenção óbvio: os olhos vão onde devem | 2 CTA de alto contraste com redundância | 3 promessa clara que entrega valor facilmente percebido | 4 garantia, prova social e um elemento grátis para reduzir aversão a risco |

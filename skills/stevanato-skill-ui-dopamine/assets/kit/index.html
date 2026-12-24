@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR" data-chave="vitrola" data-cor="cobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Vitrola · kit de referência</title>
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="demo.css">
+<script src="kit.js"></script>
+</head>
+<body>
+<div class="fundo" aria-hidden="true"><canvas id="onda"></canvas></div>
+<div class="app">
+  <header class="regua">
+    <a class="marca" href="#ouvir" aria-label="Vitrola, início">
+      <svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="19" cy="23" r="15"/><circle cx="19" cy="23" r="10" opacity=".45"/><circle cx="19" cy="23" r="4.5" style="fill:var(--chama);stroke:none"/><path d="M37 5v14l-9 8.5"/><circle cx="37" cy="5" r="2.2" style="fill:currentColor"/></svg>
+    </a>
+    <nav class="destinos" aria-label="Principal">
+      <a href="#ouvir" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-6.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg><span data-nome="Ouvir">Ouvir</span></a>
+      <a href="#estante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16M8.5 4v16M13 4v16M17 4.5l4 15"/></svg><span data-nome="Estante">Estante</span></a>
+      <a href="#gravar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h2l2-6 3 13 3-16 3 12 1.5-3H21"/></svg><span data-nome="Digitalizar">Digitalizar</span></a>
+      <a href="#ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h8m4 0h6M3 16h3m4 0h11M13 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM8 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg><span data-nome="Ajustes">Ajustes</span></a>
+      <i></i>
+    </nav>
+    <div class="ponta">
+      <a class="capsula" id="curso" href="#gravar" hidden></a>
+      <button class="capsula" id="buscar" type="button" aria-keyshortcuts="Control+K"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4"/></svg><span>Buscar <kbd>Ctrl K</kbd></span></button>
+    </div>
+  </header>
+  <main>
+    <section class="lugar" id="lugar-ouvir" tabindex="-1">
+      <div class="palco">
+        <div class="arte" aria-hidden="true"><div class="prato"><div class="selo"></div></div></div>
+        <h1 class="titulo">Marés de Inverno</h1>
+        <p class="fato" id="fato">Trio Cais · lado B, faltam 14 min</p>
+        <div class="tracos" id="tracos" role="img" aria-label="Faixa 8 de 10"></div>
+        <div class="acoes">
+          <button class="botao principal" id="tocar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Continuar o lado B</button>
+          <button class="botao" id="faixas" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h9"/></svg>Faixas</button>
+          <button class="botao disco" id="mais" type="button" aria-label="Mais opções" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" style="stroke-width:2.4" aria-hidden="true"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01"/></svg></button>
+        </div>
+      </div>
+      <h2 class="rotulo" id="rotulo-volta">Voltar a ouvir · 2 pela metade</h2>
+      <ul class="estante fileira" id="volta" aria-labelledby="rotulo-volta">
+        <li class="obra"><span class="capa"><b>Sala Vazia</b></span><span class="texto"><small>Lado A, faltam 9 min</small></span></li>
+        <li class="obra"><span class="capa"><b>Quatro Voltas</b></span><span class="texto"><small>Lado B, faltam 6 min</small></span></li>
+        <li class="obra"><span class="capa"><b>Dunas</b></span><span class="texto"><small>Falta digitalizar</small></span></li>
+        <li class="obra"><span class="capa"><b>Luz de Serviço</b></span><span class="texto"><small>Ouvido há 3 dias</small></span></li>
+        <li class="obra"><span class="capa"><b>Arame</b></span><span class="texto"><small>Ouvido na semana passada</small></span></li>
+        <li class="obra"><span class="capa"><b>Depois da Chuva</b></span><span class="texto"><small>Ouvido em novembro</small></span></li>
+      </ul>
+    </section>
+    <section class="lugar" id="lugar-estante" tabindex="-1" hidden>
+      <h1 class="so-leitor">Estante</h1>
+      <div class="barra" id="barra"></div>
+      <div id="discos"></div>
+    </section>
+    <section class="lugar" id="lugar-gravar" tabindex="-1" hidden>
+      <div class="mesa">
+        <div>
+          <div class="ficha trilha"><svg id="trilha" role="img" aria-label="Lado B com quatro cortes no silêncio" viewBox="0 0 700 240" preserveAspectRatio="none"></svg></div>
+          <div class="linha-acao">
+            <div><h1 class="titulo">Lado B de Dunas</h1><p class="fato" id="fato-gravar">Irene Sal · 5 faixas, 21 min 40 s</p></div>
+            <button class="botao principal" id="digitaliza" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-7a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>Digitalizar o lado B</button>
+          </div>
+          <p class="falha" id="falha-gravar" role="alert" hidden></p>
+        </div>
+        <div class="coluna" id="mesa-fichas"></div>
+      </div>
+    </section>
+    <section class="lugar" id="lugar-ajustes" tabindex="-1" hidden>
+      <h1 class="so-leitor">Ajustes</h1>
+      <div class="grade" id="grade"></div>
+    </section>
+  </main>
+</div>
+<script src="demo.js"></script>
+</body>
+</html>

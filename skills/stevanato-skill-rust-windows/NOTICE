@@ -1,29 +1,16 @@
 Stevanato Rust Windows
 
-Síntese original dos projetos indicados pelo autor. Os caminhos abaixo são
-relativos a cada repositório e servem para rastrear decisões. A skill funciona
-sem acesso a esses repositórios.
+Síntese original de três aplicativos privados do autor: Kovir Speak, Chimera e
+Editor. A skill funciona sem acesso a eles e não cita arquivos deles.
 
-kovir-speak
-  Cargo.toml, rust-toolchain.toml, build.rs e apps/desktop/src/
-  theme.rs, ui.rs e flow.rs orientaram composição, tipografia e movimento.
-  desktop.rs, room.rs e settings.rs orientaram bandeja, filas e recuperação.
-
-kovir-chimera
-  Em apps/client/src/, design/theme.css, design/Light.tsx e
-  features/catalogue.json orientaram superfícies, panorama e catálogo.
-  apps/client/src-tauri/tauri.conf.json e docs/adr/0003-ipc.md.
-
-kovir-editor
-  AGENTS.md, apps/editor/src/main.rs, crates/render-engine/src/lib.rs e
-  docs/ARCHITECTURE.md orientaram janela, camadas e compatibilidade.
-  docs/PACK_FORMAT.md, docs/AUDIT_MARCOS_1_6.md e docs/MARCO_7.md
-  sustentam os pacotes de dados e os incidentes registrados.
+  Speak e Editor fundamentam a base nativa: composição, bandeja, filas,
+  recuperação, janela, camadas, compatibilidade e pacotes de dados.
+  Chimera orienta o cliente web: superfícies, panorama, catálogo, IPC e
+  configuração do Tauri.
 
 Decisões
-  Speak e Editor fundamentam a base nativa. O Chimera orienta o cliente web.
-  A direção visual pedida vem do Speak e do Chimera. Do Editor vieram as
-  adaptações para telas densas, sem transplantar sua paleta.
   O módulo glass.rs implementa o material com RectTransform e PathStroke.
+  Em 2026-12-24, a direção visual passou para stevanato-skill-ui-dopamine.
+  Esta skill guarda só o que é próprio do Windows. O módulo glass.rs não mudou.
   Não há reprodução de arquivos dos apps, imagens, fontes, marcas ou dados.
   Nenhuma licença de terceiros acompanha estes materiais originais.

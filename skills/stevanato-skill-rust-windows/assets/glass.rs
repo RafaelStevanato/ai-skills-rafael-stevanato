@@ -76,9 +76,9 @@ impl Glass {
         path::rounded_rectangle(&mut edge, rect, r.into());
         let rim = PathStroke::new_uv(1.3_f32, move |_, p| {
             let normal = (p - core.clamp(p)).normalized();
-            let light = normal.dot(vec2(-0.62, -0.78));
-            let shine = 162.0 * light.max(0.0).powi(6) + 78.0 * light.min(0.0).powi(6);
-            Color32::from_white_alpha((22.0 + shine) as u8)
+            // motivo: fio de 7% em volta e luz de 17% só no alto, as medidas do padrão da casa
+            let light = (-normal.y).max(0.0).powi(6);
+            Color32::from_white_alpha((18.0 + 25.0 * light) as u8)
         });
         painter.add(Shape::closed_line(edge, rim));
     }

@@ -24,7 +24,7 @@
   unidade de `--print-timeout` do `agy` (a origem não diz), trigger eval (prompts em `avaliacoes/stevanato-skill-ops.EVALUATION.md`) e teste de campo da tabela Codex e Gemini.
 - **Feito (2026-11-17, com aprovação): lock `playwright-core` fixado em 1.64.1** (revisão 1248; render real sem download).
 - **Feito (2026-11-17): Codex em `~/.agents/skills`**; a cópia antiga de `~/.codex/skills` foi para o backup (o Codex lê as 2 pastas e mostraria cada skill 2 vezes).
-- **Repositório de entrega:** `/home/rafael-stevanato/Área de trabalho/stevanato-skills/` com `skills/` (5 skills, cópia Codex), `kernel/` (`CLAUDE.md` e `AGENTS.md`), `docs/` (plano, avaliações e decisões), `scripts/instalar.py` (`--plataforma claude|codex|gemini`, `--kernel`, `--simular`;
+- **Repositório de entrega:** `~/Área de trabalho/stevanato-skills/` com `skills/` (5 skills, cópia Codex), `kernel/` (`CLAUDE.md` e `AGENTS.md`), `docs/` (plano, avaliações e decisões), `scripts/instalar.py` (`--plataforma claude|codex|gemini`, `--kernel`, `--simular`;
   backup em `~/.stevanato-backup/<data-hora>/`) e `como-instalar.md` (guia de 7 passos para o agente).
 - **Feito (2026-11-17, com aprovação): kernel implantado** em `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` e `~/.gemini/GEMINI.md`; `~/.gemini/config/GEMINI.md` foi para o backup.
 - **Feito (2026-11-17): hooks** - turnitout reapontado para a `prose-ptbr`; `slop_scan` e `check_usage_boundary` da `ui-dopamine` e `doc_gate` da `ops` instalados no Claude Code; Codex reapontado para a `ui-dopamine` (o usuário aprova em `/hooks`).

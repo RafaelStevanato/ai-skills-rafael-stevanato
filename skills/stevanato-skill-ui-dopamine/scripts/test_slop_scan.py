@@ -14,15 +14,19 @@ from slop_scan import eh_ui, parse, scan
 
 TELL, PAL, MOVE = "FALHA tell de slop", "FALHA paleta crua", "FALHA controle se move"
 LAYOUT, EASE, DASH = "FALHA anima layout", "FALHA ease-in", "FALHA travess\u00e3o"
-INNER, LOOP, DUR = "REVISE conte\u00fado interno em movimento", "REVISE loop decorativo", "REVISE dura\u00e7\u00e3o fora de 120-250 ms (fase de bot\u00e3o: references/fases.md)"
+INNER, LOOP, DUR = "REVISE conte\u00fado interno em movimento", "REVISE loop decorativo", "REVISE dura\u00e7\u00e3o fora de 120-600 ms"
 ZERO, COND, EYEBROW, WORD = "REVISE escala nasce do zero", "REVISE bot\u00e3o condicional", "REVISE eyebrow", "REVISE palavra proibida"
-GRAD, REVEAL, POP = "REVISE gradiente em CSS", "REVISE reveal de entrada", "REVISE pop-up do sistema"
-CTA, SPRING, STAG = "REVISE CTA gen\u00e9rico", "REVISE mola fora de 350-450 / 26-32", "REVISE stagger acima de 40 ms"
-HEX, BOXST, COMP = "REVISE hex fora do arquivo de token", "REVISE controle muda de caixa por estado", "REVISE compress\u00e3o fora de 0.97"
+GRAD, REVEAL, POP = "REVISE degrad\u00ea com cor fora do token", "REVISE reveal de entrada", "REVISE pop-up do sistema"
+CTA, SPRING, STAG = "REVISE CTA gen\u00e9rico", "REVISE mola que quica", "REVISE stagger acima de 40 ms"
+HEX, BOXST, COMP = "REVISE hex fora do arquivo de token", "REVISE controle muda de caixa por estado", "REVISE compress\u00e3o fora de 0.97 a 0.99"
 LAYANIM, MOCK = "REVISE layout animado", "REVISE mock gen\u00e9rico"
 APAG = "FALHA bot\u00e3o apagado"
-NATIVO = "FALHA disabled nativo (use aria-disabled + nega, references/fases.md)"
-SPIN = "REVISE spinner solto (use o aro das fases, references/fases.md)"
+NATIVO = "FALHA disabled nativo (use aria-disabled com o motivo na linha, references/acao.md)"
+SPIN = "REVISE spinner solto (use a barra de conclus\u00e3o, references/acao.md)"
+ROXO, VIDRO, LACO = "FALHA degrad\u00ea roxo ou azul", "REVISE vidro sem sa\u00edda opaca (@supports not)", "REVISE la\u00e7o sem movimento reduzido"
+MIUDA, PONTEIRO, CROMA, NEON = "REVISE letra abaixo de 12 px", "REVISE a\u00e7\u00e3o s\u00f3 no ponteiro", "REVISE cor acima de 0.17 de croma", "REVISE brilho de neon"
+CORPO, TRAVA = "REVISE bot\u00e3o sem corpo (use p\u00edlula transl\u00facida)", "REVISE travado sem motivo (diga na linha e mantenha leg\u00edvel)"
+RELEVO, SEMFOCO, CHAMA = "REVISE bot\u00e3o com relevo", "REVISE foco sem contorno", "REVISE chama acima de 0.095 de croma"
 done = 0
 
 
@@ -54,9 +58,9 @@ CASES = [
     ("radius padrao", "a.css", ["--radius: 0.625rem;"], [TELL]),
     ("border-l-4", "a.tsx", ["border-l-4"], [TELL]),
     ("border-l-2", "a.tsx", ["border-l-2"], []),
-    ("backdrop-blur", "a.tsx", ["backdrop-blur"], [TELL]),
-    ("backdrop-filter css", "a.css", [".glass { backdrop-filter: blur(12px); }"], [TELL]),
-    ("animate-bounce", "a.tsx", ["animate-bounce"], [TELL]),
+    ("backdrop-blur", "a.tsx", ["backdrop-blur"], [VIDRO]),
+    ("backdrop-filter css", "a.css", [".glass { backdrop-filter: blur(12px); }"], [VIDRO]),
+    ("animate-bounce", "a.tsx", ["animate-bounce"], [TELL, LACO]),
     ("emoji astral", "a.tsx", ["<p>\U0001F680 Novo</p>"], [TELL]),
     ("emoji com variacao", "a.tsx", ["<p>\u2764\ufe0f Curtir</p>"], [TELL]),
     ("seta de UI nao e emoji", "a.tsx", ["<p>\U0001F80A</p>"], []),
@@ -141,14 +145,13 @@ CASES = [
     ("cubic-bezier de saida", "a.css", ["transition: opacity .2s cubic-bezier(0.23,1,0.32,1);"], []),
     ("travessao", "a.tsx", ["<h2>Planos \u2014 escolha</h2>"], [DASH]),
     ("meia-risca", "a.tsx", ["<p>10\u201320</p>"], [DASH]),
-    ("animate-ping", "a.tsx", ["animate-ping"], [LOOP]),
-    ("duration-500", "a.tsx", ["duration-500"], [DUR]),
+    ("animate-ping", "a.tsx", ["animate-ping"], [LOOP, LACO]),
+    ("duration-500", "a.tsx", ["duration-500"], []),
     ("duration-75", "a.tsx", ["duration-75"], [DUR]),
     ("duration-700 solto", "a.tsx", ["className=\"duration-700\""], [DUR]),
-    ("duration com variavel --fase-", "a.tsx", ["className=\"duration-700 [--fase-selo:1]\"", "transition: opacity var(--fase-selo)"], []),
     ("duration-150", "a.tsx", ["duration-150"], []),
     ("duration-0 passa", "a.tsx", ["motion-reduce:duration-0"], []),
-    ("duration arbitraria", "a.tsx", ["duration-[300ms]"], [DUR]),
+    ("duration arbitraria", "a.tsx", ["duration-[900ms]"], [DUR]),
     ("scale-0", "a.tsx", ["scale-0"], [ZERO]),
     ("botao condicional jsx", "a.tsx", ["{isAdmin && <Button>Excluir</Button>}"], [COND]),
     ("botao condicional prettier", "a.tsx", ["{isAdmin && (", "  <Button>Excluir</Button>", ")}"], [COND]),
@@ -159,18 +162,17 @@ CASES = [
     ("palavra minuscula", "a.tsx", ["<p>dive in and leverage it</p>"], [WORD]),
     ("palavra como chamada", "a.tsx", ["unlock(); const x = { unlock: 1 };"], []),
     ("palavra como icone", "a.tsx", ["import { Unlock } from 'lucide-react';", "<Unlock />"], []),
-    ("gradiente css", "a.css", [".a { background: linear-gradient(#6366f1, #8b5cf6); }"], [GRAD, HEX]),
+    ("gradiente css", "a.css", [".a { background: linear-gradient(#6366f1, #8b5cf6); }"], [ROXO, HEX]),
     ("reveal initial", "a.tsx", ["initial={{ opacity: 0, y: 8 }}"], [REVEAL]),
     ("reveal initial opaco passa", "a.tsx", ["initial={{ opacity: 0.5 }}"], []),
     ("reveal whileInView", "a.tsx", ["<motion.div whileInView={{ opacity: 1 }} />"], [REVEAL]),
     ("pop-up alert", "a.tsx", ["alert('salvo')"], [POP]),
     ("pop-up window.confirm", "a.tsx", ["if (window.confirm('certo?')) go()"], [POP]),
-    ("pop-up toast", "a.tsx", ["toast.success('ok')"], [POP]),
-    ("pop-up Toaster", "a.tsx", ["<Toaster />"], [POP]),
+    ("aviso com desfazer passa", "a.tsx", ["toast.success('Arquivado', { action: desfazer })"], []),
     ("CTA generico em tag", "a.tsx", ["<button>Submit</button>"], [CTA]),
     ("CTA generico em string", "a.tsx", ['label: "Come\u00e7ar"'], [CTA]),
-    ("mola fora da faixa", "a.tsx", ["transition={{ type: 'spring', stiffness: 100, damping: 5 }}"], [SPRING]),
-    ("mola dentro da faixa", "a.tsx", ["transition={{ type: 'spring', stiffness: 400, damping: 30 }}"], []),
+    ("mola que passa do alvo", "a.tsx", ["transition={{ type: 'spring', stiffness: 100, damping: 5 }}"], [SPRING]),
+    ("mola contida", "a.tsx", ["transition={{ type: 'spring', stiffness: 400, damping: 30 }}"], []),
     ("stagger acima", "a.tsx", ["staggerChildren: 0.08"], [STAG]),
     ("stagger dentro", "a.tsx", ["staggerChildren: 0.03"], []),
     ("linha longa nao e cortada", "a.tsx", ["x" * 3000 + " transition-all"], [TELL]),
@@ -222,14 +224,14 @@ CASES = [
     ("meia-risca em entidade numerica", "a.html", ["<p>10&#8211;20</p>"], [DASH]),
     ("travessao em entidade hex", "a.html", ["<p>a &#x2014; b</p>"], [DASH]),
     ("travessao em escape", "a.tsx", ['const s = "a\\u2014b";'], [DASH]),
-    ("backdrop-filter sem blur", "a.css", [".g { backdrop-filter: saturate(180%) blur(20px); }"], [TELL]),
-    ("backdrop-filter var", "a.css", [".g { backdrop-filter: var(--glass); }"], [TELL]),
+    ("backdrop-filter sem blur", "a.css", [".g { backdrop-filter: saturate(180%) blur(20px); }"], [VIDRO]),
+    ("backdrop-filter var", "a.css", [".g { backdrop-filter: var(--glass); }"], [VIDRO]),
     ("backdrop-filter none passa", "a.css", [".g { backdrop-filter: none; }"], []),
     ("background-clip text", "a.css", [".g { -webkit-background-clip: text; }"], [TELL]),
     ("border-left 4px", "a.css", [".g { border-left: 4px solid var(--acento); }"], [TELL]),
     ("border-left 2px passa", "a.css", [".g { border-left: 2px solid var(--acento); }"], []),
     ("active scale diferente", "a.tsx", ["active:scale-95"], [COMP]),
-    ("active scale ponto", "a.tsx", ["active:scale-[.97]"], []),
+    ("active scale ponto", "a.tsx", ["active:scale-[.985]"], []),
     ("css active scale diferente", "a.css", [".btn:active { transform: scale(0.95); }"], [COMP]),
     ("css active scale 0.97 passa", "a.css", [".btn:active {", "  transform: scale(.97);", "}"], []),
     ("hover:scale-100 e reset", "a.tsx", ["md:hover:scale-100"], []),
@@ -252,15 +254,15 @@ CASES = [
     ("palavra em nome de classe passa", "a.tsx", ['<p className="elevate-section">x</p>'], []),
     ("mock John Doe", "a.tsx", ["<p>John Doe</p>"], [MOCK]),
     ("mock preco 99", "a.tsx", ["<p>$99</p>"], [MOCK]),
-    ("loop css bounce", "a.css", [".a { animation: bounce 1s infinite; }"], [LOOP]),
-    ("loop css pulso passa", "a.css", [".a { animation: pulso 1s infinite; }"], []),
-    ("apagado: variant ghost", "a.tsx", ['<Button variant="ghost">Ver</Button>'], [APAG]),
-    ("apagado: variant ghost em chaves", "a.tsx", ["<Button variant={'ghost'}>Ver</Button>"], [APAG]),
+    ("loop css bounce", "a.css", [".a { animation: bounce 1s infinite; }"], [LOOP, LACO]),
+    ("laco com movimento reduzido passa", "a.css", [".a { animation: pulso 1s infinite; }", "@media (prefers-reduced-motion: reduce) { .a { animation: none; } }"], []),
+    ("sem corpo: variant ghost", "a.tsx", ['<Button variant="ghost">Ver</Button>'], [CORPO]),
+    ("sem corpo: variant ghost em chaves", "a.tsx", ["<Button variant={'ghost'}>Ver</Button>"], [CORPO]),
     ("apagado: opacity baixa", "a.tsx", ['<button className="px-4 opacity-50">Ver</button>'], [APAG]),
     ("apagado: opacity arbitraria", "a.tsx", ['<button className="opacity-[.4]">Ver</button>'], [APAG]),
-    ("apagado: disabled:opacity", "a.tsx", ['<button className="bg-primary disabled:opacity-40">Ver</button>'], [APAG]),
+    ("travado: disabled:opacity", "a.tsx", ['<button className="bg-primary disabled:opacity-40">Ver</button>'], [TRAVA]),
     ("apagado: grayscale", "a.tsx", ['<Button className="grayscale">Ver</Button>'], [APAG]),
-    ("apagado: tag de varias linhas", "a.tsx", ["<button", '  className="px-4"', "  onClick={() => go()}", '  data-x="a>b"', "  variant=\"ghost\"", ">", "  Ver", "</button>"], [APAG]),
+    ("apagado: tag de varias linhas", "a.tsx", ["<button", '  className="px-4"', "  onClick={() => go()}", '  data-x="a>b"', "  variant=\"ghost\"", ">", "  Ver", "</button>"], [CORPO]),
     ("apagado: opacity em chaves e [&>svg]", "a.tsx", ["<button className={cn('[&>svg]:size-4', ok && 'opacity-60')}>x</button>"], [APAG]),
     ("apagado: opacity-100 passa", "a.tsx", ['<button className="opacity-100 hover:opacity-90">Ver</button>'], []),
     ("apagado: variant link passa", "a.tsx", ['<Button variant="link">Ver</Button>'], []),
@@ -273,22 +275,22 @@ CASES = [
     ("nativo: chaves em 4 niveis", "a.tsx", ["<button disabled onClick={() => { setForm({ ...f, extra: { a: 1 } }) }}>Ver</button>"], [NATIVO]),
     ("apagado: chaves em 4 niveis", "a.tsx", ['<button onClick={() => { setForm({ ...f, extra: { a: 1 } }) }} className="opacity-50">Ver</button>'], [APAG]),
     ("apagado: BRIEF isenta", "a.tsx", ['<Button variant="ghost"> {/* BRIEF: pedido do usuário */}'], []),
-    ("apagado: motivo nao isenta", "a.tsx", ['<Button variant="ghost"> {/* motivo: link de navegacao */}'], [APAG]),
+    ("apagado: motivo nao isenta", "a.tsx", ['<Button className="opacity-50"> {/* motivo: x */}'], [APAG]),
     ("apagado: BRIEF na linha do botao em tag de varias linhas", "a.tsx", ["<button {/* BRIEF: x */}", '  className="opacity-50"', ">"], []),
-    ("apagado css: button:disabled", "a.css", ["button:disabled { opacity: .5; }"], [APAG]),
-    ("apagado css: button[disabled] em 3 linhas", "a.css", ["button[disabled] {", "  cursor: not-allowed;", "  opacity: 0;", "}"], [APAG]),
-    ("apagado css: .btn:disabled", "a.css", [".btn:disabled {", "  opacity: 0.4;", "}"], [APAG]),
-    ("apagado css: opacity 1 passa", "a.css", ["button:disabled { opacity: 1; }"], []),
-    ("apagado css: outra classe passa", "a.css", [".card:disabled { opacity: .5; }"], []),
-    ("apagado css: classe com button acusa", "a.css", [".social-secondary-button:disabled { opacity: .5 }"], [APAG]),
-    ("apagado css: aria-disabled aspas simples", "a.css", ["button[aria-disabled='true'] { opacity: .5 }"], [APAG]),
-    ("apagado css: aria-disabled aspas duplas", "a.css", ['.BTN[aria-disabled="true"] { opacity: 0 }'], [APAG]),
-    ("apagado css: role button", "a.css", ['[role="button"]:disabled { opacity: .5 }'], [APAG]),
-    ("apagado css: lista de seletores", "a.css", ["button:disabled, input:disabled { opacity: .5 }"], [APAG]),
-    ("apagado css: input passa", "a.css", ["input:disabled { opacity: .5 }", "select:disabled { opacity: .5 }"], []),
-    ("apagado css: sem disabled passa", "a.css", [".btn:hover { opacity: .5; }"], []),
-    ("apagado css: BRIEF isenta", "a.css", ["button:disabled { opacity: .5; } /* BRIEF: x */"], []),
-    ("apagado css: motivo nao isenta", "a.css", ["button:disabled { opacity: .5; } /* motivo: x */"], [APAG]),
+    ("travado css: button:disabled", "a.css", ["button:disabled { opacity: .5; }"], [TRAVA]),
+    ("travado css: button[disabled] em 3 linhas", "a.css", ["button[disabled] {", "  cursor: not-allowed;", "  opacity: 0;", "}"], [TRAVA]),
+    ("travado css: .btn:disabled", "a.css", [".btn:disabled {", "  opacity: 0.4;", "}"], [TRAVA]),
+    ("travado css: opacity 1 passa", "a.css", ["button:disabled { opacity: 1; }"], []),
+    ("travado css: outra classe passa", "a.css", [".card:disabled { opacity: .5; }"], []),
+    ("travado css: classe com button acusa", "a.css", [".social-secondary-button:disabled { opacity: .5 }"], [TRAVA]),
+    ("travado css: aria-disabled aspas simples", "a.css", ["button[aria-disabled='true'] { opacity: .5 }"], [TRAVA]),
+    ("travado css: aria-disabled aspas duplas", "a.css", ['.BTN[aria-disabled="true"] { opacity: 0 }'], [TRAVA]),
+    ("travado css: role button", "a.css", ['[role="button"]:disabled { opacity: .5 }'], [TRAVA]),
+    ("travado css: lista de seletores", "a.css", ["button:disabled, input:disabled { opacity: .5 }"], [TRAVA]),
+    ("travado css: input passa", "a.css", ["input:disabled { opacity: .5 }", "select:disabled { opacity: .5 }"], []),
+    ("travado css: sem disabled passa", "a.css", [".btn:hover { opacity: .5; }"], []),
+    ("travado css: BRIEF isenta", "a.css", ["button:disabled { opacity: .5; } /* BRIEF: x */"], []),
+    ("travado css: motivo isenta", "a.css", ["button:disabled { opacity: .5; } /* motivo: x */"], []),
     ("nativo: disabled solto", "a.tsx", ["<button disabled>Ver</button>"], [NATIVO]),
     ("nativo: disabled com valor", "a.tsx", ["<Button disabled={busy} onClick={() => go()}>Ver</Button>"], [NATIVO]),
     ("nativo: tag de varias linhas", "a.tsx", ["<button", '  type="button"', "  disabled", ">", "  Ver", "</button>"], [NATIVO]),
@@ -298,6 +300,46 @@ CASES = [
     ("nativo: input passa", "a.tsx", ["<input disabled />"], []),
     ("nativo: BRIEF isenta", "a.tsx", ["<button disabled> {/* BRIEF: x */}"], []),
     ("nativo: motivo nao isenta", "a.tsx", ["<button disabled> {/* motivo: x */}"], [NATIVO]),
+    ("degrade: cetim passa", "a.css", [".p { background: linear-gradient(transparent, rgb(0 0 0 / .12)), var(--tinta); }"], []),
+    ("degrade: barra do botao passa", "a.css", [".p { background: linear-gradient(90deg, var(--tinta) var(--feito), color-mix(in oklab, var(--tinta) 60%, var(--ficha)) 0); }"], []),
+    ("degrade: mascara do anel passa", "a.css", [".p { mask: conic-gradient(from calc(var(--volta) * -1), #000 calc(var(--volta) * 2), transparent 0); }"], []),
+    ("degrade: oklch azul", "a.css", [".p { background: linear-gradient(oklch(.6 .15 265), oklch(.6 .15 300)); }"], [ROXO]),
+    ("degrade: cor quente fora do token", "a.css", [".p { background: linear-gradient(oklch(.6 .1 48), transparent); }"], [GRAD]),
+    ("degrade: motivo isenta", "a.css", [".p { background: linear-gradient(oklch(.6 .15 265), oklch(.6 .15 300)); /* motivo: foto do ceu */ }"], []),
+    ("vidro com saida opaca passa", "a.css", [".v { backdrop-filter: blur(24px); }", "@supports not (backdrop-filter: blur(1px)) { .v { background: var(--ficha); } }"], []),
+    ("preto em token passa", "a.css", [":root { --chao: #000; }"], []),
+    ("letra miuda css", "a.css", [".x { font-size: 11px; }"], [MIUDA]),
+    ("letra miuda tailwind", "a.tsx", ['<p className="text-[10px]">x</p>'], [MIUDA]),
+    ("letra de 12 passa", "a.css", [".x { font-size: 12px; }"], []),
+    ("acao so no ponteiro", "a.tsx", ['<button className="group-hover:opacity-100">Abrir</button>'], [PONTEIRO]),
+    ("acao no ponteiro e no foco passa", "a.tsx", ['<button className="group-hover:opacity-100 group-focus-within:opacity-100">Abrir</button>'], []),
+    ("apagado: disco da capa no ponteiro e no foco passa", "a.tsx", ['<button className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100" />'], []),
+    ("apagado: disco com foco do grupo passa", "a.tsx", ['<button className="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100" />'], []),
+    ("apagado: disco so no ponteiro acusa", "a.tsx", ['<button className="opacity-0 group-hover:opacity-100" />'], [APAG, PONTEIRO]),
+    ("apagado: opacity-40 com foco segue acusado", "a.tsx", ['<button className="opacity-40 group-hover:opacity-100 focus-visible:opacity-100" />'], [APAG]),
+    ("travado css: botao", "a.css", ['.botao[aria-disabled="true"] { opacity: .4; }'], [TRAVA]),
+    ("mola antiga em linear()", "a.css", [':root { --elastico: .68s linear(0, .28 7%, .78 16%, 1.12 26%, 1.19 32%, 1); }'], [SPRING]),
+    ("linear sem passar do alvo", "a.css", ['.x { transition: opacity .3s linear(0, .5 20%, 1.01 60%, 1); }'], []),
+    ("linear-gradient nao e mola", "a.css", ['.x { background: linear-gradient(90deg, var(--a) 0, var(--b) 2px); }'], []),
+    ("relevo por borda", "a.css", ['.botao { border-bottom-width: 6px; }'], [RELEVO]),
+    ("relevo por sombra solida", "a.css", ['.btn { box-shadow: 0 4px 0 var(--fundo-tom); }'], [RELEVO]),
+    ("sombra neutra de botao passa", "a.css", ['.botao { box-shadow: 0 5px 16px var(--sombra); }'], []),
+    ("acao so no ponteiro em css", "a.css", ['.obra:hover .tocar { opacity: 1; }'], [PONTEIRO]),
+    ("acao no ponteiro e no foco em css", "a.css", ['.obra:hover .tocar, .obra:focus-within .tocar { opacity: 1; }'], []),
+    ("foco sem contorno", "a.css", ['button:focus-visible { outline: none; }'], [SEMFOCO]),
+    ("foco com outro sinal passa", "a.css", ['button:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--tinta); }'], []),
+    ("eyebrow em css", "a.css", ['.kicker { text-transform: uppercase; letter-spacing: .12em; }'], [EYEBROW]),
+    ("caixa alta sem espaco passa", "a.css", ['.sigla { text-transform: uppercase; letter-spacing: 0; }'], []),
+    ("chama neon", "a.css", [':root { --chama: oklch(.69 .16 300); }'], [CHAMA]),
+    ("croma alto na cor", "a.css", [':root { --croma: .12; }'], [CHAMA]),
+    ("chama de rubi passa", "a.css", [':root { --chama: oklch(.64 .14 20); }'], []),
+    ("croma no limite passa", "a.css", [':root { --croma: .095; }'], []),
+    ("croma alto", "a.css", [":root { --a: oklch(.7 .2 48); }"], [CROMA]),
+    ("croma do padrao passa", "a.css", [":root { --a: oklch(.69 .095 20); }"], []),
+    ("brilho de neon", "a.css", [".x { box-shadow: 0 0 24px var(--chama); }"], [NEON]),
+    ("sombra neutra passa", "a.css", [".x { box-shadow: 0 0 24px rgb(0 0 0 / .2), 0 5px 16px var(--sombra); }"], []),
+    ("curva que passa do alvo", "a.css", [".x { transition: opacity .3s cubic-bezier(.34, 1.56, .64, 1); }"], [SPRING]),
+    ("mola do padrao passa", "a.css", [":root { --mola: cubic-bezier(.16, 1, .3, 1); }"], []),
     ("spinner: animate-spin", "a.tsx", ['<Loader2 className="size-4 animate-spin" />'], [SPIN]),
     ("spinner: animate-spinner passa", "a.tsx", ['<i className="animate-spinner" />'], []),
     ("spinner: BRIEF isenta", "a.tsx", ['<Loader2 className="animate-spin" /> {/* BRIEF: x */}'], []),
@@ -354,7 +396,7 @@ with tempfile.TemporaryDirectory() as repo:
     git("add", ".")
     git("commit", "-qm", "limpa")
     with open(Path(repo, "b.tsx"), "a") as f:
-        f.write("export const G = () => <Button variant=\"ghost\">Ver</Button>;\n")
+        f.write("export const G = () => <Button className=\"opacity-40\">Ver</Button>;\n")
     r = run([str(gate)], cwd=repo)
     check(r.returncode == 1 and "FALHA 1 |" in r.stdout.split("\n")[0], "modo git: botao apagado em tag de 1 linha", r)
     r = hook(Path(repo, "b.tsx"))
@@ -417,4 +459,31 @@ with tempfile.TemporaryDirectory() as vazio:
     check(sib("rcd.py", "preco", "middle plan", "ausente").returncode != 0, "consulta incompleta")
     check(sib("check_usage_boundary.py", "tela de pedidos de pizzaria").returncode == 0, "boundary limpo")
     check(sib("check_usage_boundary.py", "landing de cassino").returncode == 2, "boundary cassino")
+    for entrada, sai in ((b"", 0), ('{"prompt": "site de cassino e pôquer"}'.encode(), 2)):  # motivo: agente e hook deixam o stdin aberto, sem fim de arquivo
+        with subprocess.Popen([sys.executable, str(Path(__file__).with_name("check_usage_boundary.py")), "loja de pão"], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) as p:
+            p.stdin.write(entrada)
+            p.stdin.flush()
+            try:
+                check(p.wait(15) == sai, "boundary com stdin aberto", sai, p.returncode)
+            finally:
+                p.kill()
+    r = sib("tons.py")
+    check(r.returncode == 0 and r.stdout.rstrip().endswith("tons: ok") and r.stdout.count(" claro: ") == 10, "tons: dez cores nos dois temas", r)
+    check(sib("tons.py", "48", ".085").stdout.split("\n")[1].split(": ")[1] == sib("tons.py", "cobre").stdout.split("\n")[1].split(": ")[1], "tons: cor propria")
+    check(sib("tons.py", "roxo").returncode == 2, "tons: cor desconhecida")
+    check(sib("tons.py", "256", ".3").returncode == 2, "tons: croma de neon")
+kit = here.parent / "assets" / "kit"
+if kit.is_dir():
+    r = run([str(gate), str(kit), *map(str, kit.glob("*.js"))])
+    check(r.returncode == 0 and "FALHA 0" in r.stdout, "kit sem FALHA", r)
+    import tons  # invariante: a tabela do script e a do kit sao a mesma
+    css = (kit / "kit.css").read_text(encoding="utf-8")
+    n = lambda v: f"{v:g}".replace("0.", ".")
+    for nome, (h, c) in tons.CORES.items():
+        check(nome == "cobre" and f"--matiz: {h}; --croma: {n(c)}" in css or f'[data-cor="{nome}"] {{ --matiz: {h}; --croma: {n(c)}; }}' in css, "cor do kit", nome)
+    for papel, temas in tons.TONS.items():
+        for t in filter(None, temas):
+            if t[0]:
+                fator = "var(--croma)" if t[1] == 1 else f"calc(var(--croma) * {n(t[1])})"
+                check(any(f"--{papel}: light-dark(" in x and f"oklch({n(t[0])} {fator} var(--matiz))" in x for x in css.split("\n")), "tom do kit", papel, t)
 print("ok", done)

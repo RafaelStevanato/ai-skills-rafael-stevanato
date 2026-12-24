@@ -1,8 +1,8 @@
 # Tauri (leia para integrar uma interface web ao app Windows)
-| Decisão | Padrão do Chimera |
+| Decisão | Padrão |
 |---|---|
-| Cliente | Use Tauri 2 com o cliente existente. Para uma base como a do Chimera, use React, TypeScript estrito e CSS local. |
-| Janela | Configure `theme` como `Dark` em `tauri.conf.json`. Comece em 1120 × 680 e permita 360 × 560 se o fluxo couber. |
+| Cliente | Use Tauri 2 com o cliente existente. Para base nova, use React, TypeScript estrito e CSS local. |
+| Janela | Faça a moldura seguir o tema do app: omita `theme` em `tauri.conf.json` e use `setTheme` na troca. Comece em 1120 × 760 e permita 360 × 560 se o fluxo couber. |
 | IPC | Declare só os comandos necessários em `AppManifest::commands`. Conceda capacidades por janela local. Restrinja a CSP a recursos autorizados e bloqueie IPC remoto, shell e acesso genérico a arquivos. |
 | Entrada | Valide o mesmo exemplo versionado no cliente e em Serde antes de agir. Rejeite campos desconhecidos. Entregue ao cliente IDs locais em vez de caminhos. Revalide o escopo de cada ID no Rust. |
 | Saída | Envie códigos de erro traduzíveis e dados públicos. Mantenha credenciais, caminhos e detalhes internos no processo Rust. |

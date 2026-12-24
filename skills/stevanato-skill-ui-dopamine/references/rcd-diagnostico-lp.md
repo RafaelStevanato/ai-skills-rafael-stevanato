@@ -57,7 +57,7 @@ Antes de abrir o Figma, responda 8 perguntas: quem chega | de onde veio | o que 
 10. Strangeness: onde está a personalidade? Adicione personalidade depois que a estrutura funciona: imagem inesperada, metáfora, ilustração absurda, composição incomum ou easter egg. Aplique quando a página funciona estruturalmente mas parece genérica,
   com a mesma linguagem visual de toda a categoria.
   Regra: strangeness cria atenção, diferenciação e memória, e sustenta o posicionamento da marca.
-  Restrição: dê função à strangeness (mas nem sempre); strangeness estática, nunca movimento nem easter egg decorativo (`references/dopamina.md`).
+  Restrição: dê função à strangeness (mas nem sempre); strangeness estática, nunca movimento nem easter egg decorativo (`references/acao.md`, Movimento).
   Abrir: `references/rcd-estrategia.md`
 Sequência de diagnóstico:
 1. Context -> 2. ICP -> 3. Awareness -> 4. Message -> 5. Sales Structure

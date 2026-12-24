@@ -1,4 +1,4 @@
 interface:
   display_name: "Stevanato UI Dopamine"
-  short_description: "UI mobile-first para apps, painéis ERP e jornadas de estudo"
-  default_prompt: "Use $stevanato-skill-ui-dopamine para adaptar a interface ao celular e ao desktop com mocks e controles fixos. Destaque o próximo passo, preserve o conteúdo original e confira fases, toque, hover, teclado e contraste."
+  short_description: "Padrão visual da casa para web, celular, desktop, ERP e estudo"
+  default_prompt: "Use $stevanato-skill-ui-dopamine para criar ou refazer a interface no padrão da casa, com uma ação principal, ajustes na própria linha e os dois temas. Preserve o conteúdo original e confira teclado, toque, fases, âncora e contraste."

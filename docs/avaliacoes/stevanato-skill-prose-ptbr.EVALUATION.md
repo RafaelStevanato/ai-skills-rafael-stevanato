@@ -33,7 +33,7 @@ As notas refletem leitura técnica. Não houve medição de disparo automático 
 # Avaliação de skill - stevanato-skill-prose-ptbr
 
 > Avaliada em: 2026-11-17
-> Fonte: /home/rafael-stevanato/Área de trabalho/Global/Nova versão/Stevanato AI Agents Skills/Claude/stevanato-skill-prose-ptbr/
+> Fonte: ~/Área de trabalho/Global/Nova versão/Stevanato AI Agents Skills/Claude/stevanato-skill-prose-ptbr/
 > Avaliador: skill-evaluation v2.1.0 (avaliação 5, final)
 > Referencial: [Anthropic Skill Best Practices](https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills) + [writing-great-skills](https://www.youtube.com/watch?v=UNzCG3lw6O0), de Matt Pocock
 

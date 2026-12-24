@@ -7,8 +7,7 @@
   body { margin: 0; padding: 16px; font: 14px sans-serif; }
   .slot { display: inline-block; width: 160px; height: 44px; vertical-align: top; }
   .slot button { width: 120px; height: 36px; position: relative; }
-  #retangulo[data-fase="feito"] { width: 124px; }
-  #retangulo[data-fase="assenta"] { transform: translateY(6px); }
+  #retangulo[data-fase="feito"] { width: 124px; transform: translateY(6px); }
   #ok-longo[data-fase="carga"] { transform: scale(0.96); transition: transform 100ms linear; }
   .suave { opacity: 0; transition: opacity 200ms linear; }
   [data-fase="feito"] .suave { opacity: 1; }
@@ -33,7 +32,7 @@
 </head>
 <body>
 <div class="slot"><button id="ok-longo" data-pressionado>Longo<span class="suave">v</span></button></div>
-<div class="slot"><button data-acao="ok-curto" data-ritmo="curta">Curto</button></div>
+<div class="slot"><button data-acao="ok-curto">Curto</button></div>
 <div class="slot"><button id="carga-curta">Carga curta</button></div>
 <div class="slot"><button id="salta-fase">Salta</button></div>
 <div class="slot"><button id="retangulo">Retangulo</button></div>
@@ -67,7 +66,7 @@
   <div id="troca3"></div>
 </div>
 <pre id="saida">rodando</pre>
-<script src="../assets/fases/fases.js"></script>
+<script src="../assets/kit/kit.js"></script>
 <script src="fase_probe.js"></script>
 <script>
   // motivo: o dump traz o fonte do script, entao os literais lidos por grep nascem partidos aqui
@@ -99,7 +98,7 @@
     setTimeout(function () { ciclo(b, seq, i + 1); }, seq[i][1]);
   }
   function cheio(id, carga, extra) {
-    var s = [["carga", carga], ["feito", 1400], ["assenta", 600], ["parado", 0]];
+    var s = [["carga", carga], ["feito", 1400], ["parado", 0]];
     if (extra) extra(s);
     ciclo($(id), s);
   }
@@ -119,16 +118,7 @@
   }
 
   function confereTempos(limites) {
-    var r = fases.ritmo();
-    var esperado = {
-      carga: [r.carga - 50, r.curta - 50],
-      feito: [r.feito - 50, r.feitoCurto - 50],
-      erro: [r.erro - 50, r.erro - 50],
-    };
-    confirma("1 s nos dois ritmos", [r.carga, r.curta, r.feito, r.feitoCurto].every(function (n) { return n === 1000; }));
-    esperado.assenta = [r.assenta - 50, r.assenta - 50];
-    esperado.nega = [r.nega - 60, r.nega - 60];
-    igual(limites, esperado, "minimos do molde");
+    ["carga", "feito", "erro"].forEach(function (f) { confirma("minimo de " + f + " igual ao kit", limites[f] === Kit.TEMPOS[f] - 50); });
   }
   confereTempos(F.MIN);
 
@@ -140,13 +130,13 @@
   // 1) gravacao principal: cada botao com 1 defeito, os certos sem achado
   F.grava(".vig");
   var curto = document.querySelector('[data-acao="ok-curto"]');
-  curto.addEventListener("click", function () { ciclo(this, [["carga", 1000], ["feito", 1000], ["assenta", 600], ["parado", 0]]); });
+  curto.addEventListener("click", function () { ciclo(this, [["carga", 1000], ["feito", 1000], ["parado", 0]]); });
   curto.click();
   $("semfase").click();
   setTimeout(function () {
-    cheio("ok-longo", 1250, function (s) { s.unshift(["espera", 200]); });
+    cheio("ok-longo", 1250);
     cheio("carga-curta", 600);
-    ciclo($("salta-fase"), [["feito", 1400], ["assenta", 600], ["parado", 0]]);
+    ciclo($("salta-fase"), [["feito", 1400], ["parado", 0]]);
     cheio("retangulo", 1250);
     cheio("salto", 1250, function (s) {
       s[1].push(function () { $("peca").style.opacity = 1; });
@@ -176,7 +166,7 @@
     cheio("brilho-fim", 1250);
     cheio("pausa", 1250);
     cheio("anim", 1250);
-    ciclo(document.querySelector('[data-acao="halo"]'), [["carga", 1250], ["feito", 1400], ["assenta", 600], ["parado", 0]]);
+    ciclo(document.querySelector('[data-acao="halo"]'), [["carga", 1250], ["feito", 1400], ["parado", 0]]);
   }, 100);
   setTimeout(function () { $("some-seco").remove(); $("some-fade").style.opacity = 0; }, 300);
   setTimeout(function () { $("some-fade").remove(); }, 800);
@@ -197,7 +187,7 @@
       "desabilitado": ["disabled"], "surge": ["surgiu"], "some-seco": ["sumiu"], "anim": ["repouso"], "semfase": ["clique sem fase"],
       "escala-solta": ["retangulo"], "p-surge": ["peca surgiu inteira"], "p-some": ["peca sumiu inteira"], "desab-fase": ["disabled"], "pseudo": ["repouso"], "pausa": ["repouso"]
     }, "principal");
-    confirma("translate acusa o deslocamento", res.achados.some(function (a) { return a.indexOf("FALHA retangulo retangulo:") === 0 && a.indexOf("dy=6") > 0 && a.indexOf("na fase assenta") > 0; }));
+    confirma("translate acusa o deslocamento", res.achados.some(function (a) { return a.indexOf("FALHA retangulo retangulo:") === 0 && a.indexOf("dy=6") > 0 && a.indexOf("na fase feito") > 0; }));
     confirma("brilho terminado com forwards esta em getAnimations e passa", document.getAnimations().some(function (a) { return a.playState === "finished" && a.effect.target === $("brilho-fim"); }));
     confirma("resumo principal", res.resumo === "fase: 19 botoes | FALHA 15 | REVISE 1");
 
@@ -227,7 +217,7 @@
   }
   function fase3() {
     F.grava(".vig3");
-    var area = $("troca3"), seq = function (gancho) { return [["carga", 1250], ["feito", 1400, gancho], ["assenta", 600], ["parado", 0]]; };
+    var area = $("troca3"), seq = function (gancho) { return [["carga", 1250], ["feito", 1400, gancho], ["parado", 0]]; };
     $("esp-antes").style.height = "10px";
     setTimeout(function () { ciclo($("empurra-antes"), seq()); }, 200);
     ciclo($("empurra-fase"), seq(function () { $("esp-fase").style.height = "10px"; }));

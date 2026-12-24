@@ -23,7 +23,7 @@ As notas refletem leitura técnica. Não houve medição de disparo automático 
 # Skill Evaluation - stevanato-skill-growth-media
 
 > Evaluated: 2026-11-17
-> Source: /home/rafael-stevanato/Área de trabalho/Global/Nova versão/Stevanato AI Agents Skills/Claude/stevanato-skill-growth-media/
+> Source: ~/Área de trabalho/Global/Nova versão/Stevanato AI Agents Skills/Claude/stevanato-skill-growth-media/
 > Evaluator: skill-evaluation v2.1.0
 > Framework: [Anthropic Skill Best Practices](https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills) + Matt Pocock's [writing-great-skills](https://www.youtube.com/watch?v=UNzCG3lw6O0)
 
